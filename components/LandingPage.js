@@ -7,6 +7,7 @@ import SiteHeader from './SiteHeader';
 import './AcademyMap.css';
 import HomeCourseCarousel from './HomeCourseCarousel';
 import HomeSplitHero from './HomeSplitHero';
+import ScrollStack, { ScrollStackItem } from './ScrollStack';
 import SplitText from './SplitText';
 import AcademyAccordionGallery from './AcademyAccordionGallery';
 import FinalDemoForm from './FinalDemoForm';
@@ -56,7 +57,17 @@ export default function LandingPage() {
       cleanups.push(() => mountedRoot?.unmount());
     };
     mountIsland('.home-split-hero-mount', <HomeSplitHero />, true);
-    mountIsland('.market-growth-chart', <MarketGrowthChart upColor="#168758" downColor="#D84545" />, false, true);
+    const reasonsList = select('.why-choose-list');
+    if (reasonsList && window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 650px) and (min-width: 701px)').matches) {
+      const cards = [...reasonsList.querySelectorAll(':scope > .why-choose-card')].map(card => card.outerHTML);
+      const reasonsRoot = createRoot(reasonsList);
+      reasonsList.classList.add('why-choose-stack');
+      reasonsRoot.render(<ScrollStack useWindowScroll smoothScroll={false} itemDistance={160} itemStackDistance={18} stackPosition="12%" itemScale={0.04} baseScale={0.9} dimAmount={0.08} holdDistance={160}>
+        {cards.map((card, index) => <ScrollStackItem key={index} itemClassName="why-choose-stack-item"><div dangerouslySetInnerHTML={{ __html: card }} /></ScrollStackItem>)}
+      </ScrollStack>);
+      cleanups.push(() => reasonsRoot.unmount());
+    }
+    mountIsland('#why-choose-title', <SplitText text="Why choose Smisha?" highlightWords="2" className="why-choose-title-text" delay={22} duration={0.62} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} />);
     mountIsland('.home-courses-slot', <HomeCourseCarousel />, true);
     mountIsland('.academy-gallery-slot', <AcademyAccordionGallery />, true);
     mountIsland('.india-testimonials-slot', <IslandBoundary fallback={indiaBackup}><Suspense fallback={indiaBackup}><IndiaMapTestimonials /></Suspense></IslandBoundary>, true);
@@ -115,6 +126,7 @@ export default function LandingPage() {
     // the growth section and course cards to their existing motion systems.
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const revealGroups = [
+        ['.why-choose-heading > p, .why-choose-card, .why-choose-connector', 100],
         ['.feature-card', 80],
         ['.home-courses-carousel .services-heading .section-kicker, .home-courses-carousel .services-subheading, .home-courses-carousel .services-actions', 80],
         ['.academy-gallery-heading > div, .academy-gallery-heading > p, .academy-gallery-slot', 100],
@@ -473,5 +485,5 @@ export default function LandingPage() {
     return () => cleanups.forEach((cleanup) => cleanup());
   }, []);
 
-  return <div className="landing-page"><SiteHeader active="Homepage" demoHref="#contact" homePattern /><div ref={rootRef} dangerouslySetInnerHTML={{ __html: landingMarkup }} /></div>;
+  return <div className="landing-page"><SiteHeader active="Homepage" demoHref="#contact" homePattern referenceHome /><div ref={rootRef} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: landingMarkup }} /></div>;
 }

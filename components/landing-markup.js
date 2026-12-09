@@ -55,94 +55,25 @@ export const landingMarkup = String.raw`
 
       <section class="hero" id="top" aria-label="Smisha Share Market Academy">
         <div class="home-split-hero-mount">
-          <div class="home-split-hero" aria-labelledby="home-split-title">
-            <div class="home-split-video-panel">
-              <video class="home-split-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="/assets/hero-background.mp4" type="video/mp4" /></video>
-              <div class="home-split-video-wash" aria-hidden="true"></div>
+          <div class="sattva-hero sattva-hero--fallback" aria-labelledby="home-split-title">
+            <div class="sattva-hero-images" aria-hidden="true"><img class="sattva-hero-image is-active" src="/assets/home-hero/eon-free-zone.webp" alt="" fetchpriority="high" /></div>
+            <div class="sattva-hero-shade" aria-hidden="true"></div>
+            <div class="sattva-hero-content">
               <div class="home-split-copy home-split-copy--visible">
                 <p class="home-split-kicker">Pune's share market academy</p>
                 <h1 id="home-split-title"><span class="home-split-heading-line">Learn markets.</span><span class="home-split-heading-line home-split-heading-accent">Trade <em class="heading-gold">with clarity.</em></span></h1>
                 <p>Live market classes, expert mentorship, and risk-first training for decisions you can stand behind.</p>
                 <a class="home-split-cta" href="/contact">Book a free consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
               </div>
-              <div class="home-split-socials" aria-label="Follow Smisha Share Market">
-                <a href="https://www.facebook.com/SmishaShareMarketClasses" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
-                <a href="https://www.instagram.com/smisha_share_market" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a>
-                <a href="https://www.youtube.com/@smishasharemarket" target="_blank" rel="noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span></a>
-                <a href="https://in.linkedin.com/company/smishasharemarket" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-              </div>
-              <div class="home-split-info-card"><span class="home-split-info-number">01.</span><strong class="home-split-info-title">Live Classes</strong><p>Learn directly from live market sessions and real chart discussions.</p></div>
+              <div class="sattva-hero-details"><span>01.</span> <strong>Live Classes</strong><p>Learn directly from live market sessions and real chart discussions.</p><a href="/courses">Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
             </div>
-            <div class="home-split-gallery-panel home-split-gallery-fallback">
-              <img class="home-split-gallery-image home-split-gallery-image--0 is-active" src="/assets/home-hero/business-news.webp" alt="A person reading the business section of a newspaper" fetchpriority="high" />
-              <img class="home-split-gallery-image home-split-gallery-image--1" src="/assets/home-hero/market-quotes.webp" alt="" />
-              <img class="home-split-gallery-image home-split-gallery-image--2" src="/assets/home-hero/buy-sell.webp" alt="" />
-              <img class="home-split-gallery-image home-split-gallery-image--3" src="/assets/home-hero/trading-workspace.webp" alt="" />
-              <div class="home-split-gallery-wash" aria-hidden="true"></div>
-              <a class="home-split-read-more" href="/courses">Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <div class="sattva-hero-socials" aria-label="Follow Smisha Share Market">
+              <a href="https://www.facebook.com/SmishaShareMarketClasses" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+              <a href="https://www.instagram.com/smisha_share_market" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+              <a href="https://www.youtube.com/@smishasharemarket" target="_blank" rel="noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+              <a href="https://in.linkedin.com/company/smishasharemarket" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
             </div>
-          </div>
-        </div>
-        <div class="keynote-glow keynote-glow-one" aria-hidden="true"></div>
-        <div class="keynote-glow keynote-glow-two" aria-hidden="true"></div>
-        <div class="smisha-hero-lightwash" aria-hidden="true"></div>
-        <div class="smisha-hero-architecture" aria-hidden="true"></div>
-        <div class="smisha-hero-bull" aria-hidden="true"></div>
-        <div class="smisha-hero-grid" aria-hidden="true"></div>
-        <div class="smisha-hero-candles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="keynote-hero-inner">
-          <div class="keynote-copy">
-            <div class="keynote-heading">
-              <p class="keynote-kicker">PUNE'S LEADING SHARE MARKET ACADEMY</p>
-              <h1 id="keynote-title" class="keynote-title"><span>Pune learns to trade</span><em>with Smisha,</em><span>then trades with confidence.</span></h1>
-              <h1 class="keynote-title-mobile"><span>Learn</span><span class="mobile-title-to">to</span><span>trade</span><span>with</span><em>Smisha</em></h1>
-            </div>
-            <div class="keynote-actions">
-              <p class="keynote-description">Live market classes, expert mentorship, and risk-first training for Pune learners who want to understand the market, make better decisions, and build lasting confidence.</p>
-              <a href="/contact" class="keynote-button"><i class="fa-regular fa-calendar-days keynote-calendar-icon" aria-hidden="true"></i><span>Get your free consultation</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-              <p class="keynote-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Pune-based. Live, online, and offline learning.</p>
-            </div>
-          </div>
-          <div class="keynote-stage" aria-hidden="true">
-            <img decoding="async" loading="lazy" class="keynote-speaker keynote-speaker--one" src="/assets/sushil-keynote-mic-01.webp" alt="" />
-            <img decoding="async" loading="lazy" class="keynote-speaker keynote-speaker--two" src="/assets/sushil-keynote-mic-02.webp" alt="" />
-            <img decoding="async" loading="lazy" class="keynote-speaker keynote-speaker--three" src="/assets/sushil-keynote-mic-03.webp" alt="" />
-          </div>
-          <div class="mobile-hero-trust" aria-label="Trusted by more than 2,500 learners in Pune">
-            <div class="mobile-hero-faces" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p>Trusted by <strong>2,500+</strong><br />learners in Pune</p>
-          </div>
-        </div>
-        <div class="home-hero-video-mount"></div>
-        <div class="video-overlay" aria-hidden="true"></div>
-        <div class="orbit orbit-left" aria-hidden="true"></div>
-        <div class="orbit orbit-right" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <p class="eyebrow">India’s Practical Stock Market Academy</p>
-          <h1 id="hero-title" class="hero-title" aria-label="Master the Art of Trading and Investing"><strong><i class="hero-word" style="--word-delay:.08s">Master</i> <i class="hero-word" style="--word-delay:.18s">the</i> <i class="hero-word" style="--word-delay:.28s">Art</i> <i class="hero-word" style="--word-delay:.38s">of</i></strong><span><i class="hero-word" style="--word-delay:.51s">Trading</i> <i class="hero-word" style="--word-delay:.62s">&amp;</i> <i class="hero-word" style="--word-delay:.71s">Investing</i></span></h1>
-
-          <div class="hero-content">
-            <div class="intro-copy">
-              <p><b>Learn smarter.</b> Build market confidence with live, practical training in Equity, Forex, and Crypto—from beginner to advanced.</p>
-              <a href="#contact" class="primary-button">Book a Demo</a>
-              <div class="client-proof">
-                <div class="faces" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <p><b>2500+ students</b> are learning to trade smarter</p>
-              </div>
-            </div>
-
-            <div class="person-stage">
-              <div class="person-glow" aria-hidden="true"></div>
-              <img decoding="async" src="/assets/smisha-coach-hero-pointing.webp" alt="Smisha Share Market instructor pointing upward" />
-            </div>
-
-            <div class="progress-card" aria-label="Consulting performance metrics">
-              <div class="metric"><div><span>Technical Analysis</span><b>92%</b></div><i><em style="--progress:92%"></em></i></div>
-              <div class="metric"><div><span>Risk Management</span><b>88%</b></div><i><em style="--progress:88%"></em></i></div>
-              <div class="metric"><div><span>Trading Psychology</span><b>95%</b></div><i><em style="--progress:95%"></em></i></div>
-            </div>
+            <div class="sattva-hero-rail" aria-hidden="true">Live Classes</div>
           </div>
         </div>
       </section>
@@ -156,38 +87,47 @@ export const landingMarkup = String.raw`
         </div>
       </div>
 
-      <div class="home-brand-interlude" aria-hidden="true">
-        <div class="home-brand-interlude-track">
-          <div class="home-brand-interlude-group"><span class="home-brand-interlude-word"><span class="home-brand-letter" data-letter="S">S</span><span class="home-brand-letter" data-letter="m">m</span><span class="home-brand-letter" data-letter="i">i</span><span class="home-brand-letter" data-letter="s">s</span><span class="home-brand-letter" data-letter="h">h</span><span class="home-brand-letter" data-letter="a">a</span></span><span class="home-brand-interlude-mark">✳</span><span class="home-brand-interlude-word"><span class="home-brand-letter" data-letter="S">S</span><span class="home-brand-letter" data-letter="m">m</span><span class="home-brand-letter" data-letter="i">i</span><span class="home-brand-letter" data-letter="s">s</span><span class="home-brand-letter" data-letter="h">h</span><span class="home-brand-letter" data-letter="a">a</span></span><span class="home-brand-interlude-mark">✳</span></div>
-          <div class="home-brand-interlude-group"><span class="home-brand-interlude-word"><span class="home-brand-letter" data-letter="S">S</span><span class="home-brand-letter" data-letter="m">m</span><span class="home-brand-letter" data-letter="i">i</span><span class="home-brand-letter" data-letter="s">s</span><span class="home-brand-letter" data-letter="h">h</span><span class="home-brand-letter" data-letter="a">a</span></span><span class="home-brand-interlude-mark">✳</span><span class="home-brand-interlude-word"><span class="home-brand-letter" data-letter="S">S</span><span class="home-brand-letter" data-letter="m">m</span><span class="home-brand-letter" data-letter="i">i</span><span class="home-brand-letter" data-letter="s">s</span><span class="home-brand-letter" data-letter="h">h</span><span class="home-brand-letter" data-letter="a">a</span></span><span class="home-brand-interlude-mark">✳</span></div>
-        </div>
-      </div>
-
-      <section class="market-growth-section" aria-labelledby="market-growth-title">
-        <div class="market-growth-chart" aria-hidden="true"></div>
-        <div class="market-growth-layout">
-          <div class="market-growth-image">
-            <img src="/assets/financial-growth-tree-v2.png" alt="A leafy tree growing from gold coins, held by a grayscale hand in front of a peach marble panel" loading="lazy" decoding="async" />
-            <img class="market-growth-watermark" src="/assets/smisha-logo-black-transparent.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <section class="home-offer-strip" aria-label="Market platforms, publications, and course offer">
+        <div class="home-offer-brands" aria-label="Angel One, Dhan, Hindustan Times, Sakal, and Pune Chronicle">
+          <div class="home-offer-brands-track" aria-hidden="true">
+            <div class="home-offer-brands-group"><img src="/assets/about/angel-one-logo.webp" alt="" /><img src="/assets/about/dhan-logo.webp" alt="" /><img src="/assets/press-logos/hindustan-times.png" alt="" /><img src="/assets/press-logos/sakal.jpg" alt="" /><img src="/assets/press-logos/pune-chronicle.webp" alt="" /></div>
+            <div class="home-offer-brands-group"><img src="/assets/about/angel-one-logo.webp" alt="" /><img src="/assets/about/dhan-logo.webp" alt="" /><img src="/assets/press-logos/hindustan-times.png" alt="" /><img src="/assets/press-logos/sakal.jpg" alt="" /><img src="/assets/press-logos/pune-chronicle.webp" alt="" /></div>
           </div>
-          <div class="market-growth-copy">
-            <p class="market-growth-kicker">A better way to learn the market</p>
-            <h2 class="market-growth-heading-slot" id="market-growth-title">
-              <span class="market-growth-heading-line">Learn with confidence.</span>
-              <span class="market-growth-heading-line market-growth-heading-accent">Grow <em class="heading-gold">with discipline.</em></span>
-            </h2>
-            <p class="market-growth-description">For over 10 years, Smisha Share Market has helped Pune learners build practical stock-market skills. Our mentor-led courses connect chart reading and market behavior with risk management and disciplined decision-making—so you can build your knowledge step by step, not chase shortcuts.</p>
-            <div class="market-growth-points">
-              <article class="market-growth-point">
-                <h3>Build a clear foundation</h3>
-                <p>Understand price action, technical analysis, and market structure through guided lessons and practical examples.</p>
-              </article>
-              <article class="market-growth-point">
-                <h3>Make more considered decisions</h3>
-                <p>Learn to plan trades, manage risk, and review your choices with a process designed to build consistency.</p>
-              </article>
-            </div>
-            <a class="market-growth-cta" href="#services">Explore our courses</a>
+        </div>
+        <div class="home-offer-content">
+          <div class="home-offer-clock" aria-label="Daily countdown resets at midnight India time">
+            <div><b data-offer-hours>--</b><span>Hours</span></div><div><b data-offer-minutes>--</b><span>Minutes</span></div><div><b data-offer-seconds>--</b><span>Seconds</span></div>
+          </div>
+          <div class="home-offer-copy"><strong>30% off on all courses</strong><span>Save on your course today</span></div>
+          <a href="/courses">Explore courses</a>
+        </div>
+      </section>
+
+      <section class="why-choose-section" aria-labelledby="why-choose-title">
+        <div class="why-choose-inner">
+          <div class="why-choose-heading">
+            <p class="section-kicker">THE SMISHA DIFFERENCE</p>
+            <h2 id="why-choose-title">Why choose <em>Smisha?</em></h2>
+            <p>Experience, practical learning, and a community that grows together.</p>
+          </div>
+          <div class="why-choose-list why-choose-centered">
+            <article class="why-choose-card">
+              <div class="why-choose-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M6 41h37M9 40V29h7v11M20 40V22h7v18M31 40V12h7v28"/><path d="M9 24 20 17l8 1 11-10M34 8h5v5"/><path d="M31 12h7v28h-7z" fill="#D4AF37" fill-opacity=".35"/></svg></div>
+              <div class="why-choose-copy"><span>EXPERIENCE THAT MATTERS</span><h3>15+ years of market experience</h3><p>Learn from an approach shaped by over 15 years of market research and experience, with lessons that connect market concepts to real charts and decisions.</p><ul class="why-choose-benefits"><li>Practical chart reading and market structure</li><li>Risk management and disciplined trade planning</li></ul><a class="why-choose-action" href="/courses">Explore our courses</a></div>
+              <div class="why-choose-image"><img src="/assets/why-choose/experience.webp" alt="Smisha's 15 years of stock market experience" loading="lazy" decoding="async" /></div>
+            </article>
+            <svg class="why-choose-connector why-choose-connector--right" viewBox="0 0 140 70" aria-hidden="true"><path d="M12 3 C 8 39, 87 22, 119 58"/><path d="M105 55 L120 59 L119 44"/></svg>
+            <article class="why-choose-card why-choose-card--reverse">
+              <div class="why-choose-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="5" fill="#D4AF37" fill-opacity=".4"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8"/></svg></div>
+              <div class="why-choose-copy"><span>ROOTED IN PUNE</span><h3>A trusted name in Pune</h3><p>Meet the team and experience the learning environment for yourself. Our Pune institute brings classroom guidance and practical market discussions together.</p><ul class="why-choose-benefits"><li>In-person learning and mentor guidance</li><li>Workshops and a community of market learners</li></ul><a class="why-choose-action" href="/contact">Plan your visit</a></div>
+              <div class="why-choose-image why-choose-image--press"><img src="/assets/why-choose/pune-chronicle.webp" alt="Pune Chronicle feature about Smisha's financial education workshop" loading="lazy" decoding="async" /></div>
+            </article>
+            <svg class="why-choose-connector why-choose-connector--left" viewBox="0 0 140 70" aria-hidden="true"><path d="M128 3 C 132 39, 53 22, 21 58"/><path d="M35 55 L20 59 L21 44"/></svg>
+            <article class="why-choose-card">
+              <div class="why-choose-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M5 17 14 8h20l9 9-19 23L5 17Z" fill="#D4AF37" fill-opacity=".25"/><path d="M5 17 14 8h20l9 9-19 23L5 17Zm0 0h38M14 8l5 9 5 23 5-23 5-9M19 17l5-9 5 9"/></svg></div>
+              <div class="why-choose-copy"><span>GROW WITH CONFIDENCE</span><h3>Focused on student success</h3><p>Build skills at your own pace with a clear learning path, practical examples, and guidance that helps you put market concepts into practice.</p><ul class="why-choose-benefits"><li>Build a foundation before moving to advanced topics</li><li>Practice with real charts and guided discussions</li></ul><a class="why-choose-action" href="/courses">Find your learning path</a></div>
+              <div class="why-choose-image"><img src="/assets/why-choose/student-success.webp" alt="Student success in stock market learning" loading="lazy" decoding="async" /></div>
+            </article>
           </div>
         </div>
       </section>

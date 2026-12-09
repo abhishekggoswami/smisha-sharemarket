@@ -132,7 +132,9 @@
   .landing-page .footer-contact-strip { animation: faq-teal-gradient 12s ease-in-out infinite alternate; }
 }
 .landing-page .footer-contact-strip a { color: #fff; }
-.landing-page .site-footer { background: #0A2E2E; }
+.landing-page .site-footer {
+  background: linear-gradient(90deg, rgba(42,113,102,.96) 0%, rgba(24,84,77,.97) 28%, rgba(10,46,46,.98) 58%, rgba(6,32,32,.98) 100%), url('/assets/home-hero/market-quotes.webp') center / cover no-repeat;
+}
 .landing-page .cta-faq-background { background: linear-gradient(120deg, #f8fcfa, #e8f5f1 55%, #f5fbf9); }
 .landing-page > .site-header.home-pattern-header .appointment,
 .landing-page .home-courses-carousel .services-button,
@@ -761,3 +763,203 @@
 .india-model-pin:is(:hover, :focus-visible) { outline: 2px solid #f5d77b; outline-offset: 0; }
 .landing-page .india-map-credit { color: rgba(224,236,231,.55); display: block; font-size: 9px; margin: 18px auto 0; text-align: center; text-decoration: none; width: fit-content; }
 .landing-page .india-map-credit:hover { color: #fff; text-decoration: underline; }
+
+/* Why choose Smisha: three alternating reasons. */
+.landing-page .why-choose-section { padding: clamp(68px, 7vw, 104px) 24px; background: linear-gradient(145deg, #f9fcfb, #eaf5f1); }
+.landing-page .why-choose-inner { max-width: 1060px; margin: 0 auto; }
+.landing-page .why-choose-heading { text-align: center; margin: 0 auto 42px; }
+.landing-page .why-choose-heading .section-kicker { justify-content: center; color: #1b5e5e; }
+.landing-page .why-choose-heading h2 { margin: 12px 0; color: #0a2e2e; font-size: clamp(32px, 4vw, 48px); line-height: 1.15; letter-spacing: -.035em; }
+.landing-page .why-choose-heading h2 em { color: #c49b24; font-family: Georgia, serif; }
+.landing-page .why-choose-heading > p:last-child { margin: 0; color: #556760; font-size: 16px; }
+.landing-page .why-choose-list { display: grid; gap: 22px; }
+.landing-page .why-choose-card { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(230px, 34%); align-items: center; gap: 22px; width: min(100%, 940px); min-height: 196px; padding: 16px 16px 16px 28px; background: #fff; border: 1px solid rgba(27,94,94,.11); border-radius: 16px; box-shadow: 0 10px 30px rgba(10,46,46,.09); }
+.landing-page .why-choose-card--reverse { justify-self: end; grid-template-columns: minmax(230px, 34%) 64px minmax(0, 1fr); padding: 16px 28px 16px 16px; }
+.landing-page .why-choose-card--reverse .why-choose-image { grid-column: 1; grid-row: 1; }
+.landing-page .why-choose-card--reverse .why-choose-icon { grid-column: 2; grid-row: 1; }
+.landing-page .why-choose-card--reverse .why-choose-copy { grid-column: 3; grid-row: 1; }
+.landing-page .why-choose-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #1b5e5e; color: #fff; font-size: 23px; }
+.landing-page .why-choose-copy { border-left: 1px solid #bdd6ce; padding-left: 22px; }
+.landing-page .why-choose-copy span { display: block; color: #997619; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+.landing-page .why-choose-copy h3 { margin: 8px 0; color: #0a2e2e; font-size: clamp(19px, 2vw, 24px); line-height: 1.2; }
+.landing-page .why-choose-copy p { margin: 0; color: #556760; font-size: 15px; line-height: 1.6; }
+.landing-page .why-choose-image { height: 164px; overflow: hidden; border-radius: 10px; background: #eaf2ef; }
+.landing-page .why-choose-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.landing-page .why-choose-image--press img { object-fit: contain; }
+@media (max-width: 700px) {
+  .landing-page .why-choose-section { padding: 60px 18px; }
+  .landing-page .why-choose-heading { margin-bottom: 30px; }
+  .landing-page .why-choose-card, .landing-page .why-choose-card--reverse { grid-template-columns: 48px minmax(0, 1fr); gap: 15px; padding: 18px; }
+  .landing-page .why-choose-card--reverse .why-choose-icon { grid-column: 1; grid-row: 1; }
+  .landing-page .why-choose-card--reverse .why-choose-copy { grid-column: 2; grid-row: 1; }
+  .landing-page .why-choose-card .why-choose-image, .landing-page .why-choose-card--reverse .why-choose-image { grid-column: 1 / -1; grid-row: 2; height: auto; aspect-ratio: 16 / 9; }
+  .landing-page .why-choose-icon { width: 46px; height: 46px; font-size: 19px; align-self: start; }
+  .landing-page .why-choose-copy { padding-left: 15px; }
+}
+
+/* Match the enrollment cards while keeping the alternating image layout. */
+.landing-page .why-choose-inner { max-width: 1200px; }
+.landing-page .why-choose-heading { margin-bottom: 55px; }
+.landing-page .why-choose-list { gap: 0; }
+.landing-page .why-choose-card { position: relative; width: min(100%, 1040px); min-height: 250px; padding: 30px 24px 30px 35px; border: 0; border-radius: 20px; box-shadow: 0 10px 26px rgba(10,46,46,.12); }
+.landing-page .why-choose-card--reverse { padding: 30px 35px 30px 24px; }
+.landing-page .why-choose-copy { border: 0; padding-left: 0; }
+.landing-page .why-choose-copy span { position: absolute; top: -20px; left: 28px; padding: 12px 18px; background: #d4af37; color: #101010; border-radius: 13px 13px 3px 3px; box-shadow: 0 6px 12px rgba(0,0,0,.12); font-size: 14px; letter-spacing: 0; }
+.landing-page .why-choose-icon { background: transparent; color: #315753; font-size: 30px; }
+.landing-page .why-choose-copy h3 { font-size: clamp(21px, 2.2vw, 27px); }
+.landing-page .why-choose-copy p { font-size: 16px; }
+.landing-page .why-choose-image { height: 190px; }
+.landing-page .why-choose-connector { display: block; width: 140px; height: 65px; margin: -2px 40px 18px; overflow: visible; fill: none; stroke: #2b7a7a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.landing-page .why-choose-connector path:first-child { stroke-dasharray: 3 6; }
+.landing-page .why-choose-connector--right { justify-self: end; }
+.landing-page .why-choose-connector--left { justify-self: start; }
+@media (max-width: 700px) {
+  .landing-page .why-choose-card, .landing-page .why-choose-card--reverse { min-height: 0; padding: 32px 20px 20px; }
+  .landing-page .why-choose-copy span { left: 20px; font-size: 12px; }
+  .landing-page .why-choose-copy { padding-left: 0; }
+  .landing-page .why-choose-connector { width: 105px; height: 50px; margin: 0 18px 18px; }
+}
+
+/* The decorative React Bits ribbon sits behind the content. */
+.landing-page .why-choose-section { position: relative; overflow: hidden; isolation: isolate; }
+.landing-page .why-choose-inner { position: relative; z-index: 1; }
+.landing-page .why-choose-ribbon-slot { position: absolute; z-index: 0; width: 145%; left: -22.5%; top: 28%; pointer-events: none; opacity: .13; }
+.landing-page .why-choose-ribbon-slot > div { position: relative; width: 100%; overflow: hidden; }
+.landing-page .why-choose-ribbon-slot svg { display: block; width: 100%; height: auto; }
+.landing-page .why-choose-ribbon-slot .invisible { visibility: hidden; pointer-events: none; }
+.landing-page .why-choose-heading h2 { font-family: 'Plus Jakarta Sans', sans-serif; }
+.landing-page .why-choose-heading h2 .heading-gold, .landing-page .why-choose-heading h2 .heading-gold * { color: #c49b24; }
+.landing-page .why-choose-icon svg { display: block; width: 52px; height: 52px; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .landing-page .why-choose-card { transition: opacity .75s ease, transform .55s cubic-bezier(.2,.75,.25,1), box-shadow .35s ease; }
+  .landing-page .why-choose-image img { transition: transform .6s cubic-bezier(.2,.75,.25,1); }
+  .landing-page .why-choose-icon svg, .landing-page .enrollment-icon svg { animation: why-icon-float 4s ease-in-out infinite; }
+  .landing-page .why-choose-card:nth-of-type(2) .why-choose-icon svg { animation-delay: -.9s; }
+  .landing-page .why-choose-card:nth-of-type(3) .why-choose-icon svg { animation-delay: -1.8s; }
+  .landing-page .why-choose-card:nth-of-type(1) .why-choose-icon svg path:nth-of-type(2) { stroke-dasharray: 45; animation: enrollment-chart-line 5s ease-in-out infinite; }
+  .landing-page .why-choose-card:nth-of-type(2) .why-choose-icon svg circle:nth-of-type(3) { transform-box: fill-box; transform-origin: center; animation: enrollment-target-center 4s ease-in-out infinite; }
+  .landing-page .why-choose-card:nth-of-type(3) .why-choose-icon svg path:first-child { transform-box: fill-box; transform-origin: center; animation: enrollment-gem-shine 4.2s ease-in-out infinite; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .landing-page .why-choose-card:not(.home-reveal-pending):hover { transform: translateY(-7px); box-shadow: 0 22px 40px rgba(10,46,46,.18); }
+  .landing-page .why-choose-card:hover .why-choose-image img { transform: scale(1.045); }
+}
+@keyframes why-icon-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (max-width: 700px) {
+  .landing-page .why-choose-ribbon-slot { width: 220%; left: -60%; top: 34%; }
+  .landing-page .why-choose-icon svg { width: 44px; height: 44px; }
+}
+
+/* Allow the ribbon to pass behind the neighbouring sections. */
+.landing-page .why-choose-section { overflow: visible; isolation: auto; }
+.landing-page .why-choose-inner { z-index: 2; }
+.landing-page .why-choose-ribbon-slot { width: 180%; left: -40%; top: 50%; transform: translateY(-50%) rotate(-8deg); opacity: 1; }
+.landing-page .why-choose-ribbon-slot > div { overflow: visible; }
+.landing-page .why-choose-ribbon-slot svg { overflow: visible; }
+@media (max-width: 700px) {
+  .landing-page .why-choose-ribbon-slot { width: 220%; left: -60%; top: 50%; }
+}
+
+/* Use the same homepage heading typography and gold accent. */
+.landing-page .page-shell #why-choose-title,
+.landing-page .page-shell #why-choose-title * { font-family: 'Plus Jakarta Sans', sans-serif !important; font-style: normal !important; }
+.landing-page .page-shell #why-choose-title { color: #101010; font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: normal; }
+.landing-page .page-shell #why-choose-title :is(.heading-gold, em),
+.landing-page .page-shell #why-choose-title :is(.heading-gold, em) * { color: #D4AF37 !important; font-family: 'Playfair Display', serif !important; font-style: italic !important; }
+@media (min-width: 768px) { .landing-page .page-shell #why-choose-title { font-size: 36px; } }
+@media (min-width: 1024px) { .landing-page .page-shell #why-choose-title { font-size: 48px; } }
+/* Keep the ribbon above section backgrounds and behind their content. */
+.landing-page .why-choose-ribbon-slot { opacity: .8; }
+.landing-page .page-shell .why-choose-section + .below-hero { z-index: auto; }
+.landing-page .page-shell .why-choose-section + .below-hero > .services-section { isolation: auto; }
+.landing-page .page-shell .why-choose-section + .below-hero > .services-section > .home-courses-slot { z-index: 2; }
+.landing-page .why-choose-ribbon-slot { z-index: 1; }
+/* The ribbon passes underneath the neighboring section backgrounds. */
+.landing-page .why-choose-ribbon-slot { opacity: .85; }
+.landing-page .page-shell .why-choose-section + .below-hero { z-index: 2; }
+
+/* Compact the reasons section and meet the courses section cleanly. */
+.landing-page .why-choose-section { padding-block: clamp(52px, 5.7vw, 85px); }
+.landing-page .why-choose-heading { margin-bottom: 45px; }
+.landing-page .why-choose-card { min-height: 212px; padding-block: 22px; }
+.landing-page .why-choose-image { height: 164px; }
+.landing-page .why-choose-connector { height: 52px; margin-bottom: 15px; }
+.landing-page .page-shell .why-choose-section + .below-hero { padding-top: 0; }
+.landing-page .page-shell .why-choose-section + .below-hero > .services-section { margin-top: 0; }
+/* Each half is identical so the five-logo train loops without a seam. */
+.landing-page .home-offer-brands-track { width: max-content; }
+.landing-page .home-offer-brands-group { flex: none; width: max-content; justify-content: flex-start; gap: clamp(36px, 4vw, 65px); padding: 0 clamp(18px, 2vw, 32px); }
+.landing-page .home-offer-brands-group img { flex: none; width: auto; max-width: 155px; max-height: 38px; object-fit: contain; }
+@media (max-width: 700px) {
+  .landing-page .why-choose-section { padding-block: 50px; }
+  .landing-page .why-choose-card, .landing-page .why-choose-card--reverse { min-height: 0; padding: 30px 20px 18px; }
+  .landing-page .why-choose-card .why-choose-image { height: auto; }
+  .landing-page .why-choose-connector { height: 43px; margin-bottom: 15px; }
+  .landing-page .home-offer-brands-group img { max-width: 130px; max-height: 34px; }
+}
+
+/* Center the existing cards and stack them in the normal page scroll. */
+.landing-page .why-choose-centered { display: block; }
+.landing-page .why-choose-centered > .why-choose-card { margin: 0 auto 48px; }
+.landing-page .why-choose-centered > .why-choose-card:last-child { margin-bottom: 0; }
+.landing-page .why-choose-centered > .why-choose-connector { display: none; }
+.landing-page .page-shell { overflow: clip; }
+.landing-page .why-choose-stack .scroll-stack-root, .landing-page .why-choose-stack .scroll-stack-inner { position: relative; width: 100%; }
+.landing-page .why-choose-stack .scroll-stack-root--internal { height: 100%; overflow-y: auto; overflow-x: hidden; }
+.landing-page .why-choose-stack .scroll-stack-slot { position: sticky; }
+.landing-page .why-choose-stack .scroll-stack-item { position: relative; width: min(100%, 1040px); margin: 0 auto; transform-origin: top center; will-change: transform; }
+.landing-page .why-choose-stack .scroll-stack-dim { position: absolute; inset: 0; border-radius: 20px; pointer-events: none; background: #0a2e2e; opacity: var(--scroll-stack-dim, 0); }
+.landing-page .why-choose-stack .why-choose-card { width: 100%; min-height: 260px; }
+@media (max-width: 700px) {
+  .landing-page .why-choose-stack .why-choose-card { min-height: 0; }
+  .landing-page .why-choose-centered > .why-choose-card { margin-bottom: 40px; }
+}
+
+/* Larger, conversion-focused stack cards over a moving square grid. */
+.landing-page .why-choose-section { position: relative; isolation: isolate; }
+.landing-page .why-choose-section::before { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(27,94,94,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(27,94,94,.075) 1px, transparent 1px); background-size: 48px 48px; }
+.landing-page .why-choose-inner { z-index: 1; }
+.landing-page .why-choose-stack .scroll-stack-item { width: min(100%, 1120px); }
+.landing-page .why-choose-centered .why-choose-card { min-height: 340px; grid-template-columns: 62px minmax(0, 1fr) minmax(300px, 37%); gap: 22px; padding: 42px 30px 36px; }
+.landing-page .why-choose-centered .why-choose-card--reverse { grid-template-columns: minmax(300px, 37%) 62px minmax(0, 1fr); }
+.landing-page .why-choose-centered .why-choose-copy > span { top: -25px; left: 28px; padding: 15px 22px; min-height: 50px; display: inline-flex; align-items: center; font-size: 16px; }
+.landing-page .why-choose-centered .why-choose-image { height: 245px; }
+.landing-page .why-choose-centered .why-choose-image img { object-fit: contain; }
+.landing-page .why-choose-centered .why-choose-copy h3 { margin: 0 0 10px; }
+.landing-page .why-choose-benefits { margin: 13px 0 15px; padding: 0; list-style: none; color: #355b55; font-size: 14px; line-height: 1.5; }
+.landing-page .why-choose-benefits li { position: relative; padding-left: 18px; margin-top: 5px; }
+.landing-page .why-choose-benefits li::before { content: ''; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: #d4af37; }
+.landing-page .why-choose-action { display: inline-flex; color: #1b5e5e; font-weight: 800; font-size: 14px; text-underline-offset: 4px; text-decoration-color: #d4af37; }
+.landing-page .why-choose-action:hover { color: #a77e0e; }
+.landing-page .why-choose-action:focus-visible { outline: 2px solid #1b5e5e; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .landing-page .why-choose-section::before { animation: why-grid-drift 14s linear infinite; }
+}
+@keyframes why-grid-drift { from { background-position: 0 0; } to { background-position: 48px 48px; } }
+@media (max-width: 700px) {
+  .landing-page .why-choose-centered .why-choose-card, .landing-page .why-choose-centered .why-choose-card--reverse { min-height: 0; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; padding: 42px 20px 20px; }
+  .landing-page .why-choose-centered .why-choose-copy > span { top: -22px; left: 20px; padding: 12px 17px; min-height: 44px; font-size: 14px; }
+  .landing-page .why-choose-centered .why-choose-card .why-choose-image { height: auto; aspect-ratio: 16 / 9; }
+}
+
+/* Pair each animated icon with a consistently sized gold card tab. */
+.landing-page .why-choose-centered .why-choose-card { grid-template-columns: minmax(0, 1fr) minmax(300px, 37%); gap: 28px; }
+.landing-page .why-choose-centered .why-choose-card--reverse { grid-template-columns: minmax(300px, 37%) minmax(0, 1fr); }
+.landing-page .why-choose-centered .why-choose-card--reverse .why-choose-copy { grid-column: 2; grid-row: 1; }
+.landing-page .why-choose-centered .why-choose-card--reverse .why-choose-image { grid-column: 1; grid-row: 1; }
+.landing-page .why-choose-centered .why-choose-copy > span { min-width: 285px; justify-content: center; padding-left: 52px; }
+.landing-page .why-choose-centered .why-choose-icon { position: absolute; z-index: 3; top: -20px; left: 39px; width: 40px; height: 40px; color: #173c37; }
+.landing-page .why-choose-centered .why-choose-icon svg { width: 31px; height: 31px; }
+@media (max-width: 700px) {
+  .landing-page .why-choose-centered .why-choose-card, .landing-page .why-choose-centered .why-choose-card--reverse { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 42px; }
+  .landing-page .why-choose-centered .why-choose-card--reverse .why-choose-copy { grid-column: 1; grid-row: 1; }
+  .landing-page .why-choose-centered .why-choose-card .why-choose-image, .landing-page .why-choose-centered .why-choose-card--reverse .why-choose-image { grid-column: 1; grid-row: 2; }
+  .landing-page .why-choose-centered .why-choose-copy > span { min-width: min(285px, calc(100% - 40px)); padding-left: 51px; }
+  .landing-page .why-choose-centered .why-choose-icon { top: -19px; left: 29px; width: 38px; height: 38px; }
+  .landing-page .why-choose-centered .why-choose-icon svg { width: 29px; height: 29px; }
+}
+
+/* Align every icon to the card rather than the reversed grid column. */
+.landing-page .why-choose-centered .why-choose-card .why-choose-icon { grid-column: auto; grid-row: auto; }
+/* Fade the moving grid in gradually from the top of the section. */
+.landing-page .why-choose-section::before { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.3) 30%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.3) 30%, #000 100%); }

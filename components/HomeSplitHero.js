@@ -5,36 +5,11 @@ import SplitText from './SplitText';
 
 const slides = [
   {
-    image: '/assets/home-hero/business-news.webp',
+    image: '/assets/home-hero/eon-free-zone.webp',
     number: '01.',
     label: 'Live Classes',
     description: 'Learn directly from live market sessions and real chart discussions.',
     href: '/courses',
-    alt: 'A person reading the business section of a newspaper',
-  },
-  {
-    image: '/assets/home-hero/market-quotes.webp',
-    number: '02.',
-    label: 'Mentorship',
-    description: 'Get guided support to build stronger market decisions.',
-    href: '/about',
-    alt: 'Stock market prices and charts displayed on a tablet',
-  },
-  {
-    image: '/assets/home-hero/buy-sell.webp',
-    number: '03.',
-    label: 'Workshops',
-    description: 'Build perspective through practical sessions with market educators.',
-    href: '/workshops',
-    alt: 'A hand holding cards marked buy and sell',
-  },
-  {
-    image: '/assets/home-hero/trading-workspace.webp',
-    number: '04.',
-    label: 'Market Skills',
-    description: 'Explore practical tools for understanding and analysing the markets.',
-    href: '/courses',
-    alt: 'Trading charts and a calculator on a desk',
   },
 ];
 
@@ -65,9 +40,18 @@ export default function HomeSplitHero() {
   const [activeText, setActiveText] = useState(0);
   const [textPhase, setTextPhase] = useState('visible');
   const [introReady, setIntroReady] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
   const textTransitionFrame = useRef();
   const slide = slides[active];
   const textSlide = textSlides[activeText];
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     const start = () => setIntroReady(true);
@@ -78,14 +62,15 @@ export default function HomeSplitHero() {
   }, []);
 
   useEffect(() => {
-    if (!introReady || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!introReady || reducedMotion || slides.length < 2) return undefined;
     // Leave enough time for the photo's slow zoom cycle to feel intentional.
-    const timer = window.setTimeout(() => setActive(index => (index + 1) % slides.length), 6800);
+    const timer = window.setTimeout(() => setActive(index => (index + 1) % slides.length), 11000);
     return () => window.clearTimeout(timer);
-  }, [introReady, active]);
+  }, [introReady, active, reducedMotion]);
 
   useEffect(() => {
-    if (!introReady || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (reducedMotion) { setTextPhase('visible'); return undefined; }
+    if (!introReady) return undefined;
 
     let hideTimer;
     let revealTimer;
@@ -105,17 +90,17 @@ export default function HomeSplitHero() {
       window.clearTimeout(revealTimer);
       window.cancelAnimationFrame(textTransitionFrame.current);
     };
-  }, [introReady]);
+  }, [introReady, reducedMotion]);
 
   const choose = (direction) => setActive(index => (index + direction + slides.length) % slides.length);
 
   return (
-    <section className={`home-split-hero ${introReady ? 'home-split-hero--intro-ready' : 'home-split-hero--intro-waiting'}`} aria-labelledby="home-split-title">
-      <div className="home-split-video-panel">
-        <video className="home-split-video" autoPlay muted loop playsInline preload="auto" aria-hidden="true">
-          <source src="/assets/hero-background.mp4" type="video/mp4" />
-        </video>
-        <div className="home-split-video-wash" aria-hidden="true" />
+    <section className={`sattva-hero ${introReady ? 'home-split-hero--intro-ready' : 'home-split-hero--intro-waiting'}`} aria-labelledby="home-split-title" aria-roledescription={slides.length > 1 ? 'carousel' : undefined}>
+      <div className="sattva-hero-images" aria-hidden="true">
+        {slides.map((item, index) => <img key={item.image} className={`sattva-hero-image${index === active ? ` is-active${introReady ? ' is-zooming' : ''}` : ''}`} src={item.image} alt="" fetchPriority={index === 0 ? 'high' : 'low'} />)}
+      </div>
+      <div key={active} className="sattva-hero-shade" aria-hidden="true" />
+      <div className="sattva-hero-content">
         <div className={`home-split-copy home-split-copy--${textPhase}`}>
           <p className="home-split-kicker">Pune&apos;s share market academy</p>
           <h1 id="home-split-title">
@@ -144,34 +129,24 @@ export default function HomeSplitHero() {
           <p>{textSlide.description}</p>
           <a className="home-split-cta" href="/contact" aria-label="Book a free consultation"><span className="glass-button-label" aria-hidden="true"><span>Book a free consultation</span><span>Let’s talk about your goals</span></span><i className="fa-solid fa-arrow-right" aria-hidden="true" /></a>
         </div>
-        <div className="home-split-socials" aria-label="Follow Smisha Share Market">
-          {socialLinks.map(([name, icon, href]) => <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={name}><i className={`fa-brands ${icon}`} aria-hidden="true" /><span>{name}</span></a>)}
-        </div>
-        <div className="home-split-info-card" aria-live="polite">
-          <span className="home-split-info-number">{slide.number}</span>
-          <strong className="home-split-info-title">{slide.label}</strong>
+        <div className="sattva-hero-details" aria-live="polite">
+          <span>{slide.number}</span> <strong>{slide.label}</strong>
           <p>{slide.description}</p>
+          <a href={slide.href}>Read More <i className="fa-solid fa-arrow-right" aria-hidden="true" /></a>
         </div>
       </div>
-      <div className="home-split-gallery-panel">
-        {slides.map((item, index) => <img
-          key={item.image}
-          className={`home-split-gallery-image home-split-gallery-image--${index}${index === active ? ` is-active${introReady ? ' is-zooming' : ''}` : ''}`}
-          src={item.image}
-          alt={index === active ? item.alt : ''}
-          aria-hidden={index !== active}
-          fetchPriority={index === 0 ? 'high' : 'low'}
-        />)}
-        <div className="home-split-gallery-wash" aria-hidden="true" />
-        <div className="home-split-gallery-dots" role="group" aria-label="Choose a market image">
-          {slides.map((item, index) => <button key={item.image} type="button" className={index === active ? 'is-active' : ''} aria-label={`Show ${item.label} image`} aria-pressed={index === active} onClick={() => setActive(index)} />)}
-        </div>
-        <div className="home-split-gallery-controls">
-          <button type="button" onClick={() => choose(-1)} aria-label="Show previous market image"><i className="fa-solid fa-arrow-left" aria-hidden="true" /></button>
-          <button type="button" onClick={() => choose(1)} aria-label="Show next market image"><i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
-        </div>
-        <a className="home-split-read-more" href={slide.href}>Read More <i className="fa-solid fa-arrow-right" aria-hidden="true" /></a>
+      <div className="sattva-hero-socials" aria-label="Follow Smisha Share Market">
+        {socialLinks.map(([name, icon, href]) => <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={name}><i className={`fa-brands ${icon}`} aria-hidden="true" /></a>)}
       </div>
+      {slides.length > 1 && <div className="sattva-hero-count" aria-hidden="true">{String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</div>}
+      {slides.length > 1 && <div className="sattva-hero-controls" role="group" aria-label="Choose a market image">
+        <button className="sattva-hero-arrow" type="button" onClick={() => choose(-1)} aria-label="Show previous market image">&#8249;</button>
+        <div className="sattva-hero-dots">
+          {slides.map((item, index) => <button key={item.image} type="button" className={index === active ? 'is-active' : ''} aria-label={`Show ${item.label} image`} aria-current={index === active ? 'true' : undefined} onClick={() => setActive(index)} />)}
+        </div>
+        <button className="sattva-hero-arrow" type="button" onClick={() => choose(1)} aria-label="Show next market image">&#8250;</button>
+      </div>}
+      <div className="sattva-hero-rail" aria-hidden="true">{slide.label}</div>
     </section>
   );
 }

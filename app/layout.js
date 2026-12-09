@@ -3,6 +3,7 @@ import './hero-refresh.css';
 import './home-palette-generated.css';
 import './home-headings.css';
 import './home-palette.css';
+import './sattva-hero.css';
 import MediaLifecycle from '../components/MediaLifecycle';
 import ClientNavigation from '../components/ClientNavigation';
 import LeadCapture from '../components/LeadCapture';
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <script src="/offer-clock.js" async />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://maps.google.com" />
