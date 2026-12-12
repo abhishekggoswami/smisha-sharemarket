@@ -29,12 +29,12 @@ export default function HomeSplitHero() {
         </defs>
         {[[167,35,1],[194,53,1],[222,76,1],[250,100,0],[278,124,0],[306,146,0],[334,122,0],[362,139,0],[390,118,0],[418,150,0],[446,125,0],[474,170,0],[502,156,0],[530,137,0],[558,152,0],[586,175,0],[614,195,0],[642,218,0],[670,246,0],[698,279,0],[726,310,0]].map(([x,h,gold],i)=><rect key={'volume'+i} x={x} y={574-h} width="18" height={h} fill={gold?'url(#br-bars-gold)':'url(#br-bars)'} opacity={Math.min(.92,.35+i*.031)}/>)}
         {candles.map(([x,y,h,gold],i)=><g key={i} transform={`translate(${x} ${y})`} opacity={Math.min(.96,.45+i*.025)}><path d={`M0 ${-9-(i%4)*4}V${h+9+(i%3)*4}`} stroke={gold?'#f7dfab':'#c5e7ce'} strokeWidth="1"/><rect x="-6.5" y="0" width="13" height={h} fill={gold?'url(#br-gold)':'url(#br-candle)'}/></g>)}
-        <path d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 724 42" stroke="#f8d66e" strokeWidth="7" fill="none" filter="url(#br-glow)" opacity=".85"/>
-        <path d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 724 42" stroke="url(#br-chart-line)" strokeWidth="2.2" fill="none"/>
-        <path className="br-shine br-chart-shine" d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 724 42" pathLength="100" stroke="#ffdf81" strokeWidth="8" strokeLinecap="round" strokeDasharray="7 93" fill="none" filter="url(#br-glow)"/>
-        <path className="br-shine br-chart-shine" d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 724 42" pathLength="100" stroke="#fff9da" strokeWidth="3" strokeLinecap="round" strokeDasharray="7 93" fill="none"/>
-        <path className="br-shine br-arrow-shine" d="M704 37 L738 19 L730 54 Z" fill="#ffd76c" filter="url(#br-glow)"/>
-        <path d="M704 37 L738 19 L730 54 Z" fill="#fffbe5"/>
+        <path d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 723 40" stroke="#f8d66e" strokeWidth="4.5" fill="none" filter="url(#br-glow)" opacity=".85"/>
+        <path d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 723 40" stroke="url(#br-chart-line)" strokeWidth="1.55" fill="none"/>
+        <path className="br-shine br-chart-shine" d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 723 40" pathLength="100" stroke="#ffdf81" strokeWidth="5" strokeLinecap="round" strokeDasharray="5 95" fill="none" filter="url(#br-glow)"/>
+        <path className="br-shine br-chart-shine" d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 723 40" pathLength="100" stroke="#fff9da" strokeWidth="1.9" strokeLinecap="round" strokeDasharray="5 95" fill="none"/>
+        <path className="br-shine br-arrow-shine" d="M711 38 L735 23 L730 49 Z" fill="#ffd76c" filter="url(#br-glow)"/>
+        <path d="M711 38 L735 23 L730 49 Z" fill="#fffbe5"/>
       </svg>
       <div className="bull-review-rock-extension" />
       <picture className="bull-review-art">
@@ -44,20 +44,21 @@ export default function HomeSplitHero() {
       <div className="bull-review-ground-haze" />
       <svg className="bull-review-stage-trim" viewBox="0 0 800 600" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="br-trim" x1="0" y1="1" x2=".8" y2="0"><stop stopColor="#faf8f3" stopOpacity="0"/><stop offset=".22" stopColor="#f3e6c8" stopOpacity=".5"/><stop offset=".52" stopColor="#e1c786"/><stop offset=".78" stopColor="#fff5db"/><stop offset="1" stopColor="#efd9a2"/></linearGradient>
-          <linearGradient id="br-trim-fold" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#f9efda" stopOpacity="0"/><stop offset=".5" stopColor="#cba857" stopOpacity=".65"/><stop offset="1" stopColor="#fff7de" stopOpacity=".75"/></linearGradient>
-          <linearGradient id="br-trim-edge" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#fff8df" stopOpacity="0"/><stop offset=".55" stopColor="#fff2b9"/><stop offset="1" stopColor="#fffdf1"/></linearGradient>
-          <pattern id="br-trim-lines" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0H2.5" stroke="#fff" strokeWidth=".55" strokeOpacity=".26"/></pattern>
-          <clipPath id="br-trim-clip"><path d="M-12 600 C81 410 191 147 369 0 H464 C241 136 123 421 20 600Z"/></clipPath>
+          <linearGradient id="br-trim" x1="0" y1="1" x2=".72" y2="0"><stop stopColor="#f8efdc"/><stop offset=".38" stopColor="#e5c98a"/><stop offset=".74" stopColor="#fff7e3"/><stop offset="1" stopColor="#f1deb0"/></linearGradient>
+          <linearGradient id="br-trim-fold" x1="0" y1="1" x2=".7" y2="0"><stop stopColor="#c7a155" stopOpacity=".36"/><stop offset=".48" stopColor="#dfbd74" stopOpacity=".48"/><stop offset=".8" stopColor="#fff8e4" stopOpacity=".32"/><stop offset="1" stopColor="#fff9ed" stopOpacity=".1"/></linearGradient>
+          <linearGradient id="br-trim-fade" gradientUnits="userSpaceOnUse" x1="0" y1="600" x2="0" y2="0"><stop offset="0" stopColor="#000"/><stop offset=".37" stopColor="#000"/><stop offset=".58" stopColor="#777"/><stop offset=".78" stopColor="#fff"/><stop offset="1" stopColor="#fff"/></linearGradient>
+          <mask id="br-trim-fade-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="600"><rect width="800" height="600" fill="url(#br-trim-fade)"/></mask>
+          <pattern id="br-trim-lines" width="2.1" height="2.1" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0H2.1" stroke="#b69a61" strokeWidth=".35" strokeOpacity=".19"/></pattern>
           <filter id="br-trim-halo" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
         </defs>
-        <path d="M-12 600 C81 410 191 147 369 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim)"/>
-        <path d="M-4 600 C108 384 211 151 418 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim-fold)"/>
-        <path d="M-12 600 C81 410 191 147 369 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim-lines)"/>
-        {Array.from({length:7},(_,i)=><path key={i} d={`M${-8+i*3} 600 C${83+i*5} 410 ${193+i*6} 147 ${374+i*12} 0`} stroke="#fff8e5" strokeOpacity=".19" strokeWidth=".65" fill="none" clipPath="url(#br-trim-clip)"/>)}
-        <path d="M20 600 C123 421 241 136 464 0" stroke="url(#br-trim-edge)" strokeWidth="1.6" fill="none"/>
-        <path className="br-shine br-trim-shine" d="M20 600 C123 421 241 136 464 0" pathLength="100" stroke="#ffe2a0" strokeWidth="10" strokeLinecap="round" strokeDasharray="10 90" fill="none" filter="url(#br-trim-halo)"/>
-        <path className="br-shine br-trim-shine" d="M20 600 C123 421 241 136 464 0" pathLength="100" stroke="#fff8db" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="10 90" fill="none"/>
+        <g mask="url(#br-trim-fade-mask)">
+          <path d="M-1 600 C94 409 205 153 383 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim)"/>
+          <path d="M8 600 C114 388 226 151 433 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim-fold)"/>
+          <path d="M-1 600 C94 409 205 153 383 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim-lines)"/>
+          <path d="M20 600 C123 421 241 136 464 0" stroke="#fff5d8" strokeWidth="1.15" fill="none"/>
+          <path className="br-shine br-trim-shine" d="M20 600 C123 421 241 136 464 0" pathLength="100" stroke="#ffe2a0" strokeWidth="7" strokeLinecap="round" strokeDasharray="8 92" fill="none" filter="url(#br-trim-halo)"/>
+          <path className="br-shine br-trim-shine" d="M20 600 C123 421 241 136 464 0" pathLength="100" stroke="#fff8db" strokeWidth="1.65" strokeLinecap="round" strokeDasharray="8 92" fill="none"/>
+        </g>
       </svg>
     </div>
     <div className="bull-review-copy">
@@ -68,7 +69,8 @@ export default function HomeSplitHero() {
     </div>
     <svg className="bull-review-ribbon" viewBox="0 0 1600 280" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="br-ivory-wave" x1="0" y1="0" x2="0.9" y2="1"><stop stopColor="#f1e4c7"/><stop offset=".3" stopColor="#faf5e9"/><stop offset=".68" stopColor="#fffdf4"/><stop offset="1" stopColor="#fff0c5"/></linearGradient>
+        <linearGradient id="br-ivory-wave" x1="0" y1="0" x2=".8" y2="1"><stop stopColor="#ead7a5"/><stop offset=".24" stopColor="#f0e2c5"/><stop offset=".62" stopColor="#f7efdf"/><stop offset="1" stopColor="#faf8f3"/></linearGradient>
+        <linearGradient id="br-left-fade" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#fff" stopOpacity="1"/><stop offset=".58" stopColor="#fff" stopOpacity=".85"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
         <linearGradient id="br-gold-wave" x1="0" y1="1" x2="0.75" y2="0"><stop stopColor="#a77b29"/><stop offset=".24" stopColor="#d4b56c"/><stop offset=".5" stopColor="#f6e4b1"/><stop offset=".68" stopColor="#ba913c"/><stop offset=".84" stopColor="#fff0bd"/><stop offset="1" stopColor="#d7b66d"/></linearGradient>
         <linearGradient id="br-green-wave" x1="0" y1="0" x2="1" y2=".4"><stop stopColor="#226b4b"/><stop offset=".58" stopColor="#1b5e45"/><stop offset="1" stopColor="#0e3c31"/></linearGradient>
         <linearGradient id="br-filament" x1="0" x2="1"><stop stopColor="#f9eac7" stopOpacity=".06"/><stop offset=".55" stopColor="#e5c674" stopOpacity=".65"/><stop offset="1" stopColor="#fff0be"/></linearGradient>
@@ -77,9 +79,11 @@ export default function HomeSplitHero() {
         <clipPath id="br-gold-wave-clip"><path d="M655 280 C838 170 951 205 1118 201 C1310 197 1461 73 1600 0 L1600 73 C1443 117 1358 174 1200 231 C1056 282 920 207 822 280Z"/></clipPath>
       </defs>
       {/* Ivory wave continues into the left foreground; emerald is introduced only from the gold crossing. */}
-      <path d="M0 120 C165 242 355 283 568 240 C756 202 849 192 1020 205 C1224 222 1426 125 1600 0 L1600 280 H0Z" fill="#faf8f3"/>
-      <path d="M0 120 C165 242 355 283 568 240 C756 202 849 192 1020 205 C1224 222 1426 125 1600 0 L1600 42 C1429 160 1247 249 1018 225 C835 208 761 231 570 262 C354 297 150 281 0 160Z" fill="url(#br-ivory-wave)"/>
-      <path d="M0 120 C165 242 355 283 568 240 C756 202 849 192 1020 205 C1224 222 1426 125 1600 0 L1600 42 C1429 160 1247 249 1018 225 C835 208 761 231 570 262 C354 297 150 281 0 160Z" fill="url(#br-ribbon-grain)" opacity=".65"/>
+      <path d="M0 62 C155 204 334 278 548 245 C745 215 848 189 1020 205 C1224 222 1426 125 1600 0 L1600 280 H0Z" fill="#faf8f3"/>
+      <path d="M0 62 C155 204 334 278 548 245 C745 215 848 189 1020 205 C1224 222 1426 125 1600 0 L1600 42 C1429 160 1247 249 1018 225 C835 208 761 231 570 275 C354 313 150 300 0 144Z" fill="url(#br-ivory-wave)"/>
+      <path d="M0 62 C155 204 334 278 548 245 C745 215 848 189 1020 205 C1224 222 1426 125 1600 0 L1600 42 C1429 160 1247 249 1018 225 C835 208 761 231 570 275 C354 313 150 300 0 144Z" fill="url(#br-ribbon-grain)" opacity=".65"/>
+      <path d="M0 62 C155 204 334 278 548 245 C745 215 848 189 1020 205 C810 197 690 259 590 280 H0Z" fill="url(#br-ivory-wave)"/>
+      {Array.from({length:8},(_,i)=><path key={'left-thread'+i} d={`M0 ${65+i*3} C155 ${207+i*3} 334 ${278+i*2} 548 ${245+i*2} C670 ${225+i*2} 735 ${211+i*2} 790 ${204+i*2}`} stroke="#d9bf84" strokeWidth=".55" opacity={.17-i*.012} fill="none"/>)}
       <path d="M655 280 C838 170 951 205 1118 201 C1310 197 1461 73 1600 0 L1600 280Z" fill="url(#br-green-wave)"/>
       <path d="M655 280 C838 170 951 205 1118 201 C1310 197 1461 73 1600 0 L1600 73 C1443 117 1358 174 1200 231 C1056 282 920 207 822 280Z" fill="url(#br-gold-wave)"/>
       <path d="M655 280 C838 170 951 205 1118 201 C1310 197 1461 73 1600 0 L1600 73 C1443 117 1358 174 1200 231 C1056 282 920 207 822 280Z" fill="url(#br-ribbon-grain)"/>
