@@ -19,10 +19,7 @@ export default function SiteHeader({ active = '', demoHref = '/#contact', homePa
       <a className="smisha-reference-brand" href="/" aria-label="Smisha Share Market Classes home"><span className="review4-logo-mark" aria-hidden="true"><img src="/assets/smisha-logo-navy.png" alt="" /></span><span className="review4-logo-wordmark"><strong>SMISHA</strong><small>SHARE MARKET CLASSES</small></span></a>
       <button className={`smisha-reference-menu${open ? ' is-open' : ''}`} type="button" onClick={() => setOpen(current => !current)} aria-controls="smisha-reference-navigation" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}><span /><span /></button>
       <nav id="smisha-reference-navigation" className={`smisha-reference-nav${open ? ' is-open' : ''}`} aria-label="Primary navigation" onKeyDown={event => { if(event.key === 'Escape'){event.currentTarget.querySelectorAll('details[open]').forEach(item => item.removeAttribute('open'));setOpen(false);} }}>
-        <a href="/" aria-current={active === 'Homepage' ? 'page' : undefined} onClick={()=>setOpen(false)}>Home</a>
-        <a href="/about" onClick={()=>setOpen(false)}>About</a>
-        {[['Courses',[['All courses','/courses']]],['Learning',[['Workshops','/workshops'],['All courses','/courses']]],['Resources',[['Library','/library'],['Calculators','/calculators']]]].map(([label,items]) => <details key={label} onToggle={event=>{if(event.currentTarget.open)event.currentTarget.parentElement.querySelectorAll('details[open]').forEach(item=>{if(item!==event.currentTarget)item.open=false;});}}><summary>{label}<i className="fa-solid fa-chevron-down" aria-hidden="true"/></summary><div className="review4-dropdown">{items.map(([name,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{name}</a>)}</div></details>)}
-        <a href="/contact" onClick={()=>setOpen(false)}>Contact</a>
+        {[[ 'Homepage','/' ],['About Us','/about'],['Courses','/courses'],['Workshops','/workshops'],['Library','/library'],['Calculators','/calculators'],['Contact','/contact']].map(([label,href]) => <a key={href} href={href} onClick={()=>setOpen(false)} aria-current={active===label?'page':undefined}>{label}</a>)}
       </nav>
     </header> : <>
     <div className={`site-topbar course-topbar${homePattern ? ' home-pattern-topbar' : ''}`}>
