@@ -36,11 +36,11 @@ export default function HomeSplitHero() {
           <filter id="br-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
         </defs>
         {Array.from({length:17},(_,i)=>{const h=[30,52,42,72,91,76,122,95,133,150,115,162,131,177,202,229,263][i];return <rect key={'volume'+i} x={112+i*38} y={590-h} width="18" height={h} fill="url(#br-bars)" opacity={.42+i*.026}/>;})}
-        {candles.map(([x,y,h,gold],i)=><g key={i} transform={`translate(${x*1.07+26} ${y})`} opacity={Math.min(.93,.39+i*.023)}><path d={`M0 ${-9-(i%4)*4}V${h+9+(i%3)*4}`} stroke={gold?'#f7dfab':'#c5e7ce'} strokeWidth="1"/><rect x="-5.5" y="0" width="11" height={h} fill={gold?'url(#br-gold)':'url(#br-candle)'}/></g>)}
-        <path d="M85 488 C152 475 180 396 232 368 C275 343 291 365 326 338 C380 298 407 230 459 226 C509 221 526 257 572 219 C622 178 650 121 731 48" stroke="#f8d66e" strokeWidth="7" fill="none" filter="url(#br-glow)" opacity=".85"/>
-        <path d="M85 488 C152 475 180 396 232 368 C275 343 291 365 326 338 C380 298 407 230 459 226 C509 221 526 257 572 219 C622 178 650 121 731 48" stroke="url(#br-chart-line)" strokeWidth="2.2" fill="none"/>
-        <path d="M713 43 L744 25 L737 60 Z" fill="#fffbe5" filter="url(#br-glow)"/>
-        <path d="M713 43 L744 25 L737 60 Z" fill="#fffbe5"/>
+        {candles.map(([x,y,h,gold],i)=><g key={i} transform={`translate(${x*1.04+27} ${y*.88+8})`} opacity={Math.min(.93,.39+i*.023)}><path d={`M0 ${-9-(i%4)*4}V${h+9+(i%3)*4}`} stroke={gold?'#f7dfab':'#c5e7ce'} strokeWidth="1"/><rect x="-5.5" y="0" width="11" height={h} fill={gold?'url(#br-gold)':'url(#br-candle)'}/></g>)}
+        <path d="M85 462 C152 449 180 361 232 333 C275 308 291 330 326 302 C380 258 407 196 459 195 C509 192 526 229 572 192 C622 153 650 104 731 42" stroke="#f8d66e" strokeWidth="7" fill="none" filter="url(#br-glow)" opacity=".85"/>
+        <path d="M85 462 C152 449 180 361 232 333 C275 308 291 330 326 302 C380 258 407 196 459 195 C509 192 526 229 572 192 C622 153 650 104 731 42" stroke="url(#br-chart-line)" strokeWidth="2.2" fill="none"/>
+        <path d="M713 38 L744 19 L737 54 Z" fill="#fffbe5" filter="url(#br-glow)"/>
+        <path d="M713 38 L744 19 L737 54 Z" fill="#fffbe5"/>
       </svg>
       <picture className="bull-review-art">
         <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/home-hero/bull-final.webp"/>
@@ -55,21 +55,27 @@ export default function HomeSplitHero() {
       <p className="bull-review-description">Live market classes, expert mentorship, and risk-first training for Pune learners.</p>
       <a href="/contact" className="bull-review-cta"><i className="fa-regular fa-calendar" aria-hidden="true"/> Get your free consultation <i className="fa-solid fa-arrow-right" aria-hidden="true"/></a>
     </div>
-    <svg className="bull-review-ribbon" viewBox="0 0 1600 240" preserveAspectRatio="none" aria-hidden="true">
+    <svg className="bull-review-ribbon" viewBox="0 0 1600 280" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="br-ribbon" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f8ead0"/><stop offset=".22" stopColor="#fffaf0"/><stop offset=".47" stopColor="#e5c47a"/><stop offset=".65" stopColor="#b58932"/><stop offset=".83" stopColor="#fff3cc"/><stop offset="1" stopColor="#d4af59"/></linearGradient>
-        <linearGradient id="br-silk" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#fffcf2"/><stop offset=".43" stopColor="#f3e3bf"/><stop offset=".75" stopColor="#fef8e7"/><stop offset="1" stopColor="#d2af59"/></linearGradient>
-        <linearGradient id="br-base" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#faf8f3"/><stop offset=".38" stopColor="#faf8f3"/><stop offset=".64" stopColor="#1b5e45"/><stop offset="1" stopColor="#0a2e2e"/></linearGradient>
-        <pattern id="br-fibers" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 0H3" stroke="#fff" strokeOpacity=".27" strokeWidth=".65"/></pattern>
-        <filter id="br-ribbon-glow"><feGaussianBlur stdDeviation="5"/></filter>
+        <linearGradient id="br-ivory-wave" x1="0" y1="0" x2="0.9" y2="1"><stop stopColor="#f1e4c7"/><stop offset=".3" stopColor="#faf5e9"/><stop offset=".68" stopColor="#fffdf4"/><stop offset="1" stopColor="#fff0c5"/></linearGradient>
+        <linearGradient id="br-gold-wave" x1="0" y1="1" x2="0.75" y2="0"><stop stopColor="#a77b29"/><stop offset=".24" stopColor="#d4b56c"/><stop offset=".5" stopColor="#f6e4b1"/><stop offset=".68" stopColor="#ba913c"/><stop offset=".84" stopColor="#fff0bd"/><stop offset="1" stopColor="#d7b66d"/></linearGradient>
+        <linearGradient id="br-green-wave" x1="0" y1="0" x2="1" y2=".4"><stop stopColor="#226b4b"/><stop offset=".58" stopColor="#1b5e45"/><stop offset="1" stopColor="#0e3c31"/></linearGradient>
+        <linearGradient id="br-filament" x1="0" x2="1"><stop stopColor="#f9eac7" stopOpacity=".06"/><stop offset=".55" stopColor="#e5c674" stopOpacity=".65"/><stop offset="1" stopColor="#fff0be"/></linearGradient>
+        <radialGradient id="br-flare"><stop stopColor="#fffbe8" stopOpacity=".95"/><stop offset=".25" stopColor="#fff1b8" stopOpacity=".58"/><stop offset="1" stopColor="#f8cf69" stopOpacity="0"/></radialGradient>
+        <pattern id="br-ribbon-grain" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path d="M0 0H2.5" stroke="#fff" strokeOpacity=".20" strokeWidth=".5"/></pattern>
+        <clipPath id="br-gold-wave-clip"><path d="M655 280 C838 170 951 205 1118 201 C1310 197 1461 73 1600 0 L1600 73 C1443 117 1358 174 1200 231 C1056 282 920 207 822 280Z"/></clipPath>
       </defs>
-      <path d="M0 48 C208 210 410 253 695 177 C917 119 1060 189 1267 128 Q1450 65 1600 0 L1600 240 H0Z" fill="url(#br-base)"/>
-      <path d="M0 48 C208 210 410 253 695 177 C917 119 1060 189 1267 128 Q1450 65 1600 0 L1600 53 Q1452 112 1278 158 C1065 215 917 151 704 203 C420 280 205 262 0 100Z" fill="url(#br-silk)"/>
-      <path d="M0 48 C208 210 410 253 695 177 C917 119 1060 189 1267 128 Q1450 65 1600 0 L1600 53 Q1452 112 1278 158 C1065 215 917 151 704 203 C420 280 205 262 0 100Z" fill="url(#br-fibers)"/>
-      <path d="M670 240 C850 154 1050 204 1267 128 Q1450 65 1600 0 L1600 65 Q1430 104 1278 166 C1050 248 900 182 806 240Z" fill="url(#br-ribbon)"/>
-      <path d="M670 240 C850 154 1050 204 1267 128 Q1450 65 1600 0" stroke="#fff5d4" strokeWidth="6" opacity=".8" filter="url(#br-ribbon-glow)" fill="none"/>
-      <path d="M0 48 C208 210 410 253 695 177 C917 119 1060 189 1267 128 Q1450 65 1600 0" stroke="#fff9e4" strokeWidth="1.8" fill="none"/>
-      <path d="M670 240 C850 154 1050 204 1267 128 Q1450 65 1600 0" stroke="#fff9e4" strokeWidth="1.8" fill="none"/>
+      {/* Ivory wave continues into the left foreground; emerald is introduced only from the gold crossing. */}
+      <path d="M0 120 C165 242 355 283 568 240 C756 202 849 192 1020 205 C1224 222 1426 125 1600 0 L1600 280 H0Z" fill="#faf8f3"/>
+      <path d="M0 120 C165 242 355 283 568 240 C756 202 849 192 1020 205 C1224 222 1426 125 1600 0 L1600 42 C1429 160 1247 249 1018 225 C835 208 761 231 570 262 C354 297 150 281 0 160Z" fill="url(#br-ivory-wave)"/>
+      <path d="M0 120 C165 242 355 283 568 240 C756 202 849 192 1020 205 C1224 222 1426 125 1600 0 L1600 42 C1429 160 1247 249 1018 225 C835 208 761 231 570 262 C354 297 150 281 0 160Z" fill="url(#br-ribbon-grain)" opacity=".65"/>
+      <path d="M655 280 C838 170 951 205 1118 201 C1310 197 1461 73 1600 0 L1600 280Z" fill="url(#br-green-wave)"/>
+      <path d="M655 280 C838 170 951 205 1118 201 C1310 197 1461 73 1600 0 L1600 73 C1443 117 1358 174 1200 231 C1056 282 920 207 822 280Z" fill="url(#br-gold-wave)"/>
+      <path d="M655 280 C838 170 951 205 1118 201 C1310 197 1461 73 1600 0 L1600 73 C1443 117 1358 174 1200 231 C1056 282 920 207 822 280Z" fill="url(#br-ribbon-grain)"/>
+      <path d="M655 280 C838 170 951 205 1118 201 C1310 197 1461 73 1600 0" stroke="#fff8dc" strokeWidth="2.3" fill="none"/>
+      {Array.from({length:5},(_,j)=><path key={j} d={`M${595+j*10} 280 C810 ${176+j*3} 953 ${207+j*3} 1118 ${201+j*2} C1310 ${197+j*2} 1461 ${73+j*3} 1600 ${j*5}`} stroke="url(#br-filament)" strokeWidth=".65" fill="none" opacity=".7"/>)}
+      <path d="M1018 280 C1218 244 1430 143 1600 78" stroke="#d3bc75" strokeWidth=".8" opacity=".5" fill="none"/>
+      <g clipPath="url(#br-gold-wave-clip)"><ellipse cx="868" cy="215" rx="82" ry="26" fill="url(#br-flare)"/><ellipse cx="1390" cy="139" rx="90" ry="25" fill="url(#br-flare)" transform="rotate(-27 1390 139)"/></g>
     </svg>
   </section>;
 }
