@@ -69,18 +69,18 @@ export const landingMarkup = String.raw`
       </div>
 
       <section class="home-offer-strip" aria-label="Market platforms, publications, and course offer">
-        <div class="home-offer-brands" aria-label="Angel One, Dhan, Hindustan Times, Sakal, and Pune Chronicle">
-          <div class="home-offer-brands-track" aria-hidden="true">
-            <div class="home-offer-brands-group"><img src="/assets/about/angel-one-logo.webp" alt="" /><img src="/assets/about/dhan-logo.webp" alt="" /><img src="/assets/press-logos/hindustan-times.png" alt="" /><img src="/assets/press-logos/sakal.jpg" alt="" /><img src="/assets/press-logos/pune-chronicle.webp" alt="" /></div>
-            <div class="home-offer-brands-group"><img src="/assets/about/angel-one-logo.webp" alt="" /><img src="/assets/about/dhan-logo.webp" alt="" /><img src="/assets/press-logos/hindustan-times.png" alt="" /><img src="/assets/press-logos/sakal.jpg" alt="" /><img src="/assets/press-logos/pune-chronicle.webp" alt="" /></div>
-          </div>
-        </div>
         <div class="home-offer-content">
           <div class="home-offer-clock" aria-label="Daily countdown resets at midnight India time">
             <div><b data-offer-hours>--</b><span>Hours</span></div><div><b data-offer-minutes>--</b><span>Minutes</span></div><div><b data-offer-seconds>--</b><span>Seconds</span></div>
           </div>
           <div class="home-offer-copy"><strong>30% off on all courses</strong><span>Save on your course today</span></div>
           <a href="/courses">Explore courses</a>
+        </div>
+        <div class="home-offer-brands" aria-label="Angel One, Dhan, Hindustan Times, Sakal, and Pune Chronicle">
+          <div class="home-offer-brands-track" aria-hidden="true">
+            <div class="home-offer-brands-group"><img src="/assets/about/angel-one-logo.webp" alt="" /><img src="/assets/about/dhan-logo.webp" alt="" /><img src="/assets/press-logos/hindustan-times.png" alt="" /><img src="/assets/press-logos/sakal.jpg" alt="" /><img src="/assets/press-logos/pune-chronicle.webp" alt="" /></div>
+            <div class="home-offer-brands-group"><img src="/assets/about/angel-one-logo.webp" alt="" /><img src="/assets/about/dhan-logo.webp" alt="" /><img src="/assets/press-logos/hindustan-times.png" alt="" /><img src="/assets/press-logos/sakal.jpg" alt="" /><img src="/assets/press-logos/pune-chronicle.webp" alt="" /></div>
+          </div>
         </div>
       </section>
 
