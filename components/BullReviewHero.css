@@ -106,3 +106,31 @@
   .bull-review-stage:after{background:radial-gradient(ellipse 62% 81% at 3% 93%,#faf8f3 0%,#faf8f3 18%,rgba(250,248,243,.88) 43%,rgba(250,248,243,.30) 70%,transparent 100%)}
   .bull-review-ground-haze{background:radial-gradient(ellipse 43% 48% at 17% 100%,#faf8f3 0%,rgba(250,248,243,.85) 32%,rgba(250,248,243,.30) 65%,transparent 100%),linear-gradient(0deg,rgba(250,248,243,.25),transparent 12%)}
 }
+
+/* Match the Why choose Smisha heading typography, at hero scale. */
+.landing-page .page-shell .bull-review-copy #bull-review-title,
+.landing-page .page-shell .bull-review-copy #bull-review-title > span {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  letter-spacing: -.025em !important;
+}
+.landing-page .page-shell .bull-review-copy #bull-review-title em {
+  font-family: 'Playfair Display', serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  color: #D4AF37 !important;
+  letter-spacing: -.025em !important;
+}
+@media (min-width: 1151px) {
+  .landing-page .page-shell .bull-review-copy #bull-review-title {
+    font-size: clamp(36px, 3.8vw, 68px) !important;
+    line-height: 1.12 !important;
+  }
+}
+@media (max-width: 450px) {
+  .landing-page .page-shell .bull-review-copy #bull-review-title {
+    font-size: clamp(30px, 8.4vw, 40px) !important;
+    line-height: 1.16 !important;
+  }
+}
