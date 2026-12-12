@@ -14,16 +14,16 @@ export default function SiteHeader({ active = '', demoHref = '/#contact', homePa
   }, []);
 
   return <>
-    {referenceHome ? <header className="smisha-reference-header">
-      <div className="smisha-reference-header-main">
-        <a className="smisha-reference-brand" href="/" aria-label="Smisha Share Market Academy home"><img src="/assets/smisha-logo-navy.png" alt="Smisha Share Market Classes, Learn. Analyse. Grow." /></a>
-        <div className="smisha-reference-contact">
-          <div className="smisha-reference-phones"><a href="tel:+917420001687">+91 74200 01687</a><a href="tel:+917420040030">+91 74200 40030</a></div>
-          <a className="smisha-reference-appointment" href={demoHref}>Book a demo</a>
-        </div>
-        <button className={`smisha-reference-menu${open ? ' is-open' : ''}`} type="button" onClick={() => setOpen(current => !current)} aria-controls="smisha-reference-navigation" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}><span /><span /></button>
-      </div>
-      <nav id="smisha-reference-navigation" className={`smisha-reference-nav${open ? ' is-open' : ''}`} aria-label="Primary navigation">{[['Homepage', '/'], ['About Us', '/about'], ['Courses', '/courses'], ['Workshops', '/workshops'], ['Library', '/library'], ['Calculators', '/calculators'], ['Contact', '/contact']].map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)} aria-current={active === label ? 'page' : undefined}>{label}</a>)}</nav>
+    {referenceHome ? <header className="smisha-reference-header review4-reference-header">
+      <svg className="review4-header-corner" viewBox="0 0 220 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="review4-corner-gold"><stop stopColor="#fff3ce"/><stop offset=".5" stopColor="#c49b42"/><stop offset="1" stopColor="#fff6dd"/></linearGradient></defs><path d="M0 0H220Q90 35 0 150Z" fill="#154c37"/><path d="M0 76Q92 12 220 0Q100 28 0 150Z" fill="url(#review4-corner-gold)"/><path d="M0 76Q92 12 220 0" fill="none" stroke="#fff0c9" strokeWidth="2"/></svg>
+      <a className="smisha-reference-brand" href="/" aria-label="Smisha Share Market Classes home"><span className="review4-logo-mark" aria-hidden="true"><img src="/assets/smisha-logo-navy.png" alt="" /></span><span className="review4-logo-wordmark"><strong>SMISHA</strong><small>SHARE MARKET CLASSES</small></span></a>
+      <button className={`smisha-reference-menu${open ? ' is-open' : ''}`} type="button" onClick={() => setOpen(current => !current)} aria-controls="smisha-reference-navigation" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}><span /><span /></button>
+      <nav id="smisha-reference-navigation" className={`smisha-reference-nav${open ? ' is-open' : ''}`} aria-label="Primary navigation" onKeyDown={event => { if(event.key === 'Escape'){event.currentTarget.querySelectorAll('details[open]').forEach(item => item.removeAttribute('open'));setOpen(false);} }}>
+        <a href="/" aria-current={active === 'Homepage' ? 'page' : undefined} onClick={()=>setOpen(false)}>Home</a>
+        <a href="/about" onClick={()=>setOpen(false)}>About</a>
+        {[['Courses',[['All courses','/courses']]],['Learning',[['Workshops','/workshops'],['All courses','/courses']]],['Resources',[['Library','/library'],['Calculators','/calculators']]]].map(([label,items]) => <details key={label} onToggle={event=>{if(event.currentTarget.open)event.currentTarget.parentElement.querySelectorAll('details[open]').forEach(item=>{if(item!==event.currentTarget)item.open=false;});}}><summary>{label}<i className="fa-solid fa-chevron-down" aria-hidden="true"/></summary><div className="review4-dropdown">{items.map(([name,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{name}</a>)}</div></details>)}
+        <a href="/contact" onClick={()=>setOpen(false)}>Contact</a>
+      </nav>
     </header> : <>
     <div className={`site-topbar course-topbar${homePattern ? ' home-pattern-topbar' : ''}`}>
       {homePattern ? <div className="home-info-strip">

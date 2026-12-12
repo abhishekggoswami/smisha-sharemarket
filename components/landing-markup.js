@@ -55,26 +55,7 @@ export const landingMarkup = String.raw`
 
       <section class="hero" id="top" aria-label="Smisha Share Market Academy">
         <div class="home-split-hero-mount">
-          <div class="sattva-hero sattva-hero--fallback" aria-labelledby="home-split-title">
-            <div class="sattva-hero-images" aria-hidden="true"><img class="sattva-hero-image is-active" src="/assets/home-hero/eon-free-zone.webp" alt="" fetchpriority="high" /></div>
-            <div class="sattva-hero-shade" aria-hidden="true"></div>
-            <div class="sattva-hero-content">
-              <div class="home-split-copy home-split-copy--visible">
-                <p class="home-split-kicker">Pune's share market academy</p>
-                <h1 id="home-split-title"><span class="home-split-heading-line">Learn markets.</span><span class="home-split-heading-line home-split-heading-accent">Trade <em class="heading-gold">with clarity.</em></span></h1>
-                <p>Live market classes, expert mentorship, and risk-first training for decisions you can stand behind.</p>
-                <a class="home-split-cta" href="/contact">Book a free consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-              </div>
-              <div class="sattva-hero-details"><span>01.</span> <strong>Live Classes</strong><p>Learn directly from live market sessions and real chart discussions.</p><a href="/courses">Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
-            </div>
-            <div class="sattva-hero-socials" aria-label="Follow Smisha Share Market">
-              <a href="https://www.facebook.com/SmishaShareMarketClasses" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-              <a href="https://www.instagram.com/smisha_share_market" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-              <a href="https://www.youtube.com/@smishasharemarket" target="_blank" rel="noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-              <a href="https://in.linkedin.com/company/smishasharemarket" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-            </div>
-            <div class="sattva-hero-rail" aria-hidden="true">Live Classes</div>
-          </div>
+          <div class="bull-review-hero" aria-labelledby="bull-review-title"><div class="bull-review-stage" aria-hidden="true"><picture class="bull-review-art"><img src="/assets/home-hero/bull-start.webp" alt="" fetchpriority="high" /></picture><div class="bull-review-ground-haze"></div></div><div class="bull-review-copy"><p class="bull-review-kicker">Pune’s leading share market academy</p><h1 id="bull-review-title"><span>Pune learns to trade</span> <span><em>with Smisha,</em> then</span> <span>trades with confidence.</span></h1><p class="bull-review-description">Live market classes, expert mentorship, and risk-first training for Pune learners.</p><a class="bull-review-cta" href="/contact"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Get your free consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div>
         </div>
       </section>
 
