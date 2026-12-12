@@ -967,13 +967,13 @@
 /* Review 4: unified emerald-teal surfaces, scoped to the homepage.
    Same four colour stops as the bull hero; dark wash maintains white-text contrast. */
 .landing-page:has(.review4-reference-header) {
-  --review4-emerald-light: #56946a;
-  --review4-emerald: #216a47;
-  --review4-teal: #1b5e5e;
-  --review4-emerald-deep: #124431;
+  --review4-emerald-light: #4f8666;
+  --review4-emerald: #1e6248;
+  --review4-teal: #185857;
+  --review4-emerald-deep: #103d33;
   --review4-surface-gradient: radial-gradient(ellipse at 64% 86%, var(--review4-emerald-light) 0%, var(--review4-emerald) 35%, var(--review4-teal) 71%, var(--review4-emerald-deep) 100%);
-  --review4-dark-wash: linear-gradient(rgba(10,46,46,.30), rgba(10,46,46,.30));
-  --review4-photo-gradient: radial-gradient(ellipse at 64% 86%, rgba(54,112,77,.88) 0%, rgba(33,106,71,.92) 35%, rgba(27,94,94,.93) 71%, rgba(18,68,49,.96) 100%);
+  --review4-dark-wash: linear-gradient(rgba(7,35,33,.42), rgba(7,35,33,.42));
+  --review4-photo-gradient: radial-gradient(ellipse at 64% 86%, rgba(46,102,75,.96) 0%, rgba(30,98,72,.97) 35%, rgba(24,88,87,.97) 71%, rgba(16,61,51,.98) 100%);
 }
 .landing-page:has(.review4-reference-header) #services.services-section {
   background-color: var(--review4-emerald-deep);
@@ -992,7 +992,7 @@
   background-image: var(--review4-photo-gradient), url('/assets/event-gallery/event-stage-portrait.jpg');
 }
 .landing-page:has(.review4-reference-header) .credibility-section::after {
-  background: radial-gradient(ellipse at 12% 2%, rgba(86,148,106,.14), transparent 45%);
+  background: radial-gradient(ellipse at 12% 2%, rgba(79,134,102,.08), transparent 45%);
 }
 /* The map's blurred cabin photograph lives on ::before; recolour its wash only. */
 .landing-page:has(.review4-reference-header) .india-testimonials-section {
@@ -1000,7 +1000,7 @@
   background-image: var(--review4-surface-gradient);
 }
 .landing-page:has(.review4-reference-header) .india-testimonials-section::after {
-  background: radial-gradient(ellipse at 64% 86%, rgba(54,112,77,.78) 0%, rgba(33,106,71,.82) 35%, rgba(27,94,94,.83) 71%, rgba(18,68,49,.90) 100%);
+  background: linear-gradient(rgba(7,35,33,.45), rgba(7,35,33,.45)), radial-gradient(ellipse at 64% 86%, rgba(46,102,75,.91) 0%, rgba(30,98,72,.93) 35%, rgba(24,88,87,.94) 71%, rgba(16,61,51,.96) 100%);
 }
 /* FAQ expanded answer and animated personal-guidance card. */
 .landing-page:has(.review4-reference-header) .page-shell .faq-item[open] {
@@ -1027,4 +1027,21 @@
 .landing-page:has(.review4-reference-header) .footer-bottom,
 .landing-page:has(.review4-reference-header) .footer-bottom a {
   color: #dcece1;
+}
+
+/* Keep the same cooler palette on hero and timer; only tone and photo visibility change. */
+.landing-page:has(.review4-reference-header) .bull-review-stage::before {
+  background: var(--review4-surface-gradient);
+}
+.landing-page:has(.review4-reference-header) .home-offer-content {
+  background: radial-gradient(ellipse at 22% 110%, var(--review4-emerald-light) 0%, var(--review4-emerald) 35%, var(--review4-teal) 71%, var(--review4-emerald-deep) 100%);
+}
+/* Dim the watermark itself, not the foreground course cards. */
+.landing-page:has(.review4-reference-header) #services.services-section::before {
+  opacity: .13;
+}
+@media (max-width: 900px) {
+  .landing-page:has(.review4-reference-header) .bull-review-stage {
+    background: var(--review4-surface-gradient);
+  }
 }
