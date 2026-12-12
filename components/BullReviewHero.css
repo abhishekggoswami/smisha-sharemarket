@@ -81,3 +81,15 @@
 .bull-review-ground-haze{background:radial-gradient(ellipse at 21% 97%,#faf8f3 0%,rgba(250,248,243,.78) 14%,rgba(241,236,211,.19) 32%,transparent 52%),linear-gradient(0deg,rgba(250,248,243,.18),transparent 18%)}
 .bull-review-ribbon{height:clamp(130px,11.8vw,205px)}
 @media(max-width:900px){.bull-review-stage{width:100%}.bull-review-stage:before,.bull-review-stage:after,.bull-review-market,.bull-review-ground-haze{clip-path:none}.bull-review-art{width:78%;height:82%;bottom:2%;right:6%}.bull-review-art img{object-fit:contain}.bull-review-rock-extension{display:none}.bull-review-ribbon{height:clamp(86px,18vw,135px)}}
+
+/* Localised metallic highlights: the illustration geometry never moves. */
+.br-shine{pointer-events:none}
+.br-chart-shine{animation:br-chart-glide 7s ease-in-out infinite;stroke-dashoffset:10;opacity:0}
+.br-trim-shine{animation:br-trim-glide 8.5s ease-in-out infinite;stroke-dashoffset:10;opacity:0}
+.br-arrow-shine{animation:br-glint-pulse 5.5s ease-in-out infinite;opacity:.7}
+.br-ribbon-glint{animation:br-glint-pulse 5.5s ease-in-out infinite;opacity:.65}
+.br-ribbon-glint-second{animation-delay:-2.4s}
+@keyframes br-chart-glide{0%,12%{stroke-dashoffset:10;opacity:0}20%{opacity:1}64%{stroke-dashoffset:-92;opacity:.95}75%,100%{stroke-dashoffset:-105;opacity:0}}
+@keyframes br-trim-glide{0%,15%{stroke-dashoffset:10;opacity:0}27%{opacity:.9}65%{stroke-dashoffset:-91;opacity:.85}80%,100%{stroke-dashoffset:-110;opacity:0}}
+@keyframes br-glint-pulse{0%,100%{opacity:.42}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.br-shine{animation:none!important}.br-chart-shine,.br-trim-shine{opacity:0}.br-arrow-shine,.br-ribbon-glint{opacity:.65}}

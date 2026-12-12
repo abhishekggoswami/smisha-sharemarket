@@ -21,16 +21,19 @@ export default function HomeSplitHero() {
       <svg className="bull-review-market" viewBox="0 0 800 600" preserveAspectRatio="none">
         <defs>
           <linearGradient id="br-gold" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#a77b24"/><stop offset=".5" stopColor="#fff2c4"/><stop offset="1" stopColor="#D4AF37"/></linearGradient>
-          <linearGradient id="br-bars" x1="0" y1="1" x2="0" y2="0"><stop stopColor="#b4e3bc" stopOpacity="0"/><stop offset="1" stopColor="#d2f0c9" stopOpacity=".75"/></linearGradient>
+          <linearGradient id="br-bars" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#a8d9b1" stopOpacity="0"/><stop offset=".55" stopColor="#b8e3bd" stopOpacity=".25"/><stop offset="1" stopColor="#d9efca" stopOpacity=".88"/></linearGradient>
+          <linearGradient id="br-bars-gold" x1="0" y1="1" x2="0" y2="0"><stop stopColor="#e8d9aa" stopOpacity="0"/><stop offset=".6" stopColor="#e8d9aa" stopOpacity=".35"/><stop offset="1" stopColor="#fff0bd" stopOpacity=".85"/></linearGradient>
           <linearGradient id="br-candle" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#d0f2cd"/><stop offset="1" stopColor="#63a889" stopOpacity=".55"/></linearGradient>
           <linearGradient id="br-chart-line" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#d5b55e" stopOpacity="0"/><stop offset=".35" stopColor="#f1d482"/><stop offset=".68" stopColor="#fff8dd"/><stop offset="1" stopColor="#fffbe6"/></linearGradient>
           <filter id="br-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
         </defs>
-        {[22,33,44,62,79,94,126,143,154,163,180,199,213,239,267].map((h,i)=><rect key={'volume'+i} x={146+i*44} y={566-h} width="19" height={h} fill="url(#br-bars)" opacity={.37+i*.032}/> )}
+        {[[167,35,1],[194,53,1],[222,76,1],[250,100,0],[278,124,0],[306,146,0],[334,122,0],[362,139,0],[390,118,0],[418,150,0],[446,125,0],[474,170,0],[502,156,0],[530,137,0],[558,152,0],[586,175,0],[614,195,0],[642,218,0],[670,246,0],[698,279,0],[726,310,0]].map(([x,h,gold],i)=><rect key={'volume'+i} x={x} y={574-h} width="18" height={h} fill={gold?'url(#br-bars-gold)':'url(#br-bars)'} opacity={Math.min(.92,.35+i*.031)}/>)}
         {candles.map(([x,y,h,gold],i)=><g key={i} transform={`translate(${x} ${y})`} opacity={Math.min(.96,.45+i*.025)}><path d={`M0 ${-9-(i%4)*4}V${h+9+(i%3)*4}`} stroke={gold?'#f7dfab':'#c5e7ce'} strokeWidth="1"/><rect x="-6.5" y="0" width="13" height={h} fill={gold?'url(#br-gold)':'url(#br-candle)'}/></g>)}
         <path d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 724 42" stroke="#f8d66e" strokeWidth="7" fill="none" filter="url(#br-glow)" opacity=".85"/>
         <path d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 724 42" stroke="url(#br-chart-line)" strokeWidth="2.2" fill="none"/>
-        <path d="M704 37 L738 19 L730 54 Z" fill="#fffbe5" filter="url(#br-glow)"/>
+        <path className="br-shine br-chart-shine" d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 724 42" pathLength="100" stroke="#ffdf81" strokeWidth="8" strokeLinecap="round" strokeDasharray="7 93" fill="none" filter="url(#br-glow)"/>
+        <path className="br-shine br-chart-shine" d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 724 42" pathLength="100" stroke="#fff9da" strokeWidth="3" strokeLinecap="round" strokeDasharray="7 93" fill="none"/>
+        <path className="br-shine br-arrow-shine" d="M704 37 L738 19 L730 54 Z" fill="#ffd76c" filter="url(#br-glow)"/>
         <path d="M704 37 L738 19 L730 54 Z" fill="#fffbe5"/>
       </svg>
       <div className="bull-review-rock-extension" />
@@ -39,7 +42,23 @@ export default function HomeSplitHero() {
         <img src={animate&&!finished?'/assets/home-hero/bull-motion.webp':finished?'/assets/home-hero/bull-final.webp':'/assets/home-hero/bull-start.webp'} onError={e=>{if(!e.currentTarget.src.endsWith('bull-review4-poster.svg'))e.currentTarget.src='/assets/home-hero/bull-review4-poster.svg';}} alt="" fetchPriority="high"/>
       </picture>
       <div className="bull-review-ground-haze" />
-      <svg className="bull-review-stage-trim" viewBox="0 0 800 600" preserveAspectRatio="none"><defs><linearGradient id="br-trim" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#faf8f3" stopOpacity="0"/><stop offset=".34" stopColor="#eddbad" stopOpacity=".44"/><stop offset=".68" stopColor="#fff2ce"/><stop offset=".88" stopColor="#d4b161"/><stop offset="1" stopColor="#fff7e2"/></linearGradient><pattern id="br-trim-lines" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0H2.5" stroke="#fff" strokeWidth=".5" strokeOpacity=".32"/></pattern></defs><path d="M0 600 C110 408 205 151 380 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim)"/><path d="M0 600 C110 408 205 151 380 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim-lines)"/><path d="M20 600 C123 421 241 136 464 0" stroke="#fff0bb" strokeWidth="1" fill="none" opacity=".78"/></svg>
+      <svg className="bull-review-stage-trim" viewBox="0 0 800 600" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="br-trim" x1="0" y1="1" x2=".8" y2="0"><stop stopColor="#faf8f3" stopOpacity="0"/><stop offset=".22" stopColor="#f3e6c8" stopOpacity=".5"/><stop offset=".52" stopColor="#e1c786"/><stop offset=".78" stopColor="#fff5db"/><stop offset="1" stopColor="#efd9a2"/></linearGradient>
+          <linearGradient id="br-trim-fold" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#f9efda" stopOpacity="0"/><stop offset=".5" stopColor="#cba857" stopOpacity=".65"/><stop offset="1" stopColor="#fff7de" stopOpacity=".75"/></linearGradient>
+          <linearGradient id="br-trim-edge" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#fff8df" stopOpacity="0"/><stop offset=".55" stopColor="#fff2b9"/><stop offset="1" stopColor="#fffdf1"/></linearGradient>
+          <pattern id="br-trim-lines" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0H2.5" stroke="#fff" strokeWidth=".55" strokeOpacity=".26"/></pattern>
+          <clipPath id="br-trim-clip"><path d="M-12 600 C81 410 191 147 369 0 H464 C241 136 123 421 20 600Z"/></clipPath>
+          <filter id="br-trim-halo" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <path d="M-12 600 C81 410 191 147 369 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim)"/>
+        <path d="M-4 600 C108 384 211 151 418 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim-fold)"/>
+        <path d="M-12 600 C81 410 191 147 369 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim-lines)"/>
+        {Array.from({length:7},(_,i)=><path key={i} d={`M${-8+i*3} 600 C${83+i*5} 410 ${193+i*6} 147 ${374+i*12} 0`} stroke="#fff8e5" strokeOpacity=".19" strokeWidth=".65" fill="none" clipPath="url(#br-trim-clip)"/>)}
+        <path d="M20 600 C123 421 241 136 464 0" stroke="url(#br-trim-edge)" strokeWidth="1.6" fill="none"/>
+        <path className="br-shine br-trim-shine" d="M20 600 C123 421 241 136 464 0" pathLength="100" stroke="#ffe2a0" strokeWidth="10" strokeLinecap="round" strokeDasharray="10 90" fill="none" filter="url(#br-trim-halo)"/>
+        <path className="br-shine br-trim-shine" d="M20 600 C123 421 241 136 464 0" pathLength="100" stroke="#fff8db" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="10 90" fill="none"/>
+      </svg>
     </div>
     <div className="bull-review-copy">
       <p className="bull-review-kicker">Pune’s leading share market academy</p>
@@ -67,7 +86,10 @@ export default function HomeSplitHero() {
       <path d="M655 280 C838 170 951 205 1118 201 C1310 197 1461 73 1600 0" stroke="#fff8dc" strokeWidth="2.3" fill="none"/>
       {Array.from({length:5},(_,j)=><path key={j} d={`M${595+j*10} 280 C810 ${176+j*3} 953 ${207+j*3} 1118 ${201+j*2} C1310 ${197+j*2} 1461 ${73+j*3} 1600 ${j*5}`} stroke="url(#br-filament)" strokeWidth=".65" fill="none" opacity=".7"/>)}
       <path d="M1018 280 C1218 244 1430 143 1600 78" stroke="#d3bc75" strokeWidth=".8" opacity=".5" fill="none"/>
-      <g clipPath="url(#br-gold-wave-clip)"><ellipse cx="868" cy="215" rx="82" ry="26" fill="url(#br-flare)"/><ellipse cx="1390" cy="139" rx="90" ry="25" fill="url(#br-flare)" transform="rotate(-27 1390 139)"/></g>
+      <g clipPath="url(#br-gold-wave-clip)">
+        <ellipse className="br-shine br-ribbon-glint" cx="868" cy="215" rx="100" ry="30" fill="url(#br-flare)"/>
+        <ellipse className="br-shine br-ribbon-glint br-ribbon-glint-second" cx="1390" cy="139" rx="108" ry="30" fill="url(#br-flare)" transform="rotate(-27 1390 139)"/>
+      </g>
     </svg>
   </section>;
 }
