@@ -3,16 +3,7 @@ import { useEffect, useState } from 'react';
 import './BullReviewHero.css';
 
 // Decorative market illustration, not live price data.
-const candles = [
- [100,424,22,0],[119,397,28,1],[138,370,21,0],[157,348,25,0],
- [176,322,26,1],[195,295,24,0],[214,274,21,0],[233,287,18,1],
- [252,269,26,1],[271,252,21,0],[290,266,23,1],[309,235,31,0],
- [328,215,24,0],[347,198,25,0],[366,173,29,1],[385,189,24,1],
- [404,205,22,1],[423,194,13,0],[442,169,25,0],[461,149,29,0],
- [480,124,26,0],[499,105,24,0],[518,121,26,1],[537,103,24,0],
- [556,91,26,0],[575,108,27,1],[594,93,31,0],[613,73,23,0],
- [632,88,25,1],[651,70,31,1]
-];
+const candles = [[202,346,24,0],[223,325,20,0],[246,315,19,1],[268,293,29,0],[279,263,30,1],[299,247,22,0],[318,226,25,0],[337,193,22,0],[357,190,18,1],[374,208,18,1],[394,195,20,0],[414,177,25,0],[435,148,31,1],[455,143,21,0],[475,127,21,0],[494,116,26,0],[516,117,27,1],[537,148,27,1],[554,168,21,1],[572,154,12,0],[588,127,27,0],[606,103,32,0],[626,80,22,0],[646,80,27,1],[665,98,24,0],[686,82,25,1],[707,69,30,1]];
 export default function HomeSplitHero() {
   const [animate,setAnimate] = useState(false);
   const [finished,setFinished] = useState(false);
@@ -35,19 +26,20 @@ export default function HomeSplitHero() {
           <linearGradient id="br-chart-line" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#d5b55e" stopOpacity="0"/><stop offset=".35" stopColor="#f1d482"/><stop offset=".68" stopColor="#fff8dd"/><stop offset="1" stopColor="#fffbe6"/></linearGradient>
           <filter id="br-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
         </defs>
-        {Array.from({length:17},(_,i)=>{const h=[30,52,42,72,91,76,122,95,133,150,115,162,131,177,202,229,263][i];return <rect key={'volume'+i} x={112+i*38} y={590-h} width="18" height={h} fill="url(#br-bars)" opacity={.42+i*.026}/>;})}
-        {candles.map(([x,y,h,gold],i)=><g key={i} transform={`translate(${x*1.04+27} ${y*.88+8})`} opacity={Math.min(.93,.39+i*.023)}><path d={`M0 ${-9-(i%4)*4}V${h+9+(i%3)*4}`} stroke={gold?'#f7dfab':'#c5e7ce'} strokeWidth="1"/><rect x="-5.5" y="0" width="11" height={h} fill={gold?'url(#br-gold)':'url(#br-candle)'}/></g>)}
-        <path d="M85 462 C152 449 180 361 232 333 C275 308 291 330 326 302 C380 258 407 196 459 195 C509 192 526 229 572 192 C622 153 650 104 731 42" stroke="#f8d66e" strokeWidth="7" fill="none" filter="url(#br-glow)" opacity=".85"/>
-        <path d="M85 462 C152 449 180 361 232 333 C275 308 291 330 326 302 C380 258 407 196 459 195 C509 192 526 229 572 192 C622 153 650 104 731 42" stroke="url(#br-chart-line)" strokeWidth="2.2" fill="none"/>
-        <path d="M713 38 L744 19 L737 54 Z" fill="#fffbe5" filter="url(#br-glow)"/>
-        <path d="M713 38 L744 19 L737 54 Z" fill="#fffbe5"/>
+        {[22,33,44,62,79,94,126,143,154,163,180,199,213,239,267].map((h,i)=><rect key={'volume'+i} x={146+i*44} y={566-h} width="19" height={h} fill="url(#br-bars)" opacity={.37+i*.032}/> )}
+        {candles.map(([x,y,h,gold],i)=><g key={i} transform={`translate(${x} ${y})`} opacity={Math.min(.96,.45+i*.025)}><path d={`M0 ${-9-(i%4)*4}V${h+9+(i%3)*4}`} stroke={gold?'#f7dfab':'#c5e7ce'} strokeWidth="1"/><rect x="-6.5" y="0" width="13" height={h} fill={gold?'url(#br-gold)':'url(#br-candle)'}/></g>)}
+        <path d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 724 42" stroke="#f8d66e" strokeWidth="7" fill="none" filter="url(#br-glow)" opacity=".85"/>
+        <path d="M170 414 C212 370 260 293 306 274 C337 263 360 278 397 249 C429 224 458 175 494 181 C536 187 550 204 591 176 C630 151 666 92 724 42" stroke="url(#br-chart-line)" strokeWidth="2.2" fill="none"/>
+        <path d="M704 37 L738 19 L730 54 Z" fill="#fffbe5" filter="url(#br-glow)"/>
+        <path d="M704 37 L738 19 L730 54 Z" fill="#fffbe5"/>
       </svg>
+      <div className="bull-review-rock-extension" />
       <picture className="bull-review-art">
         <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/home-hero/bull-final.webp"/>
         <img src={animate&&!finished?'/assets/home-hero/bull-motion.webp':finished?'/assets/home-hero/bull-final.webp':'/assets/home-hero/bull-start.webp'} onError={e=>{if(!e.currentTarget.src.endsWith('bull-review4-poster.svg'))e.currentTarget.src='/assets/home-hero/bull-review4-poster.svg';}} alt="" fetchPriority="high"/>
       </picture>
       <div className="bull-review-ground-haze" />
-      <svg className="bull-review-stage-trim" viewBox="0 0 800 600" preserveAspectRatio="none"><defs><linearGradient id="br-trim" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#faf8f3" stopOpacity="0"/><stop offset=".34" stopColor="#eddbad" stopOpacity=".44"/><stop offset=".68" stopColor="#fff2ce"/><stop offset=".88" stopColor="#d4b161"/><stop offset="1" stopColor="#fff7e2"/></linearGradient><pattern id="br-trim-lines" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0H2.5" stroke="#fff" strokeWidth=".5" strokeOpacity=".32"/></pattern></defs><path d="M0 600 C121 407 234 151 441 0 H520 C278 119 165 396 25 600Z" fill="url(#br-trim)"/><path d="M0 600 C121 407 234 151 441 0 H520 C278 119 165 396 25 600Z" fill="url(#br-trim-lines)"/><path d="M25 600 C165 396 278 119 520 0" stroke="#fff0bb" strokeWidth="1" fill="none" opacity=".78"/></svg>
+      <svg className="bull-review-stage-trim" viewBox="0 0 800 600" preserveAspectRatio="none"><defs><linearGradient id="br-trim" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#faf8f3" stopOpacity="0"/><stop offset=".34" stopColor="#eddbad" stopOpacity=".44"/><stop offset=".68" stopColor="#fff2ce"/><stop offset=".88" stopColor="#d4b161"/><stop offset="1" stopColor="#fff7e2"/></linearGradient><pattern id="br-trim-lines" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0H2.5" stroke="#fff" strokeWidth=".5" strokeOpacity=".32"/></pattern></defs><path d="M0 600 C110 408 205 151 380 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim)"/><path d="M0 600 C110 408 205 151 380 0 H464 C241 136 123 421 20 600Z" fill="url(#br-trim-lines)"/><path d="M20 600 C123 421 241 136 464 0" stroke="#fff0bb" strokeWidth="1" fill="none" opacity=".78"/></svg>
     </div>
     <div className="bull-review-copy">
       <p className="bull-review-kicker">Pune’s leading share market academy</p>
