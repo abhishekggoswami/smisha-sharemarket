@@ -5,7 +5,7 @@ import { gsap } from 'gsap';
 import AcademyMap from './AcademyMap';
 import SiteHeader from './SiteHeader';
 import { SiteFooter } from './SharedSiteSections';
-import TextPressure from './TextPressure';
+import './ContactReview.css';
 import {sendLead} from './LeadCapture';
 import Lanyard from './Lanyard';
 
@@ -60,7 +60,7 @@ function DesktopContactLanyard() {
   if (!showLanyard) return null;
 
   return <aside className="contact-lanyard-stage" aria-label="Smisha Academy student ID card">
-    <Lanyard frontImage="/assets/contact/smisha-student-id-front.svg?v=10" backImage="/assets/contact/smisha-student-id-back.svg" strapImage="/assets/contact/smisha-lanyard-strap.svg" imageFit="cover" cardColor="#FFFFFF" orientation="portrait" finish="glossy" cornerRadius={0.42} size={0.34} anchor="contact" strapLength={0.4} strapColor="#4A3B6A" strapWidth={0.72} metal="gold" gravity={2.15} damping={0.66} elasticity={0.3} breeze={0.24} maxPixelRatio={1.25} maxFrameRate={45} interactive intro />
+    <Lanyard frontImage="/assets/contact/smisha-student-id-front-review5.svg" backImage="/assets/contact/smisha-student-id-back-review5.svg" strapImage="/assets/contact/smisha-lanyard-strap-review5.svg" imageFit="cover" cardColor="#FFFFFF" orientation="portrait" finish="glossy" cornerRadius={0.42} size={0.51} anchor="contact" strapLength={0.4} strapColor="#185857" strapWidth={0.72} metal="gold" gravity={2.15} damping={0.66} elasticity={0.3} breeze={0.24} maxPixelRatio={1.25} maxFrameRate={45} interactive intro />
   </aside>;
 }
 
@@ -119,12 +119,29 @@ export default function ContactPage() {
     };
   }, []);
 
-  return <main className="course-shell contact-page-shell">
-    <SiteHeader active="Contact" demoHref="#contact-details" />
-    <section className="contact-page-hero" aria-labelledby="contact-page-title">
-      <video className="contact-hero-video" src="/assets/contact/contact-market-background.mp4" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
-      <div className="contact-page-hero-copy"><p className="course-kicker"><i className="fa-solid fa-id-card" /> Your Smisha journey</p><h1 id="contact-page-title"><span><TextPressure text="Become a Smisha" /></span><strong><TextPressure text="Academy student." minWeight={700} /></strong></h1><p>Start with a conversation. Our team will help you choose a practical path through courses, workshops, and market education.</p></div>
-      <DesktopContactLanyard />
+  return <main className="course-shell contact-page-shell contact-review-shell">
+    <SiteHeader active="Contact" demoHref="#contact-details" referenceHome />
+    <section className="contact-reference-hero" aria-labelledby="contact-page-title">
+      <div className="contact-reference-copy">
+        <p className="contact-reference-kicker">YOUR SMISHA JOURNEY</p>
+        <h1 id="contact-page-title">Become a Smisha<em>Academy student.</em></h1>
+        <p>Start with a conversation. Our team will help you choose a practical path through courses, workshops, and market education.</p>
+        <a className="course-primary-button" href="#contact-details"><i className="fa-regular fa-envelope" aria-hidden="true" /> Get in touch <i className="fa-solid fa-arrow-down" aria-hidden="true" /></a>
+      </div>
+      <div className="contact-reference-art">
+        <svg className="contact-reference-ribbon" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="contact-ribbon-gold" x1="0" y1="1" x2="1" y2="0">
+                <stop stopColor="#b68a35"/><stop offset=".32" stopColor="#f4db9c"/><stop offset=".56" stopColor="#fff4d5"/><stop offset=".8" stopColor="#c59a42"/><stop offset="1" stopColor="#f5dfab"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0H585C340 0 300 500 0 500Z" fill="url(#contact-ribbon-gold)"/>
+            <path d="M0 0H530C295 0 265 500 0 500Z" fill="#faf8f3"/>
+            <path d="M530 0C295 0 265 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
+          </svg>
+        <DesktopContactLanyard />
+        <p className="contact-reference-caption">YOUR NEXT CHAPTER STARTS HERE</p>
+      </div>
     </section>
     <section className="contact-page-content" id="contact-details" aria-labelledby="contact-details-title">
       <ContactBackgroundSlideshow />
