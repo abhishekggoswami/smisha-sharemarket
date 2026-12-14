@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import SiteHeader from "./SiteHeader";
 import { SiteFAQ, SiteFooter } from "./SharedSiteSections";
 import { pastWorkshops, upcomingWorkshops } from "../lib/workshops";
-import TextPressure from "./TextPressure";
 import "./workshops.css";
+import "./WorkshopsReview.css";
 
 const tabs = [
   ["upcoming", "Upcoming workshops", "calendar-days"],
@@ -364,71 +364,32 @@ export default function WorkshopsPage() {
     setRegistration(null);
   }
   return (
-    <main className="course-shell ws-shell">
-      <SiteHeader active="Workshops" />
-      <section className="course-hero ws-hero shared-atmosphere-hero">
-        <video
-          className="shared-hero-atmosphere"
-          src="/assets/courses/courses-hero-atmosphere.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        />
-        <div className="shared-hero-atmosphere-shade" aria-hidden="true" />
-        <div className="course-hero-ring ring-one" />
-        <div className="course-hero-ring ring-two" />
-        <div className="course-hero-grid" />
-        <div className="course-hero-content">
-          <p className="course-kicker">LEARN TOGETHER. GROW TOGETHER.</p>
-          <h1>
-            <TextPressure text="Beyond the charts." />
-            <br />
-            <strong>
-              <TextPressure text="Into the real world." minWeight={700} />
-            </strong>
-          </h1>
-          <p className="course-hero-copy">
-            Fresh perspectives. Practical market knowledge. A room full of
-            possibilities. Experience learning, the Smisha way.
-          </p>
-          <div className="course-hero-actions">
-            <button
-              className="course-primary-button"
-              onClick={() => selectTab("upcoming", true)}
-            >
-              Explore workshops <i className="fa-solid fa-arrow-down" />
-            </button>
-            <button
-              className="course-text-link ws-hero-link"
-              onClick={() => selectTab("host", true)}
-            >
-              Bring Smisha to your team {arrow}
-            </button>
+    <main className="course-shell ws-shell workshops-review-shell">
+      <SiteHeader active="Workshops" referenceHome />
+      <section className="ws-reference-hero" aria-labelledby="workshops-title">
+        <div className="ws-reference-art">
+          <img src={pastWorkshops[0].photos[2].src} alt={pastWorkshops[0].photos[2].alt} fetchPriority="high" />
+          <svg className="ws-reference-ribbon" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="workshop-ribbon-gold" x1="0" y1="1" x2="1" y2="0">
+                <stop stopColor="#b68a35"/><stop offset=".32" stopColor="#f4db9c"/><stop offset=".56" stopColor="#fff4d5"/><stop offset=".8" stopColor="#c59a42"/><stop offset="1" stopColor="#f5dfab"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0H585C340 0 300 500 0 500Z" fill="url(#workshop-ribbon-gold)"/>
+            <path d="M0 0H530C295 0 265 500 0 500Z" fill="#faf8f3"/>
+            <path d="M530 0C295 0 265 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
+          </svg>
+          <div className="ws-reference-caption"><span>THE SMISHA EXPERIENCE</span><strong>Learning beyond the classroom.</strong><small>IIEBM ? July 2025</small></div>
+        </div>
+        <div className="ws-reference-copy">
+          <p className="ws-reference-kicker">OUR WORKSHOPS</p>
+          <h1 id="workshops-title">Beyond the charts.<em>Into the real world.</em></h1>
+          <p>Fresh perspectives. Practical market knowledge. A room full of possibilities. Experience learning, the Smisha way.</p>
+          <div className="ws-reference-actions">
+            <button className="course-primary-button" onClick={() => selectTab("upcoming", true)}><i className="fa-regular fa-calendar-days" aria-hidden="true" /> Explore workshops <i className="fa-solid fa-arrow-down" aria-hidden="true" /></button>
+            <button className="ws-reference-host" onClick={() => selectTab("host", true)}>Bring Smisha to your team {arrow}</button>
           </div>
         </div>
-        <aside className="ws-hero-photo">
-          <img
-            src={pastWorkshops[0].photos[1].src}
-            alt={pastWorkshops[0].photos[1].alt}
-          />
-          <div>
-            <span>
-              <i className="fa-solid fa-circle" /> THE SMISHA EXPERIENCE
-            </span>
-            <p>
-              Real conversations.
-              <br />
-              <b>Lasting knowledge.</b>
-            </p>
-          </div>
-          <small>
-            IIEBM · July 2025{" "}
-            <i className="fa-solid fa-arrow-up-right-from-square" />
-          </small>
-        </aside>
       </section>
       <div className="ws-body" ref={panel}>
         <div className="ws-backdrop" aria-hidden="true">
