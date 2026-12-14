@@ -1,4 +1,27 @@
-.lead-sticky{position:fixed;left:14px;bottom:16px;z-index:70;display:flex;gap:7px}.lead-sticky button{background:#332746;color:#fff;border:1px solid #A896C9;border-radius:50px;padding:12px 17px;cursor:pointer;box-shadow:0 8px 28px rgba(32, 26, 48, 0.314);font:800 13px Urbanist,sans-serif}.lead-resource-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:20px 14px;background:#F7F5FA}.lead-resource-strip button{border:1px solid #F7F5FA;border-radius:99px;background:#fff;color:#332746;padding:11px 16px;font:800 12px Urbanist,sans-serif;cursor:pointer}.lead-resource-strip button:hover{background:#F7F5FA}.lead-overlay{position:fixed;inset:0;z-index:500;background:rgba(32, 26, 48, 0.788);backdrop-filter:blur(6px);padding:15px;display:grid;place-items:center;overflow-y:auto}.lead-modal{color:#332746;position:relative;width:min(100%,480px);max-height:92dvh;overflow-y:auto;background:linear-gradient(145deg,#fff,#F7F5FA);border-radius:22px;padding:clamp(24px,4vw,38px);box-shadow:0 24px 80px #0006}.lead-close{position:absolute;top:10px;right:17px;font-size:30px;background:none;border:0;color:#332746;cursor:pointer}.lead-modal>small{letter-spacing:1.8px;color:#4A3B6A;font-weight:900;font-size:10px}.lead-modal h2{font-size:clamp(25px,3vw,35px);line-height:1.1;margin:14px 0}.lead-modal>p{font-size:14px;color:#4A3B6A;line-height:1.6;margin-bottom:18px}.lead-modal form{display:grid;gap:12px}.lead-modal label{font-weight:800;font-size:12px;display:grid;gap:6px}.lead-modal label>input:not([type=checkbox]){border:1px solid #F7F5FA;background:white;border-radius:10px;min-height:45px;width:100%;padding:10px 12px;font-size:14px;color:#332746}.lead-modal .lead-consent{grid-template-columns:18px 1fr;align-items:start;font-weight:500;line-height:1.5}.lead-consent input{accent-color:#4A3B6A;margin-top:3px}.lead-submit{background:#4A3B6A;color:#fff;border:0;border-radius:11px;padding:15px;font-weight:900;cursor:pointer}.lead-submit:disabled{opacity:.65}.lead-error{color:#bd2828!important}.lead-trap{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important}.lead-success{border:1px solid #F7F5FA;background:#fff;padding:20px;border-radius:12px;line-height:1.7}@media(max-width:600px){.lead-sticky{left:8px;bottom:10px}.lead-sticky button{font-size:11px;padding:11px}.lead-modal{border-radius:16px}}
+.lead-sticky{position:fixed;left:14px;bottom:16px;z-index:70;display:flex;gap:7px}.lead-sticky button{background:#332746;color:#fff;border:1px solid #A896C9;border-radius:50px;padding:12px 17px;cursor:pointer;box-shadow:0 8px 28px rgba(32, 26, 48, 0.314);font:800 13px Urbanist,sans-serif}.lead-resource-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:20px 14px;background:#F7F5FA}.lead-resource-strip button{border:1px solid #F7F5FA;border-radius:99px;background:#fff;color:#332746;padding:11px 16px;font:800 12px Urbanist,sans-serif;cursor:pointer}.lead-resource-strip button:hover{background:#F7F5FA}/* Shared Review 5 lead capture theme; retain the existing modal layout. */
+.lead-overlay{position:fixed;inset:0;z-index:500;background:rgba(16,61,51,.76);backdrop-filter:blur(6px);padding:15px;display:grid;place-items:center;overflow-y:auto}
+.lead-modal{color:#163831;position:relative;width:min(100%,480px);max-height:92dvh;overflow-y:auto;background:linear-gradient(145deg,#fff,#faf8f3);border:1px solid rgba(212,175,55,.36);border-radius:22px;padding:clamp(24px,4vw,38px);box-shadow:0 24px 80px rgba(10,46,46,.32)}
+.lead-close{position:absolute;top:10px;right:17px;font-size:30px;background:none;border:0;color:#103d33;cursor:pointer}
+.lead-close:hover{color:#216a47}
+.lead-modal>small{letter-spacing:1.8px;color:#185857;font-weight:900;font-size:10px}
+.lead-modal h2{color:#103d33;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.025em;font-size:clamp(25px,3vw,35px);line-height:1.1;margin:14px 0}
+.lead-modal>p{font-size:14px;color:#405a52;line-height:1.6;margin-bottom:18px}
+.lead-modal form{display:grid;gap:12px}
+.lead-modal label{color:#163831;font-weight:800;font-size:12px;display:grid;gap:6px}
+.lead-modal label>input:not([type=checkbox]){border:1px solid #dce8df;background:white;border-radius:10px;min-height:45px;width:100%;padding:10px 12px;font-size:14px;color:#163831}
+.lead-modal label>input:not([type=checkbox])::placeholder{color:#687d74}
+.lead-modal label>input:not([type=checkbox]):focus{border-color:#185857;outline:2px solid rgba(24,88,87,.22);outline-offset:1px}
+.lead-modal .lead-consent{grid-template-columns:18px 1fr;align-items:start;font-weight:500;line-height:1.5}
+.lead-consent input{accent-color:#185857;margin-top:3px}
+.lead-submit{background:linear-gradient(110deg,#14553d,#185857);color:#fff;border:1px solid #d4af37;border-radius:11px;padding:15px;font-weight:900;cursor:pointer}
+.lead-submit:hover:not(:disabled){background:linear-gradient(110deg,#103d33,#216a47)}
+.lead-submit:disabled{opacity:.65;cursor:not-allowed}
+.lead-modal :is(button,a,input[type=checkbox]):focus-visible{outline:2px solid #b38a2b;outline-offset:3px}
+.lead-error{color:#bd2828!important}
+.lead-trap{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important}
+.lead-success{color:#163831;border:1px solid #dce8df;background:#fff;padding:20px;border-radius:12px;line-height:1.7}
+.lead-success a{color:#185857;text-decoration:underline}
+@media(max-width:600px){.lead-sticky{left:8px;bottom:10px}.lead-sticky button{font-size:11px;padding:11px}.lead-modal{border-radius:16px}}
 /* Compact, continuously moving lead ticker. It follows the page footer instead of
    covering it, and uses the complete available width after the footer. */
 .lead-sticky{display:none!important}
