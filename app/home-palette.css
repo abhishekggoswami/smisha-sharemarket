@@ -1072,3 +1072,28 @@
 .landing-page:has(.review4-reference-header) .page-shell .faq-item > summary {
   font-family: var(--review5-heading-font) !important;
 }
+
+/* Review 5: medium-weight supporting copy; leave titles, labels and controls alone. */
+.landing-page:has(.review4-reference-header) .page-shell :is(
+  .bull-review-description,
+  .section-subheading,
+  .why-choose-heading > p:not(.section-kicker),
+  .why-choose-copy > p,
+  .why-choose-benefits > li,
+  .course-description,
+  .academy-gallery-heading p:not(.section-kicker),
+  .credibility-lead,
+  .enrollment-card-body p,
+  .india-testimonials-heading > p:not(.section-kicker),
+  .india-review-card > p,
+  .india-fallback-review blockquote,
+  .story-testimonial blockquote,
+  .faq-heading p:not(.section-kicker),
+  .faq-item > p,
+  .faq-help-card > p,
+  .home-map-overlay > p:not(.section-kicker),
+  .final-demo-card p:not(.section-kicker),
+  .final-demo-form-panel p:not(.section-kicker)
+) {
+  font-weight: 500 !important;
+}
