@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import SiteHeader from "./SiteHeader";
 import { SiteFooter } from "./SharedSiteSections";
 import { pastWorkshops } from "../lib/workshops";
-import TextPressure from "./TextPressure";
+import "./AboutReview.css";
 
 const principles = [
   [
@@ -180,69 +180,31 @@ function PastWorkshopSlideshow() {
 export default function AboutPage() {
   return (
     <main className="course-shell about-page-shell">
-      <SiteHeader active="About Us" demoHref="#contact" />
+      <SiteHeader active="About Us" demoHref="#contact" referenceHome />
 
-      <section
-        className="about-page-hero shared-atmosphere-hero"
-        aria-labelledby="about-page-title"
-      >
-        <video
-          className="shared-hero-atmosphere"
-          src="/assets/courses/courses-hero-atmosphere.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        />
-        <div className="shared-hero-atmosphere-shade" aria-hidden="true" />
-        <div
-          className="about-hero-orbit about-hero-orbit-one"
-          aria-hidden="true"
-        />
-        <div
-          className="about-hero-orbit about-hero-orbit-two"
-          aria-hidden="true"
-        />
+      <section className="about-page-hero about-reference-hero" aria-labelledby="about-page-title">
+        <div className="about-reference-art">
+          <img src={pastWorkshops[0].photos[1].src} alt={pastWorkshops[0].photos[1].alt} fetchPriority="high" />
+          <svg className="about-reference-ribbon" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="about-ribbon-gold" x1="0" y1="1" x2="1" y2="0">
+                <stop stopColor="#b68a35"/><stop offset=".32" stopColor="#f4db9c"/><stop offset=".56" stopColor="#fff4d5"/><stop offset=".8" stopColor="#c59a42"/><stop offset="1" stopColor="#f5dfab"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0H775C420 0 375 500 0 500Z" fill="url(#about-ribbon-gold)"/>
+            <path d="M0 0H720C375 0 340 500 0 500Z" fill="#faf8f3"/>
+            <path d="M720 0C375 0 340 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
+          </svg>
+        </div>
         <div className="about-page-hero-inner">
           <div>
-            <p className="course-kicker">
-              <i className="fa-solid fa-seedling" /> About Smisha
-            </p>
-          <h1 id="about-page-title">
-            <TextPressure text="Market education for" />
-            <br />
-            <strong>
-              <TextPressure
-                text="clearer, steadier decisions."
-                minWeight={700}
-              />
-            </strong>
-          </h1>
-            <p>
-              Smisha Share Market Classes helps aspiring traders turn curiosity
-              into practical market knowledge, disciplined habits, and the
-              confidence to act with intention.
-            </p>
-            <a className="course-primary-button" href="/contact">
-              Talk to our team <i className="fa-solid fa-phone" />
+            <p className="course-kicker">ABOUT US</p>
+            <h1 id="about-page-title">A Trusted<br className="about-title-break" /> Share Market Academy <em>for Pune Learners</em></h1>
+            <p>Real knowledge, practical training and continuous mentorship to build confident investors and traders.</p>
+            <a className="course-primary-button" href="#about-story-title">
+              <i className="fa-regular fa-bookmark" aria-hidden="true" /> Know Our Story <i className="fa-solid fa-arrow-right" aria-hidden="true" />
             </a>
           </div>
-          <aside
-            className="about-hero-note"
-            aria-label="Smisha learning approach"
-          >
-            <i className="fa-solid fa-lightbulb" aria-hidden="true" />
-            <p>OUR APPROACH</p>
-            <strong>
-              Relevant lessons.
-              <br />
-              Experienced direction.
-              <br />
-              Stronger confidence.
-            </strong>
-          </aside>
         </div>
       </section>
 
