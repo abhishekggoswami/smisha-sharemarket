@@ -1045,3 +1045,30 @@
     background: var(--review4-surface-gradient);
   }
 }
+
+/* Review 5: reference serif typography. Existing colours, dimensions and reveal
+   animations remain owned by their original rules. No global body-font change. */
+.landing-page:has(.review4-reference-header) {
+  --review5-heading-font: Georgia, "Noto Serif", "Times New Roman", serif;
+}
+.landing-page:has(.review4-reference-header) :is(.page-shell, .site-footer) :is(#bull-review-title, #home-split-title, #market-growth-title, #services-title, #academy-gallery-title, #credibility-title, #stories-title, #india-testimonials-title, #india-fallback-title, #faq-title, #home-location-title, #final-demo-title, #why-choose-title, h1, h2, h3, h4, h5, h6),
+.landing-page:has(.review4-reference-header) :is(.page-shell, .site-footer) :is(#bull-review-title, #home-split-title, #market-growth-title, #services-title, #academy-gallery-title, #credibility-title, #stories-title, #india-testimonials-title, #india-fallback-title, #faq-title, #home-location-title, #final-demo-title, #why-choose-title, h1, h2, h3, h4, h5, h6) :is(span, strong, em, div, b),
+.landing-page:has(.review4-reference-header) .page-shell .bull-review-copy #bull-review-title,
+.landing-page:has(.review4-reference-header) .page-shell .bull-review-copy #bull-review-title :is(span, strong, em) {
+  font-family: var(--review5-heading-font) !important;
+}
+/* The highlighted words and their GSAP split characters use the same italic face. */
+.landing-page:has(.review4-reference-header) .page-shell :is(#bull-review-title, #home-split-title, #market-growth-title, #services-title, #academy-gallery-title, #credibility-title, #stories-title, #india-testimonials-title, #india-fallback-title, #faq-title, #home-location-title, #final-demo-title, #why-choose-title, h1, h2, h3, h4, h5, h6) :is(em, .heading-gold),
+.landing-page:has(.review4-reference-header) .page-shell :is(#bull-review-title, #home-split-title, #market-growth-title, #services-title, #academy-gallery-title, #credibility-title, #stories-title, #india-testimonials-title, #india-fallback-title, #faq-title, #home-location-title, #final-demo-title, #why-choose-title, h1, h2, h3, h4, h5, h6) :is(em, .heading-gold) *,
+.landing-page:has(.review4-reference-header) .page-shell .bull-review-copy #bull-review-title em {
+  font-family: var(--review5-heading-font) !important;
+  font-style: italic !important;
+}
+/* Section titles use the bold face seen in the supplied reference. */
+.landing-page:has(.review4-reference-header) .page-shell :is(#bull-review-title, #home-split-title, #market-growth-title, #services-title, #academy-gallery-title, #credibility-title, #stories-title, #india-testimonials-title, #india-fallback-title, #faq-title, #home-location-title, #final-demo-title, #why-choose-title, h1, h2) {
+  font-weight: 700 !important;
+}
+.landing-page:has(.review4-reference-header) .footer-contact-strip > p,
+.landing-page:has(.review4-reference-header) .page-shell .faq-item > summary {
+  font-family: var(--review5-heading-font) !important;
+}
