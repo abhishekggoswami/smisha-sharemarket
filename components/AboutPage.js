@@ -184,16 +184,16 @@ export default function AboutPage() {
 
       <section className="about-page-hero about-reference-hero" aria-labelledby="about-page-title">
         <div className="about-reference-art">
-          <img src={pastWorkshops[0].photos[1].src} alt={pastWorkshops[0].photos[1].alt} fetchPriority="high" />
+          <img src={pastWorkshops[0].photos[6].src} alt={pastWorkshops[0].photos[6].alt} fetchPriority="high" />
           <svg className="about-reference-ribbon" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="about-ribbon-gold" x1="0" y1="1" x2="1" y2="0">
                 <stop stopColor="#b68a35"/><stop offset=".32" stopColor="#f4db9c"/><stop offset=".56" stopColor="#fff4d5"/><stop offset=".8" stopColor="#c59a42"/><stop offset="1" stopColor="#f5dfab"/>
               </linearGradient>
             </defs>
-            <path d="M0 0H775C420 0 375 500 0 500Z" fill="url(#about-ribbon-gold)"/>
-            <path d="M0 0H720C375 0 340 500 0 500Z" fill="#faf8f3"/>
-            <path d="M720 0C375 0 340 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
+            <path d="M0 0H585C340 0 300 500 0 500Z" fill="url(#about-ribbon-gold)"/>
+            <path d="M0 0H530C295 0 265 500 0 500Z" fill="#faf8f3"/>
+            <path d="M530 0C295 0 265 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
           </svg>
         </div>
         <div className="about-page-hero-inner">

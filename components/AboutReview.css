@@ -141,3 +141,9 @@
  .about-page-shell .about-reference-art img {object-position:center 48%;}
  .about-page-shell .about-reference-ribbon {width:38%;height:100%;}
 }
+
+/* Give the real workshop speaker more room behind the ribbon. */
+.about-page-shell .about-reference-art img {object-position:55% center;}
+.about-page-shell .whatsapp-float,.about-page-shell .whatsapp-float i {color:#185857!important;}
+.about-page-shell .whatsapp-float {background:#fff!important;border-color:#185857!important;}
+@media(max-width:900px){.about-page-shell .about-reference-art img{object-position:center;}}
