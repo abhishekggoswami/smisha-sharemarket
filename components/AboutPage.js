@@ -6,6 +6,17 @@ import { SiteFooter } from "./SharedSiteSections";
 import { pastWorkshops } from "../lib/workshops";
 import "./AboutReview.css";
 
+function CommitmentIcon({ icon }) {
+  const icons = {
+    "fa-shield-halved": <svg viewBox="0 0 48 48" fill="none"><path d="M24 5 39 11v12c0 10-6 16-15 21C15 39 9 33 9 23V11Z" fill="#D4AF37" fillOpacity=".28"/><path d="M24 5 39 11v12c0 10-6 16-15 21C15 39 9 33 9 23V11ZM24 10 14 14v9c0 7 3.5 12 10 16"/><path className="commitment-check" d="m17 24 5 5 10-11"/></svg>,
+    "fa-feather-pointed": <svg viewBox="0 0 48 48" fill="none"><path d="M17 27c-3-2.3-4.7-5-4.7-8.5a11.7 11.7 0 0 1 23.4 0c0 3.5-1.7 6.2-4.7 8.5-1.4 1.1-2 2.6-2 4h-10c0-1.4-.6-2.9-2-4Z" fill="#D4AF37" fillOpacity=".28"/><path d="M17 27c-3-2.3-4.7-5-4.7-8.5a11.7 11.7 0 0 1 23.4 0c0 3.5-1.7 6.2-4.7 8.5-1.4 1.1-2 2.6-2 4h-10c0-1.4-.6-2.9-2-4ZM19 35h10m-8 4h6M24 1v4M4 19H1m46 0h-3M8.5 5l2.5 2.5M39.5 5 37 7.5"/></svg>,
+    "fa-chart-line": <svg viewBox="0 0 48 48" fill="none"><path d="M6 41h37M9 40V29h7v11M20 40V22h7v18M31 40V12h7v28"/><path d="M9 24 20 17l8 1 11-10M34 8h5v5"/><path d="M31 12h7v28h-7z" fill="#D4AF37" fillOpacity=".35"/></svg>,
+    "fa-circle-check": <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="5" fill="#D4AF37" fillOpacity=".4"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8"/></svg>,
+    "fa-rocket": <svg viewBox="0 0 48 48" fill="none"><path d="M19 29c3-13 10-21 24-24-1 15-9 23-22 27Z" fill="#D4AF37" fillOpacity=".28"/><path d="M19 29c3-13 10-21 24-24-1 15-9 23-22 27L14 25l5-8 7-1M21 32l-1 7-8 4 2-13M14 25l-7 2 2-8 10-2"/><circle cx="31" cy="17" r="4.5"/><path className="commitment-flame" d="M15 34 7 42m5-11-7 7m14-1-7 7"/></svg>,
+  };
+  return <span className="commitment-icon" aria-hidden="true">{icons[icon]}</span>;
+}
+
 const principles = [
   [
     "fa-chart-line",
@@ -267,7 +278,7 @@ export default function AboutPage() {
             <article className="commitment-card" key={title}>
               <h3>{title}</h3>
               <div className="commitment-card-body">
-                <i className={"fa-solid " + icon} aria-hidden="true" />
+                <CommitmentIcon icon={icon} />
                 <p>{copy}</p>
               </div>
             </article>

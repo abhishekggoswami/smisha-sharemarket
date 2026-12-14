@@ -169,7 +169,6 @@
 .about-page-shell .about-commitments .commitment-card:nth-child(5) {grid-column:4/span 2}
 .about-page-shell .about-commitments .commitment-card h3 {position:absolute;top:-16px;left:20px;max-width:calc(100% - 40px);padding:9px 15px;border-radius:11px 11px 4px 4px;background:linear-gradient(120deg,#e1bf54,#d4af37);box-shadow:0 5px 10px rgba(0,0,0,.10);color:#172d25!important;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(16px,1.4vw,20px);line-height:1.15;margin:0;letter-spacing:-.02em;text-transform:none}
 .about-page-shell .about-commitments .commitment-card-body {display:flex;align-items:center;gap:16px;width:100%;min-width:0}
-.about-page-shell .about-commitments .commitment-card-body i {display:grid;place-items:center;flex:0 0 48px;height:48px;background:#f8f3e6;color:#185857;font-size:25px;border-radius:12px;border:1px solid #e9dab0}
 .about-page-shell .about-commitments .commitment-card-body p {font-size:15px;font-weight:500;line-height:1.58;color:#405a52!important;margin:0;min-width:0}
 .about-page-shell .about-commitments .commitment-card:hover {transform:translateY(-3px);box-shadow:0 16px 32px rgba(8,40,34,.2)}
 .about-page-shell .about-commitments .commitments-signoff {display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#f0d487;margin:28px 0 0;text-align:center}
@@ -196,10 +195,72 @@
  .about-page-shell .about-commitments .commitment-card:nth-child(n) {grid-column:auto;padding:29px 17px 20px;min-height:112px}
  .about-page-shell .about-commitments .commitment-card h3 {left:17px;font-size:17px}
  .about-page-shell .about-commitments .commitment-card-body {gap:12px}
- .about-page-shell .about-commitments .commitment-card-body i {flex-basis:42px;height:42px;font-size:22px}
- .about-page-shell .about-commitments .commitment-card-body p {font-size:14px}
+  .about-page-shell .about-commitments .commitment-card-body p {font-size:14px}
  .about-page-shell .about-commitments .commitments-pillars {grid-template-columns:1fr}
  .about-page-shell .about-commitments .commitments-kicker {font-size:10px;gap:8px}
  .about-page-shell .about-commitments .commitments-kicker::before,.about-page-shell .about-commitments .commitments-kicker::after {width:18px}
 }
 @media(prefers-reduced-motion:reduce){.about-page-shell .about-commitments .commitment-card {transition:none}.about-page-shell .about-commitments .commitment-card:hover {transform:none}}
+
+/* Homepage enrollment icon language: 48px outlined SVG, champagne accents, no tile. */
+.about-page-shell .about-commitments .commitment-icon {
+  display:flex;align-items:center;justify-content:center;flex:0 0 48px;width:48px;height:48px;color:#253b39;
+}
+.about-page-shell .about-commitments .commitment-icon svg {
+  display:block;width:48px;height:48px;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;
+}
+@media(max-width:600px){
+ .about-page-shell .about-commitments .commitment-icon {flex-basis:44px;width:44px;height:44px}
+ .about-page-shell .about-commitments .commitment-icon svg {width:44px;height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .about-page-shell .about-commitments .commitment-icon svg {animation:about-icon-float 4s ease-in-out infinite}
+ .about-page-shell .about-commitments .commitment-card:nth-child(2n) .commitment-icon svg {animation-delay:-.9s}
+ .about-page-shell .about-commitments .commitment-card:nth-child(3n) .commitment-icon svg {animation-delay:-1.8s}
+ .about-page-shell .about-commitments .commitment-card:nth-child(1) .commitment-check {stroke-dasharray:18;animation:about-icon-check-draw 4.4s ease-in-out infinite}
+ .about-page-shell .about-commitments .commitment-card:nth-child(2) .commitment-icon svg path:first-child {animation:about-icon-bulb-glow 3.6s ease-in-out infinite}
+ .about-page-shell .about-commitments .commitment-card:nth-child(3) .commitment-icon svg path:nth-of-type(2) {stroke-dasharray:45;animation:about-icon-chart-line 5s ease-in-out infinite}
+ .about-page-shell .about-commitments .commitment-card:nth-child(3) .commitment-icon svg path:last-child {transform-box:fill-box;transform-origin:center bottom;animation:about-icon-chart-bar 5s ease-in-out infinite}
+ .about-page-shell .about-commitments .commitment-card:nth-child(4) .commitment-icon svg circle:first-child {transform-box:fill-box;transform-origin:center;animation:about-icon-target-ring 4s ease-in-out infinite}
+ .about-page-shell .about-commitments .commitment-card:nth-child(4) .commitment-icon svg circle:nth-of-type(3) {transform-box:fill-box;transform-origin:center;animation:about-icon-target-center 4s ease-in-out infinite}
+ .about-page-shell .about-commitments .commitment-card:nth-child(5) .commitment-icon svg path:first-child {animation:about-icon-bulb-glow 4.2s ease-in-out infinite}
+ .about-page-shell .about-commitments .commitment-card:nth-child(5) .commitment-flame {transform-box:fill-box;transform-origin:top right;animation:about-icon-flame 2.8s ease-in-out infinite}
+}
+@keyframes about-icon-flame {0%,100%{transform:scale(.85);opacity:.65}50%{transform:scale(1.12);opacity:1}}
+
+@keyframes about-icon-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+@keyframes about-icon-bulb-glow {
+  0%, 100% { fill-opacity: .22; filter: drop-shadow(0 0 0 rgba(212,175,55,0)); }
+  45%, 60% { fill-opacity: .68; filter: drop-shadow(0 0 4px rgba(212,175,55,.55)); }
+}
+
+@keyframes about-icon-target-ring {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.09); opacity: .65; }
+  65% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes about-icon-target-center {
+  0%, 100% { transform: scale(1); fill-opacity: .4; }
+  48% { transform: scale(1.2); fill-opacity: .75; }
+  68% { transform: scale(1); fill-opacity: .4; }
+}
+
+@keyframes about-icon-check-draw {
+  0%, 12% { stroke-dashoffset: 18; opacity: .4; }
+  40%, 80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: .4; }
+}
+
+@keyframes about-icon-chart-line {
+  0%, 10% { stroke-dashoffset: 45; }
+  48%, 80% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes about-icon-chart-bar {
+  0%, 12% { transform: scaleY(.3); fill-opacity: .25; }
+  48%, 82% { transform: scaleY(1); fill-opacity: .6; }
+  100% { transform: scaleY(1); fill-opacity: .35; }
+}
