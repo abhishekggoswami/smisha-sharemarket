@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import SiteHeader from "./SiteHeader";
 import { SiteCTA, SiteFAQ, SiteFooter } from "./SharedSiteSections";
-import TextPressure from "./TextPressure";
+import "./CalculatorsReview.css";
 import Hero3DCalculator from "./Hero3DCalculator";
 
 const calculators = [
@@ -476,46 +476,33 @@ export default function CalculatorsPage() {
         : inr(result.value);
 
   return (
-    <main className="course-shell calculators-shell">
-      <SiteHeader active="Calculators" demoHref="#contact" />
-      <section
-        className="course-hero calculators-hero shared-atmosphere-hero"
-        aria-labelledby="calculators-title"
-      >
-        <video
-          className="shared-hero-atmosphere"
-          src="/assets/courses/courses-hero-atmosphere.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        />
-        <div className="shared-hero-atmosphere-shade" aria-hidden="true" />
-        <div className="course-hero-ring ring-one" />
-        <div className="course-hero-ring ring-two" />
-        <div className="course-hero-grid" />
-        <div className="course-hero-content">
-          <p className="course-kicker">
-            <i className="fa-solid fa-calculator" /> Plan with clarity
-          </p>
-          <h1 id="calculators-title">
-            <TextPressure text="Every smart decision" />
-            <br />
-            <strong>
-              <TextPressure text="starts with the numbers." minWeight={700} />
-            </strong>
-          </h1>
-          <p className="course-hero-copy">
-            Practical calculators for your savings, investments, returns, loans
-            and long-term goals. Build a personal bundle as you go.
-          </p>
-          <a className="course-primary-button" href="#calculator-directory">
-            Explore calculators <i className="fa-solid fa-arrow-down" />
-          </a>
+    <main className="course-shell calculators-shell calculators-review-shell">
+      <SiteHeader active="Calculators" demoHref="#contact" referenceHome />
+      <section className="calc-reference-hero" aria-labelledby="calculators-title">
+        <div className="calc-reference-copy">
+          <p className="calc-reference-kicker">FINANCIAL CALCULATORS</p>
+          <h1 id="calculators-title">Every smart decision<em>starts with the numbers.</em></h1>
+          <p>Practical calculators for your savings, investments, returns, loans and long-term goals. Build a personal bundle as you go.</p>
+          <a className="course-primary-button" href="#calculator-directory"><i className="fa-solid fa-calculator" aria-hidden="true" /> Explore calculators <i className="fa-solid fa-arrow-down" aria-hidden="true" /></a>
         </div>
-        <Hero3DCalculator />
+        <div className="calc-reference-art">
+          <svg className="calc-reference-ribbon" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="calc-ribbon-gold" x1="0" y1="1" x2="1" y2="0">
+                <stop stopColor="#b68a35"/><stop offset=".32" stopColor="#f4db9c"/><stop offset=".56" stopColor="#fff4d5"/><stop offset=".8" stopColor="#c59a42"/><stop offset="1" stopColor="#f5dfab"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0H585C340 0 300 500 0 500Z" fill="url(#calc-ribbon-gold)"/>
+            <path d="M0 0H530C295 0 265 500 0 500Z" fill="#faf8f3"/>
+            <path d="M530 0C295 0 265 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
+          </svg>
+          <div className="calc-reference-overline"><span /> YOUR FINANCIAL TOOLKIT</div>
+          <div className="calc-reference-grid" aria-hidden="true">
+            <svg viewBox="0 0 400 180" preserveAspectRatio="none"><path d="M0 157 L50 145 L85 150 L130 106 L170 119 L214 75 L250 89 L300 40 L340 53 L395 8" fill="none" stroke="#e6c675" strokeWidth="2"/><path d="M0 180V157L50 145L85 150L130 106L170 119L214 75L250 89L300 40L340 53L395 8V180Z" fill="#d4af37" opacity=".07"/></svg>
+          </div>
+          <Hero3DCalculator />
+          <div className="calc-reference-caption">Plan. Calculate. Understand.</div>
+        </div>
       </section>
       <section
         className="calculator-directory"
