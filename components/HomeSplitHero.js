@@ -10,7 +10,7 @@ export default function HomeSplitHero() {
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     let timer, started = false;
-    const start = () => { if(started || mq.matches) return; started = true; setAnimate(true); timer = window.setTimeout(() => setFinished(true), 4800); };
+    const start = () => { if(started || mq.matches) return; started = true; setAnimate(true); timer = window.setTimeout(() => setFinished(true), 8400); };
     window.addEventListener('smisha-loader-complete',start,{once:true});
     if(window.__SMISHA_LOADER_COMPLETE__ || !document.querySelector('.smisha-loader')) start();
     const safeguard = window.setTimeout(start,5000);
@@ -38,8 +38,8 @@ export default function HomeSplitHero() {
       </svg>
       <div className="bull-review-rock-extension" />
       <picture className="bull-review-art">
-        <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/home-hero/bull-final.webp"/>
-        <img src={animate&&!finished?'/assets/home-hero/bull-motion.webp':finished?'/assets/home-hero/bull-final.webp':'/assets/home-hero/bull-start.webp'} onError={e=>{if(!e.currentTarget.src.endsWith('bull-review4-poster.svg'))e.currentTarget.src='/assets/home-hero/bull-review4-poster.svg';}} alt="" fetchPriority="high"/>
+        <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/home-hero/bull-final-v2.webp"/>
+        <img src={animate&&!finished?'/assets/home-hero/bull-motion-v2.webp':finished?'/assets/home-hero/bull-final-v2.webp':'/assets/home-hero/bull-start-v2.webp'} onError={e=>{if(!e.currentTarget.src.endsWith('bull-review4-poster.svg'))e.currentTarget.src='/assets/home-hero/bull-review4-poster.svg';}} alt="" fetchPriority="high"/>
       </picture>
       <div className="bull-review-ground-haze" />
       <svg className="bull-review-stage-trim" viewBox="0 0 800 600" preserveAspectRatio="none">
