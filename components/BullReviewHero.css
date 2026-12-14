@@ -216,3 +216,14 @@
     --stacked-wordmark-width: 74px;
   }
 }
+
+/* Review 5: visually enlarge stacked logo without affecting navbar layout. */
+.landing-page > .review4-reference-header .smisha-reference-brand {
+  transform: scale(1.14);
+  transform-origin: center center;
+}
+@media (max-width: 900px) {
+  .landing-page > .review4-reference-header .smisha-reference-brand {
+    transform: scale(1.15);
+  }
+}
