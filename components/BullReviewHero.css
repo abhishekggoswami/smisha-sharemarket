@@ -134,3 +134,42 @@
     line-height: 1.16 !important;
   }
 }
+
+/* Original logo lettering and slightly stronger navigation, on the ivory navbar. */
+.landing-page > .review4-reference-header .smisha-reference-brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, .65vw, 12px);
+  flex: 0 0 auto;
+}
+.review4-reference-header .review4-original-bull {
+  display: block;
+  width: clamp(52px, 5.2vw, 88px);
+}
+.review4-reference-header .review4-original-wordmark {
+  display: block;
+  width: clamp(138px, 13.4vw, 225px);
+}
+.review4-reference-header :is(.review4-original-bull, .review4-original-wordmark) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.review4-reference-header .smisha-reference-nav > a {
+  font-size: clamp(13px, 1.15vw, 18px);
+  font-weight: 750;
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .review4-reference-header .smisha-reference-nav { gap: clamp(11px, 1.35vw, 17px); }
+}
+@media (max-width: 900px) {
+  .review4-reference-header .review4-original-bull { width: 53px; }
+  .review4-reference-header .review4-original-wordmark { width: 142px; }
+  .review4-reference-header .smisha-reference-nav > a { font-size: 17px; }
+}
+@media (max-width: 360px) {
+  .review4-reference-header .review4-original-bull { width: 45px; }
+  .review4-reference-header .review4-original-wordmark { width: 126px; }
+}
