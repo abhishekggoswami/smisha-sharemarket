@@ -128,7 +128,7 @@
 
 /* Compact course-specific editorial hero; no extra generated imagery. */
 .courses-review-shell {background:#faf8f3;color:#163831;font-family:"Plus Jakarta Sans",Arial,sans-serif}
-.courses-review-shell .courses-reference-hero {position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(380px,52vh,520px);padding:clamp(32px,4vw,62px) max(6vw,24px);overflow:hidden;background:#faf8f3;border-bottom:3px solid #d4af37}
+.courses-review-shell .courses-reference-hero {position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(380px,52vh,520px);padding:clamp(32px,3.5vw,56px) max(6vw,24px);overflow:hidden;background:#faf8f3;border-bottom:3px solid #d4af37}
 .courses-review-shell .courses-reference-copy {position:relative;z-index:2;width:50%;max-width:740px}
 .courses-review-shell .courses-reference-kicker {display:flex;align-items:center;gap:18px;font-weight:800;font-size:14px;letter-spacing:.19em;color:#185857;margin:0 0 24px}
 .courses-review-shell .courses-reference-kicker::after {content:"";width:94px;height:2px;background:#c49b42}
@@ -136,12 +136,12 @@
 .courses-review-shell #courses-title em {display:block;color:#b38a2b;font-family:inherit;font-style:italic}
 .courses-review-shell .courses-reference-copy > p:not(.courses-reference-kicker) {font-size:clamp(15px,1.15vw,19px);font-weight:500;line-height:1.6;max-width:550px;margin:21px 0 24px;color:#24483d}
 .courses-review-shell .courses-reference-copy .course-primary-button {display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:12px 23px;max-width:none;background:linear-gradient(110deg,#14553d,#185857)!important;border:1px solid #d4af37;color:#fff!important;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none}
-.courses-review-shell .courses-reference-stage {position:absolute;inset:0 0 0 43%;background:radial-gradient(ellipse at 65% 65%,#3c8063,#185857 52%,#103d33 100%);overflow:hidden}
+.courses-review-shell .courses-reference-stage {position:absolute;inset:0 0 0 42%;background:radial-gradient(ellipse at 65% 65%,#3c8063,#185857 52%,#103d33 100%);overflow:hidden}
 .courses-review-shell .courses-reference-stage::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/42px 42px,linear-gradient(0deg,transparent,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/42px 42px;opacity:.7}
 .courses-review-shell .courses-reference-trim {position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
 .courses-review-shell .courses-mentor-heading {position:absolute;top:7%;right:5%;z-index:4;display:flex;align-items:center;gap:10px;font-size:clamp(9px,.8vw,13px);letter-spacing:.14em;font-weight:700;color:#f1dfb5}
 .courses-review-shell .courses-mentor-heading span {width:32px;height:1px;background:#d4af37}
-.courses-review-shell .courses-mentor-lineup {position:absolute;inset:13% 3% 0 24%;display:flex;align-items:end;justify-content:center;gap:0;z-index:2}
+.courses-review-shell .courses-mentor-lineup {position:absolute;inset:13% 2% 0 32%;display:flex;align-items:end;justify-content:center;gap:0;z-index:2}
 .courses-review-shell .courses-mentor-lineup figure {position:relative;isolation:isolate;display:flex;align-items:end;justify-content:center;width:35%;height:82%;margin:0}
 .courses-review-shell .courses-mentor-lineup figure.courses-mentor-lead {width:41%;height:100%;z-index:2;margin:0 -4%}
 .courses-review-shell .courses-mentor-lineup img {width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))}
@@ -170,7 +170,7 @@
  .courses-review-shell .courses-reference-copy {width:100%;max-width:650px}
  .courses-review-shell #courses-title {font-size:clamp(32px,6vw,48px)}
  .courses-review-shell .courses-reference-stage {position:relative;inset:auto;height:clamp(260px,55vw,370px);margin:28px -24px 0}
- .courses-review-shell .courses-reference-trim {width:32%}
+ .courses-review-shell .courses-reference-trim {width:38%}
  .courses-review-shell .courses-mentor-lineup {left:9%;right:4%;top:14%}
  .courses-review-shell .courses-mentor-heading {top:5%;right:6%}
 }

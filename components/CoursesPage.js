@@ -24,12 +24,16 @@ export default function CoursesPage() {
         <a className="course-primary-button" href="#course-list"><i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Explore all courses <i className="fa-solid fa-arrow-down" aria-hidden="true" /></a>
       </div>
       <div className="courses-reference-stage">
-        <svg className="courses-reference-trim" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="courses-trim-gold" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#b68a35"/><stop offset=".35" stopColor="#f4db9c"/><stop offset=".57" stopColor="#fff4d5"/><stop offset=".8" stopColor="#c59a42"/><stop offset="1" stopColor="#f5dfab"/></linearGradient></defs>
-          <path d="M0 0H380C175 100 215 365 0 500Z" fill="url(#courses-trim-gold)"/>
-          <path d="M0 0H335C130 100 170 365 0 475Z" fill="#faf8f3"/>
-          <path d="M395 0C190 100 230 365 15 500" fill="none" stroke="#f5dba3" strokeOpacity=".55"/>
-        </svg>
+        <svg className="courses-reference-trim" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="courses-trim-gold" x1="0" y1="1" x2="1" y2="0">
+                <stop stopColor="#b68a35"/><stop offset=".32" stopColor="#f4db9c"/><stop offset=".56" stopColor="#fff4d5"/><stop offset=".8" stopColor="#c59a42"/><stop offset="1" stopColor="#f5dfab"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0H585C340 0 300 500 0 500Z" fill="url(#courses-trim-gold)"/>
+            <path d="M0 0H530C295 0 265 500 0 500Z" fill="#faf8f3"/>
+            <path d="M530 0C295 0 265 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
+          </svg>
         <div className="courses-mentor-heading"><span /> LEARN FROM MARKET MENTORS</div>
         <div className="courses-mentor-lineup">
           <figure><img src="/assets/instructors/instructor-charcoal-course-cutout.webp" alt="Rahul Kotkar" /><figcaption><strong>Rahul Kotkar</strong><span>Trainer</span></figcaption></figure>
