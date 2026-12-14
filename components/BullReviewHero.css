@@ -176,3 +176,43 @@
 
 /* The updated animation includes a fixed mountain, so no duplicate rock layer is needed. */
 .bull-review-rock-extension{display:none!important}
+
+/* Review 5: compact stacked original logo, preserving the ivory navbar. */
+.landing-page > .smisha-reference-header.review4-reference-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.landing-page > .review4-reference-header .smisha-reference-brand {
+  --stacked-wordmark-width: clamp(92px, 7.1vw, 106px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+.landing-page > .review4-reference-header .review4-original-bull {
+  width: calc(var(--stacked-wordmark-width) * .687);
+  margin: 0;
+}
+.landing-page > .review4-reference-header .review4-original-wordmark {
+  width: var(--stacked-wordmark-width);
+}
+.landing-page > .review4-reference-header .smisha-reference-nav > a {
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  .landing-page > .review4-reference-header .smisha-reference-brand {
+    --stacked-wordmark-width: 80px;
+  }
+  .landing-page > .review4-reference-header .smisha-reference-nav > a {
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .landing-page > .review4-reference-header .smisha-reference-brand {
+    --stacked-wordmark-width: 74px;
+  }
+}
