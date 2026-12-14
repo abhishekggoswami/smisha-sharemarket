@@ -256,31 +256,26 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-belief" aria-labelledby="about-belief-title">
-        <div className="about-values">
-          <p className="about-who-kicker">OUR TEACHING COMMITMENTS</p>
-          <div className="about-values-list">
-            {tradingValues.map(([icon, title, copy]) => (
-              <article key={title}>
-                <i className={`fa-solid ${icon}`} aria-hidden="true" />
-                <div>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="about-values-signoff">
-            <span />
-            Study. Practise. Progress.
-            <span />
-          </p>
+      <section className="about-belief about-commitments" aria-labelledby="about-belief-title">
+        <div className="commitments-header">
+          <p className="commitments-kicker">OUR TEACHING COMMITMENTS</p>
+          <h2 id="about-belief-title">The principles <em>we stand for.</em></h2>
+          <p className="commitments-subtitle">Your progress, thoughtfully supported.</p>
         </div>
-        <div className="about-belief-copy">
-          <h2 id="about-belief-title">The principles we stand for</h2>
-          <p className="about-who-kicker">
-            YOUR PROGRESS, THOUGHTFULLY SUPPORTED
-          </p>
+        <div className="commitments-grid">
+          {tradingValues.map(([icon, title, copy]) => (
+            <article className="commitment-card" key={title}>
+              <h3>{title}</h3>
+              <div className="commitment-card-body">
+                <i className={"fa-solid " + icon} aria-hidden="true" />
+                <p>{copy}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="commitments-signoff"><span />Study. Practise. Progress.<span /></div>
+        <div className="commitments-foundation">
+          <div className="commitments-narrative">
           <p>
             <strong>Smisha Share Market</strong> offers hands-on market
             education for first-time learners and experienced traders alike.
@@ -294,7 +289,8 @@ export default function AboutPage() {
             support designed to help you trade independently and with
             discipline.
           </p>
-          <div className="about-belief-pillars">
+          </div>
+          <div className="commitments-pillars">
             <article>
               <i className="fa-solid fa-lightbulb" aria-hidden="true" />
               <h3>Our Vision</h3>
@@ -314,6 +310,7 @@ export default function AboutPage() {
               </p>
             </article>
           </div>
+
         </div>
       </section>
 

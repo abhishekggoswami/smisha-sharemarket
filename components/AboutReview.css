@@ -147,3 +147,59 @@
 .about-page-shell .whatsapp-float,.about-page-shell .whatsapp-float i {color:#185857!important;}
 .about-page-shell .whatsapp-float {background:#fff!important;border-color:#185857!important;}
 @media(max-width:900px){.about-page-shell .about-reference-art img{object-position:center;}}
+
+/* About review 5: editorial commitments, inspired by the homepage enrollment cards. */
+.about-page-shell .about-belief.about-commitments {
+  display:block;min-height:0;isolation:isolate;position:relative;overflow:hidden;
+  padding:clamp(64px,6vw,104px) max(24px,calc((100vw - 1240px)/2));
+  background:radial-gradient(ellipse at 85% 95%,#216a47 0%,transparent 65%),linear-gradient(135deg,#123f3c,#185857 62%,#164e3c);
+  border:0;color:#fff;
+}
+.about-page-shell .about-commitments::before {width:520px;height:520px;top:-330px;right:-120px;border-color:rgba(240,212,135,.18);}
+.about-page-shell .about-commitments::after {opacity:.12;mask-image:linear-gradient(90deg,transparent,#000);}
+.about-page-shell .about-commitments .commitments-header {max-width:850px;margin:0 auto;text-align:center}
+.about-page-shell .about-commitments .commitments-kicker {display:flex;align-items:center;justify-content:center;gap:14px;color:#f0d487;font-size:12px;font-weight:800;letter-spacing:.15em;margin:0 0 19px}
+.about-page-shell .about-commitments .commitments-kicker::before,.about-page-shell .about-commitments .commitments-kicker::after {content:"";width:34px;height:1px;background:#d4af37;opacity:.75}
+.about-page-shell .about-commitments h2 {font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(36px,4vw,58px);line-height:1.12;letter-spacing:-.03em;color:#fff!important;margin:0}
+.about-page-shell .about-commitments h2 em {font-family:inherit;font-style:italic;color:#e6c568}
+.about-page-shell .about-commitments .commitments-subtitle {color:#e5f0e9;font-size:clamp(15px,1.2vw,18px);font-weight:500;line-height:1.55;margin:15px 0 0}
+.about-page-shell .about-commitments .commitments-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:39px 22px;margin:50px auto 0;max-width:1180px}
+.about-page-shell .about-commitments .commitment-card {position:relative;min-width:0;grid-column:span 2;background:#fff;border:1px solid rgba(255,255,255,.75);border-radius:18px;box-shadow:0 12px 28px rgba(8,40,34,.12);padding:33px 22px 24px;transition:transform .2s ease,box-shadow .2s ease;display:flex;align-items:center;min-height:132px}
+.about-page-shell .about-commitments .commitment-card:nth-child(4) {grid-column:2/span 2}
+.about-page-shell .about-commitments .commitment-card:nth-child(5) {grid-column:4/span 2}
+.about-page-shell .about-commitments .commitment-card h3 {position:absolute;top:-16px;left:20px;max-width:calc(100% - 40px);padding:9px 15px;border-radius:11px 11px 4px 4px;background:linear-gradient(120deg,#e1bf54,#d4af37);box-shadow:0 5px 10px rgba(0,0,0,.10);color:#172d25!important;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(16px,1.4vw,20px);line-height:1.15;margin:0;letter-spacing:-.02em;text-transform:none}
+.about-page-shell .about-commitments .commitment-card-body {display:flex;align-items:center;gap:16px;width:100%;min-width:0}
+.about-page-shell .about-commitments .commitment-card-body i {display:grid;place-items:center;flex:0 0 48px;height:48px;background:#f8f3e6;color:#185857;font-size:25px;border-radius:12px;border:1px solid #e9dab0}
+.about-page-shell .about-commitments .commitment-card-body p {font-size:15px;font-weight:500;line-height:1.58;color:#405a52!important;margin:0;min-width:0}
+.about-page-shell .about-commitments .commitment-card:hover {transform:translateY(-3px);box-shadow:0 16px 32px rgba(8,40,34,.2)}
+.about-page-shell .about-commitments .commitments-signoff {display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#f0d487;margin:28px 0 0;text-align:center}
+.about-page-shell .about-commitments .commitments-signoff span {height:1px;width:38px;background:rgba(240,212,135,.55)}
+.about-page-shell .about-commitments .commitments-foundation {display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;gap:34px;max-width:1180px;margin:40px auto 0;padding-top:30px;border-top:1px solid rgba(255,255,255,.18)}
+.about-page-shell .about-commitments .commitments-narrative {align-self:center}
+.about-page-shell .about-commitments .commitments-narrative p {color:#e5f0e9!important;font-size:15px;line-height:1.7;font-weight:500;margin:0}
+.about-page-shell .about-commitments .commitments-narrative p+p {margin-top:12px}
+.about-page-shell .about-commitments .commitments-narrative strong {color:#fff}
+.about-page-shell .about-commitments .commitments-pillars {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.about-page-shell .about-commitments .commitments-pillars article {min-width:0;background:rgba(255,255,255,.065);border:1px solid rgba(240,212,135,.30);border-radius:15px;padding:20px}
+.about-page-shell .about-commitments .commitments-pillars i {color:#e6c568;font-size:25px;margin-bottom:12px}
+.about-page-shell .about-commitments .commitments-pillars h3 {font-family:Georgia,"Times New Roman",serif;font-size:21px;color:#fff!important;letter-spacing:-.02em;margin:0 0 9px;text-transform:none}
+.about-page-shell .about-commitments .commitments-pillars p {font-size:13px;line-height:1.6;color:#e5f0e9!important;margin:0}
+@media(max-width:1000px){
+ .about-page-shell .about-commitments .commitments-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 18px}
+ .about-page-shell .about-commitments .commitment-card:nth-child(4) {grid-column:span 2}
+ .about-page-shell .about-commitments .commitment-card:nth-child(5) {grid-column:2/span 2}
+ .about-page-shell .about-commitments .commitments-foundation {grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:600px){
+ .about-page-shell .about-belief.about-commitments {padding:56px 20px}
+ .about-page-shell .about-commitments .commitments-grid {grid-template-columns:minmax(0,1fr);gap:33px;margin-top:38px}
+ .about-page-shell .about-commitments .commitment-card:nth-child(n) {grid-column:auto;padding:29px 17px 20px;min-height:112px}
+ .about-page-shell .about-commitments .commitment-card h3 {left:17px;font-size:17px}
+ .about-page-shell .about-commitments .commitment-card-body {gap:12px}
+ .about-page-shell .about-commitments .commitment-card-body i {flex-basis:42px;height:42px;font-size:22px}
+ .about-page-shell .about-commitments .commitment-card-body p {font-size:14px}
+ .about-page-shell .about-commitments .commitments-pillars {grid-template-columns:1fr}
+ .about-page-shell .about-commitments .commitments-kicker {font-size:10px;gap:8px}
+ .about-page-shell .about-commitments .commitments-kicker::before,.about-page-shell .about-commitments .commitments-kicker::after {width:18px}
+}
+@media(prefers-reduced-motion:reduce){.about-page-shell .about-commitments .commitment-card {transition:none}.about-page-shell .about-commitments .commitment-card:hover {transform:none}}
