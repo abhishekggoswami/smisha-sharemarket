@@ -13,10 +13,7 @@
  .landing-page #bull-review-title em { color:#a8760a !important; font-style:italic !important; white-space:normal; }
  .landing-page .bull-review-copy .bull-review-description { max-width:39ch; margin:clamp(19px,5vw,29px) 0 clamp(18px,5.4vw,28px); font-size:clamp(15px,4.15vw,21px); line-height:1.36; color:#161d1a; font-weight:500; }
  .landing-page .bull-review-copy .smisha-desktop-cta { display:inline-flex !important; width:auto; max-width:100%; min-height:44px; padding:10px clamp(15px,5vw,30px); gap:clamp(8px,2.9vw,17px); border:1px solid #c59633; border-radius:100px; background:linear-gradient(107deg,#146543,#03392c); color:white; font-size:clamp(13px,3.8vw,19px); box-shadow:0 7px 16px #7456252d; white-space:normal; box-sizing:border-box; }
- .landing-page > .global-navbar { background:#faf6ed; }
- .landing-page > .global-navbar .global-navbar-brand { transform:scale(1.03); }
- .landing-page .global-navbar-toggle { border-radius:15px; border:1px solid #e7dcc2; background:#fffaf0; box-shadow:0 3px 8px #54402113; }
- .landing-page .global-navbar-toggle span { background:#0b3b2d; }
+
 }
 
 @media(max-width:767px) {
