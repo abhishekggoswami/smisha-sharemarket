@@ -20,3 +20,7 @@
 
 @media (min-width:1101px) { .landing-page.is-browser-fullscreen { --home-fit-strip: var(--home-viewport-strip, 130px); } }
 .landing-page .page-shell .bull-review-copy h1#bull-review-title { font-weight:700 !important; }
+
+/* Preserve the source video's proportions in the existing hero composition. */
+@media (min-width: 901px) { .landing-page .page-shell .bull-review-hero .bull-review-art { width: 94%; right: 0; } }
+.landing-page .page-shell .bull-review-hero .bull-review-art img { object-fit: contain; object-position: right bottom; }
