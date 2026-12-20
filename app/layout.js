@@ -10,6 +10,9 @@ import './global-site.css';
 import './course-detail-review.css';
 import './market-cta.css';
 import './home-mobile-reference.css';
+import './section-heading-motion.css';
+import './home-viewport.css';
+import SectionHeadingMotion from '../components/SectionHeadingMotion';
 import MediaLifecycle from '../components/MediaLifecycle';
 import ClientNavigation from '../components/ClientNavigation';
 import LeadCapture from '../components/LeadCapture';
@@ -39,7 +42,7 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
       </head>
-      <body><SmishaLoader /><ClientNavigation /><MediaLifecycle />{children}<LeadCapture /></body>
+      <body><SmishaLoader /><ClientNavigation /><MediaLifecycle /><SectionHeadingMotion />{children}<LeadCapture /></body>
     </html>
   );
 }

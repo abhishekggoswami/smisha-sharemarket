@@ -33,8 +33,8 @@ function NavIcon({ kind }) {
 
 function Brand({ onClick }) {
   return <Link className="global-navbar-brand" href="/" prefetch={false} aria-label="Smisha Share Market Classes home" onClick={onClick}>
-    <span className="global-navbar-bull" aria-hidden="true"><img src="/assets/smisha-navbar-original-bull.webp" alt="" /></span>
-    <span className="global-navbar-wordmark" aria-hidden="true"><img src="/assets/smisha-navbar-original-wordmark.webp" alt="" /></span>
+    <span className="global-navbar-bull" aria-hidden="true"><img src="/assets/smisha-navbar-original-bull.webp" srcSet="/assets/smisha-navbar-original-bull.webp 776w, /assets/smisha-navbar-hd-bull.webp 2048w" sizes="(max-width: 900px) 70px, 85px" alt="" /></span>
+    <span className="global-navbar-wordmark" aria-hidden="true"><img src="/assets/smisha-navbar-original-wordmark.webp" srcSet="/assets/smisha-navbar-original-wordmark.webp 1130w, /assets/smisha-navbar-hd-wordmark.webp 2048w" sizes="(max-width: 900px) 94px, 122px" alt="" /></span>
   </Link>;
 }
 

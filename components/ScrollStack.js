@@ -81,6 +81,8 @@ const ScrollStack = ({ children, className = '', itemDistance = 100, itemStackDi
         let last = 0;
         let points = [];
         let reach = 0;
+        // Avoid measuring the entire stack on every page scroll when it is far away.
+        let stackInView = !windowed || !('IntersectionObserver' in window);
         const readScroll = ()=>windowed ? window.scrollY : root.scrollTop;
         const maxScroll = ()=>windowed ? document.documentElement.scrollHeight - window.innerHeight : root.scrollHeight - root.clientHeight;
         const writeScroll = (value)=>{
@@ -211,8 +213,9 @@ const ScrollStack = ({ children, className = '', itemDistance = 100, itemStackDi
             rest = window.setTimeout(settle, 140);
         };
         const onScroll = ()=>{
+            if (!stackInView) return;
             schedule();
-            if (!gliding) settleSoon();
+            if (!gliding && settingsRef.current?.snap) settleSoon();
         };
         const onWheel = (input)=>{
             const event = input;
@@ -236,6 +239,11 @@ const ScrollStack = ({ children, className = '', itemDistance = 100, itemStackDi
             pressed = false;
             settleSoon();
         };
+        const visibilityObserver = windowed && 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+            stackInView = entry.isIntersecting;
+            if (stackInView) schedule();
+        }, { rootMargin: '300px 0px' }) : null;
+        visibilityObserver?.observe(root);
         const observer = new ResizeObserver(schedule);
         observer.observe(root);
         observer.observe(inner);
@@ -260,6 +268,7 @@ const ScrollStack = ({ children, className = '', itemDistance = 100, itemStackDi
             cancelAnimationFrame(glide);
             window.clearTimeout(rest);
             observer.disconnect();
+            visibilityObserver?.disconnect();
             target.removeEventListener('scroll', onScroll);
             target.removeEventListener('wheel', onWheel);
             target.removeEventListener('pointerdown', onPress);

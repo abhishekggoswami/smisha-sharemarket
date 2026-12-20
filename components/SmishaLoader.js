@@ -60,8 +60,8 @@ export default function SmishaLoader() {
       <div className="smisha-intro__center">
         <div className="smisha-intro__rings" aria-hidden="true"><span /><span /><span /></div>
         <div className="smisha-intro__logo" role="img" aria-label="Smisha Share Market Classes. Learn. Analyse. Grow.">
-          {logoPieces.map(part => <img key={part} className={`smisha-intro__piece smisha-intro__piece--${part}`} src={`${DIR}/${part}.png`} width="1371" height="1148" alt="" draggable="false" />)}
-          <img className="smisha-intro__logo-static" src={`${DIR}/original-logo.png`} width="1371" height="1148" alt="" draggable="false" />
+          {logoPieces.map(part => <img key={part} className={`smisha-intro__piece smisha-intro__piece--${part}`} src={`${DIR}/${part}-optimized.webp`} width="1371" height="1148" alt="" draggable="false" />)}
+          <img className="smisha-intro__logo-static" src={`${DIR}/original-logo-optimized.webp`} width="1371" height="1148" alt="" draggable="false" />
           <div className="smisha-intro__light" aria-hidden="true" />
         </div>
         <div className="smisha-intro__signature" aria-hidden="true"><span>KNOWLEDGE</span><i /><span>DISCIPLINE</span><i /><span>GROWTH</span></div>

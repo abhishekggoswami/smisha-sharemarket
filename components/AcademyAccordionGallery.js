@@ -9,7 +9,7 @@ const galleryItems = [
   { image: '/assets/academy-gallery/academy-classroom-03.webp', label: 'Practice that feels real', alt: 'Students taking notes during a Smisha learning session' },
   { image: '/assets/academy-gallery/academy-office-01.webp', label: 'Support behind the scenes', alt: 'Smisha team working together in the academy office' },
   { image: '/assets/academy-gallery/academy-office-02.webp', label: 'Preparation in progress', alt: 'Smisha operations team at their workstations' },
-  { image: '/assets/academy-gallery/academy-mentor-cabin-01.webp', label: 'Mentor-led market room', alt: 'Smisha mentor cabin with a market analysis screen' },
+  { image: '/assets/academy-gallery/academy-mentor-cabin-01-optimized.webp', label: 'Mentor-led market room', alt: 'Smisha mentor cabin with a market analysis screen' },
 ];
 
 export default function AcademyAccordionGallery() {

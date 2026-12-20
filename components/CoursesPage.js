@@ -39,9 +39,9 @@ export default function CoursesPage() {
           </svg>
         <div className="courses-mentor-heading"><span /> LEARN FROM MARKET MENTORS</div>
         <div className="courses-mentor-lineup">
-          <figure><img src="/assets/instructors/instructor-charcoal-course-cutout.webp" alt="Rahul Kotkar" /><figcaption><strong>Rahul Kotkar</strong><span>Trainer</span></figcaption></figure>
-          <figure className="courses-mentor-lead"><img src="/assets/instructors/sushil-olive-hero-cutout.webp" alt="Sushil Kumar Kamboj" /><figcaption><strong>Sushil Kumar Kamboj</strong><span>Managing Director</span></figcaption></figure>
-          <figure><img src="/assets/instructors/instructor-navy-course-cutout.webp" alt="Nitin Kumar" /><figcaption><strong>Nitin Kumar</strong><span>Manager</span></figcaption></figure>
+          <figure><img src="/assets/instructors/instructor-charcoal-course-cutout-optimized.webp" alt="Rahul Kotkar" /><figcaption><strong>Rahul Kotkar</strong><span>Trainer</span></figcaption></figure>
+          <figure className="courses-mentor-lead"><img src="/assets/instructors/sushil-olive-hero-cutout-optimized.webp" alt="Sushil Kumar Kamboj" /><figcaption><strong>Sushil Kumar Kamboj</strong><span>Managing Director</span></figcaption></figure>
+          <figure><img src="/assets/instructors/instructor-navy-course-cutout-optimized.webp" alt="Nitin Kumar" /><figcaption><strong>Nitin Kumar</strong><span>Manager</span></figcaption></figure>
         </div>
       </div>
     </section>

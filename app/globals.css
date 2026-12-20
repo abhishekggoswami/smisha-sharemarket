@@ -700,7 +700,7 @@
   background: #201a30;
 }
 .india-testimonials-section::before {
-  background: url('/assets/academy-gallery/academy-mentor-cabin-01.webp') center 48% / cover no-repeat;
+  background: url('/assets/academy-gallery/academy-mentor-cabin-01-optimized.webp') center 48% / cover no-repeat;
   content: '';
   filter: blur(5px);
   inset: -9px;

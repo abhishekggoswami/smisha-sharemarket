@@ -490,7 +490,9 @@ const buildEnvironment = (renderer: THREE.WebGLRenderer) => {
   panel(0.5, [0, -7, 1], [16, 6]);
   panel(0.9, [8, 0, -2], [4, 10]);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const target = pmrem.fromScene(scene, 0.035);
+  // The card is small on screen; a compact environment keeps the same studio
+  // reflections without the very costly default 256px GPU prefilter.
+  const target = pmrem.fromScene(scene, 0.035, 0.1, 100, { size: 64 });
   pmrem.dispose();
   geometry.dispose();
   materials.forEach(material => material.dispose());
@@ -953,6 +955,8 @@ const Lanyard = ({
     } catch {
       return undefined;
     }
+    // Shader diagnostics synchronously stall the GPU on first use; retain them in development.
+    renderer.debug.checkShaderErrors = process.env.NODE_ENV !== 'production';
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
