@@ -1,3 +1,4 @@
+import { homeHeroFallback } from './HomeHeroFallback';
 import { courses } from '../lib/course-catalog';
 import { learnerLocations } from '../lib/learner-locations';
 
@@ -54,9 +55,7 @@ export const landingMarkup = String.raw`
       </header>
 
       <section class="hero" id="top" aria-label="Smisha Share Market Academy">
-        <div class="home-split-hero-mount">
-          <div class="bull-review-hero" aria-labelledby="bull-review-title"><div class="bull-review-stage" aria-hidden="true"><picture class="bull-review-art"><img src="/assets/home-hero/bull-start-v2.webp" alt="" fetchpriority="high" /></picture><div class="bull-review-ground-haze"></div></div><div class="bull-review-copy"><p class="bull-review-kicker">Pune’s leading share market academy</p><h1 id="bull-review-title"><span>Pune learns to trade</span> <span><em>with Smisha,</em> then</span> <span>trades with confidence.</span></h1><p class="bull-review-description">Live market classes, expert mentorship, and risk-first training for Pune learners.</p><a class="bull-review-cta" href="/contact"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Get your free consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div>
-        </div>
+        <div class="home-split-hero-mount">${homeHeroFallback.replace('<section class="bull-review-hero" aria-labelledby="bull-review-title">', '<section class="bull-review-hero" aria-labelledby="bull-review-title"><span class="page-hero-sunlight" aria-hidden="true"><span></span></span>')}</div>
       </section>
 
       <div class="landing-proof-bridge">
@@ -162,7 +161,7 @@ export const landingMarkup = String.raw`
           </div>
         </section>
 
-        <section class="stories-section" id="stories" aria-labelledby="stories-title">
+        <section class="stories-section" id="stories" aria-labelledby="stories-title"><div class="stories-section-grid" aria-hidden="true"></div>
           <div class="stories-header"><p class="section-kicker">Pune Learner Stories</p><h2 id="stories-title"><strong>Real students.</strong><span>Stronger <em class="heading-gold">market</em> decisions.</span></h2><p class="section-subheading stories-subheading">Hear from learners about their experiences and the confidence they built along the way.</p></div>
           <div class="stories-viewport" aria-live="polite">
             <div class="stories-track" data-carousel-track>
@@ -196,78 +195,39 @@ export const landingMarkup = String.raw`
             <a class="faq-all-link" href="/contact">Ask our team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
           <div class="faq-layout">
-            <div class="faq-list">
-              <details class="faq-item"><summary>Are your stock market courses suitable for beginners?</summary><p>Yes. We begin with clear fundamentals and build step by step, so you can learn with confidence even if you are completely new to the market.</p></details>
-              <details class="faq-item"><summary>Do you provide live market sessions?</summary><p>Yes. Our learning experience includes practical chart discussions and live-market guidance to help you connect concepts with real trading situations.</p></details>
-              <details class="faq-item"><summary>Which markets and strategies can I learn?</summary><p>You can learn equity, derivatives, forex, and crypto concepts along with technical analysis, risk management, and trading psychology.</p></details>
-              <details class="faq-item"><summary>Are the classes available online and offline?</summary><p>Yes. Smisha Share Market offers flexible learning options so you can choose the format that best fits your schedule and learning style.</p></details>
-              <details class="faq-item" open><summary>Will I receive mentorship after joining?</summary><p>Yes. You receive continued guidance, doubt support, and practical feedback to help you improve your market understanding and build disciplined trading habits.</p></details>
+            <div class="faq-left-column"><div class="faq-list">
+              <details class="faq-item"><summary><span class="faq-question-text">Are your stock market courses suitable for beginners?</span></summary><p>Yes. We begin with clear fundamentals and build step by step, so you can learn with confidence even if you are completely new to the market.</p></details>
+              <details class="faq-item"><summary><span class="faq-question-text">Do you provide live market sessions?</span></summary><p>Yes. Our learning experience includes practical chart discussions and live-market guidance to help you connect concepts with real trading situations.</p></details>
+              <details class="faq-item"><summary><span class="faq-question-text">Which markets and strategies can I learn?</span></summary><p>You can learn equity, derivatives, forex, and crypto concepts along with technical analysis, risk management, and trading psychology.</p></details>
+              <details class="faq-item"><summary><span class="faq-question-text">Are the classes available online and offline?</span></summary><p>Yes. Smisha Share Market offers flexible learning options so you can choose the format that best fits your schedule and learning style.</p></details>
+              <span class="faq-paper-arrow" aria-hidden="true">↪</span><p class="faq-paper-note">Courses. Timings. Guidance.<br />Your questions, answered.</p><span class="faq-paper-rays" aria-hidden="true"></span>
             </div>
-            <aside class="faq-help-card">
-              <span class="faq-help-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
-              <p class="faq-help-eyebrow">PERSONAL GUIDANCE</p>
-              <h3>Find the course path that fits you.</h3>
-              <p>Tell us where you are in your learning journey. We’ll help you choose a practical next step.</p>
-              <div class="faq-help-points"><span><i class="fa-solid fa-check" aria-hidden="true"></i> Beginner-friendly guidance</span><span><i class="fa-solid fa-check" aria-hidden="true"></i> Clear course direction</span></div>
-              <a href="#contact">Talk to an advisor <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </aside>
+<aside class="faq-ask-card"><p class="faq-ask-kicker">WE’RE HERE TO HELP</p><h3>Ask anything below <span aria-hidden="true">→</span></h3><p>Have a question about learning with Smisha? Send it to our team.</p><form class="faq-ask-form"><label for="home-faq-question">Your question</label><div><input id="home-faq-question" name="question" placeholder="Type your question..." required maxlength="1000" /><button type="submit" aria-label="Send your question"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></form></aside></div>
+            <aside class="faq-answer-panel" aria-live="polite" aria-atomic="true"><p class="faq-answer-kicker">ANSWERS FOR YOU</p><h3 class="faq-answer-title">Choose a question</h3><p class="faq-answer-copy">Select a question to see the answer here.</p></aside>
           </div>
         </section>
         </div>
 
-        <section class="home-location-section" aria-labelledby="home-location-title">
-          <div class="home-map-frame"><div class="academy-map-slot" style="height:100%;width:100%"><div class="academy-map"><iframe src="https://maps.google.com/maps?q=Smisha%20Share%20Market%20Institute%2C%20Kharadi%2C%20Pune&amp;t=k&amp;z=18&amp;output=embed" title="Smisha Share Market Institute location on Google Maps" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div><div class="home-map-overlay"><p class="section-kicker">Visit Smisha In Pune</p><h2 id="home-location-title"><strong>Learn where market</strong><span><em class="heading-gold">confidence</em> is built.</span></h2><p>Visit the academy, meet the team, and explore practical stock market learning built for real progress.</p><a href="/contact">Plan your visit <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="home-map-external" href="https://www.google.com/maps/search/?api=1&amp;query=Smisha%20Share%20Market%20Institute%2C%20Kharadi%2C%20Pune" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">&#8599;</span></a></div></div>
-        </section>
+        <div class="home-location-slot"></div>
 
         <div class="cta-faq-background">
         <section class="final-demo-cta" id="book-demo" aria-labelledby="final-demo-title">
-          <div class="final-demo-grainient-slot" aria-hidden="true"></div>
-          <div class="final-demo-candles" aria-hidden="true"></div>
+          <div class="final-demo-art" aria-hidden="true">
+            <span class="final-demo-art-circle final-demo-art-circle-left"></span><span class="final-demo-art-circle final-demo-art-circle-right"></span>
+            <img class="final-demo-art-group final-demo-art-left" src="/assets/market-cta-learners.webp" alt="" width="612" height="625" loading="lazy" decoding="async" />
+            <img class="final-demo-art-group final-demo-art-right" src="/assets/market-cta-investors.webp" alt="" width="644" height="585" loading="lazy" decoding="async" />
+          </div>
           <div class="final-demo-content-slot">
           <div class="final-demo-card">
-            <div class="final-demo-avatars" aria-hidden="true">
-              <img src="/assets/students/student-1.jpeg" alt="" loading="lazy" decoding="async" />
-              <img src="/assets/students/student-2.jpeg" alt="" loading="lazy" decoding="async" />
-              <img src="/assets/students/student-3.jpeg" alt="" loading="lazy" decoding="async" />
-            </div>
             <h2 id="final-demo-title">Get tomorrow&apos;s<br /><span>competitive <em class="heading-gold">edge</em> today</span></h2>
             <p class="final-demo-copy">Start with a free demo and discover a practical learning path built around your market goals.</p>
             <button class="final-demo-button" type="button" data-open-conversation>Let&apos;s Start a Conversation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
           </div>
-          <div class="final-demo-partners" aria-label="Market platform partners">
-            <p>Trusted by learners · Connected with leading market platforms</p>
-            <div class="final-demo-logos">
-              <img src="/assets/about/angel-one-logo.webp" alt="Angel One" loading="lazy" decoding="async" />
-              <img src="/assets/about/dhan-logo.webp" alt="Dhan" loading="lazy" decoding="async" />
-            </div>
-          </div>
           </div>
         </section>
         </div>
 
-        <footer class="site-footer" id="contact">
-          <div class="footer-contact-strip">
-            <span class="footer-ring ring-a" aria-hidden="true"></span><span class="footer-ring ring-b" aria-hidden="true"></span><span class="footer-ring ring-c" aria-hidden="true"></span>
-            <p>Ready to start your trading journey?</p>
-            <a href="mailto:support@smishasharemarket.com"><span class="footer-mail-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span><span><small>Send us an email</small><span class="footer-email-address">support@<wbr />smishasharemarket.com</span></span></a>
-          </div>
-          <div class="footer-main">
-            <section class="footer-brand" aria-label="Smisha Share Market">
-              <a class="footer-logo" href="#top"><img decoding="async" loading="lazy" src="/assets/smisha-logo-dark.png" alt="Smisha Share Market Classes" /></a>
-              <p>Pune's practical share market academy for knowledge, discipline, and earned market confidence.</p>
-              <div class="footer-socials social-login-icons" aria-label="Social media links">
-                <a class="socialcontainer social-instagram" href="https://www.instagram.com/smisha_share_market?stkn=c2ltZjM4NHI0NWtl" target="_blank" rel="noreferrer" aria-label="Instagram"><span class="social-icon social-icon-primary"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><span class="social-icon social-icon-reveal"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span></a>
-                <a class="socialcontainer social-linkedin" href="https://www.linkedin.com/company/smishasharemarket/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><span class="social-icon social-icon-primary"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span><span class="social-icon social-icon-reveal"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span></a>
-                <a class="socialcontainer social-youtube" href="https://youtube.com/@smishasharemarket?si=qjirOFVlyB8LjEW_" target="_blank" rel="noreferrer" aria-label="YouTube"><span class="social-icon social-icon-primary"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span><span class="social-icon social-icon-reveal"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span></a>
-                <a class="socialcontainer social-whatsapp" href="https://wa.me/919595150577" target="_blank" rel="noreferrer" aria-label="WhatsApp"><span class="social-icon social-icon-primary"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span class="social-icon social-icon-reveal"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span></a>
-              </div>
-            </section>
-            <section class="footer-links"><h2>Academy</h2><a href="/about">About Us</a><a href="#services">Our Programs</a><a href="#stories">Student Stories</a><a href="#book-demo">Book a Demo</a></section>
-            <section class="footer-links"><h2>Learning Paths</h2><a href="#services">Equity Trading</a><a href="#services">Technical Analysis</a><a href="#services">Risk Management</a><a href="#services">Trading Psychology</a><a href="#faq">FAQs</a></section>
-            <section class="footer-newsletter"><h2>Newsletter</h2><p>Get market-learning tips and academy updates.</p><div class="newsletter-input"><input type="email" aria-label="Email address" placeholder="Enter your email" /><button type="button" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button></div><small><i class="fa-regular fa-bell" aria-hidden="true"></i> No spam—just useful trading insights.</small></section>
-          </div>
-          <div class="footer-bottom"><p>© 2026 Smisha Share Market Classes. All rights reserved.</p><div><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/privacy-policy">Privacy Policy</a><a href="/legal">Legal</a></div></div>
-        </footer>
+
       </section>
 </main>
 `;

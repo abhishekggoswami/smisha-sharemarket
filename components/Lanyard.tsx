@@ -174,7 +174,7 @@ const CARD_SIZES: Record<string, [number, number]> = {
 };
 /* This aligns the pass with the Contact navigation link without relying on
    fixed page pixels, so the same composition survives viewport changes. */
-const ANCHORS: Record<string, number> = { left: 0.27, center: 0.5, right: 0.73, contact: 0.62 };
+const ANCHORS: Record<string, number> = { left: 0.27, center: 0.5, right: 0.73, contact: 0.88 };
 const THICKNESS = 0.018;
 const BEVEL = 0.007;
 const JOINTS = 4;

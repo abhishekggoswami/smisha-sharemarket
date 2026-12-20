@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import LibraryIcon from "./LibraryIcon";
+import SiteHeader from "./SiteHeader";
 import {readShelf,saveShelf} from "./library-shelf";
 import {paginateSection} from "./library-pagination";
 import "./Library.css";
@@ -65,6 +66,7 @@ export default function LibraryReader({resource}){
  const right=turn&&!compact?(turn.direction>0?turn.to+1:turn.from+1):index+1;
  const canPrevious=index>0||part>0,canNext=index+step<pages.length||part<resource.sections.length-1;
  return <main className={"knowledge-flip-reader "+(night?"flip-night":"")} style={{"--book-font-size":size+"px"}} data-turning={!!turn}>
+  <SiteHeader active="Library" />
   <header className="flip-reader-top"><a href="/library#knowledge-collection" className="flip-back"><LibraryIcon name="arrow-left"/><span>Library</span></a><div className="flip-reader-title"><span>{resource.kind==="classic"?"THE COMPLETE ORIGINAL":"ACADEMY STUDY GUIDE"}</span><h1>{resource.title}</h1></div><button className="flip-icon-button" onClick={bookmark} aria-label={saved?"Remove bookmark":"Save book"} aria-pressed={saved}><LibraryIcon name="bookmark"/></button><button className="flip-icon-button" onClick={()=>setInfo(!info)} aria-label="Book information and source" aria-expanded={info}><LibraryIcon name="circlecheck"/></button></header>
   <div className="flip-reader-toolbar"><label><LibraryIcon name="layers"/><select aria-label="Reading section" value={part} onChange={e=>changePart(Number(e.target.value))}>{resource.sections.map((section,i)=><option value={i} key={i}>{i+1}. {section.title}</option>)}</select></label><div className="flip-reading-options"><button onClick={()=>setSize(s=>s-1)} disabled={size<=16} aria-label="Decrease text size">A−</button><button onClick={()=>setSize(s=>s+1)} disabled={size>=22} aria-label="Increase text size">A+</button><button onClick={()=>setNight(!night)} aria-label={night?"Use light paper":"Use night paper"} aria-pressed={night}><LibraryIcon name={night?"sun":"moon"}/><span>{night?"Light":"Night"}</span></button><a href={resource.download} download><LibraryIcon name="download"/><span>{resource.format}</span></a></div></div>
   <section className="flip-reading-stage" aria-label={"Read "+resource.title}>

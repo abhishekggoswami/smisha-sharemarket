@@ -144,3 +144,80 @@
  .contact-review-shell .contact-reference-kicker {font-size:11px;gap:10px}
  .contact-review-shell .contact-reference-kicker::after {width:38px}
 }
+
+/* A quiet edge keeps the hero division neat alongside the soft lower ribbon. */
+.contact-review-shell .contact-reference-hero { border-bottom:1px solid rgba(196,155,66,.28); }
+
+/* Contact details: open, centred treatment matching the About section. */
+.contact-review-shell .contact-page-details.contact-page-details--after-form { position:relative; isolation:isolate; display:block; box-sizing:border-box; width:100%; max-width:none; margin:0; padding:clamp(72px,7vw,110px) max(6vw,24px); overflow:hidden; border:0; border-radius:0; box-shadow:none; background:linear-gradient(120deg,#103d33,#185857 65%,#216a47)!important; text-align:center; }
+.contact-review-shell .contact-page-details.contact-page-details--after-form::before { content:''; position:absolute; z-index:-1; top:-290px; right:-80px; width:550px; aspect-ratio:1; border:1px solid rgba(212,175,55,.22); border-radius:50%; pointer-events:none; }
+.contact-review-shell .contact-page-details--after-form .contact-details-copy { width:100%; max-width:1000px; margin:0 auto; text-align:center; }
+.contact-review-shell .contact-page-details--after-form .contact-details-copy .section-label { color:#e8cf8b!important; letter-spacing:.14em; font-weight:800; margin:0 0 22px; }
+.contact-review-shell .contact-page-details--after-form .contact-details-copy h2 { margin:0 auto 20px; color:#fff!important; font-family:Georgia,'Times New Roman',serif!important; font-size:clamp(40px,4.2vw,72px); font-weight:700; line-height:1.1; letter-spacing:-.025em; text-align:center; }
+.contact-review-shell .contact-page-details--after-form .contact-details-copy h2 em { color:#e8cf8b!important; font-style:italic; }
+.contact-review-shell .contact-page-details--after-form .contact-details-copy > p:not(.section-label) { max-width:720px; margin:0 auto; color:#fff!important; font-size:clamp(17px,1.35vw,23px); line-height:1.55; }
+.contact-review-shell .contact-page-details--after-form .contact-details-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 36px; max-width:1200px; margin:clamp(42px,5vw,70px) auto 0; }
+.contact-review-shell .contact-page-details--after-form .contact-details-list a { display:flex; align-items:center; justify-content:center; gap:14px; min-width:0; padding:20px 0; border-bottom:1px solid rgba(250,248,243,.28); color:#fff!important; text-align:left; text-decoration:none; overflow-wrap:anywhere; }
+.contact-review-shell .contact-page-details--after-form .contact-details-list a:hover { color:#e8cf8b!important; }
+.contact-review-shell .contact-page-details--after-form .contact-details-list small { display:block; color:#e8cf8b!important; }
+.contact-review-shell .contact-page-details--after-form .contact-location-note { display:flex; justify-content:center; align-items:center; gap:12px; max-width:720px; margin:35px auto 0; padding:0; border:0; border-radius:0; background:transparent!important; box-shadow:none; color:#fff!important; text-align:left; }
+.contact-review-shell .contact-page-details--after-form .contact-location-note > i { background:transparent!important; color:#e8cf8b!important; }
+.contact-review-shell .contact-page-details--after-form .contact-location-note small { display:block; color:#fff!important; }
+@media(max-width:900px) { .contact-review-shell .contact-page-details--after-form .contact-details-list { grid-template-columns:1fr; max-width:520px; gap:0; } .contact-review-shell .contact-page-details--after-form .contact-details-list a { justify-content:flex-start; } }
+
+/* Group email and visit details together, with both phone numbers alongside. */
+.contact-review-shell .contact-page-details--after-form .contact-details-list { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:1040px; gap:clamp(30px,6vw,90px); text-align:left; }
+.contact-review-shell .contact-page-details--after-form .contact-details-column { min-width:0; }
+.contact-review-shell .contact-page-details--after-form .contact-details-column > a,.contact-review-shell .contact-page-details--after-form .contact-details-column > .contact-location-note { box-sizing:border-box; display:flex; justify-content:flex-start; align-items:center; min-height:94px; width:100%; max-width:none; margin:0; padding:18px 0; border-bottom:1px solid rgba(250,248,243,.28); }
+.contact-review-shell .contact-page-details--after-form .contact-details-column > .contact-location-note { gap:14px; }
+.contact-review-shell .contact-page-details--after-form .contact-location-note small { font-weight:400; line-height:1.5; }
+@media(max-width:700px) { .contact-review-shell .contact-page-details--after-form .contact-details-list { grid-template-columns:1fr; gap:0; max-width:520px; } }
+
+/* Moving outline text remains behind the photo-panel ribbon and student pass. */
+.contact-review-shell .contact-hero-marquee { position:absolute; inset:10% 0 4% 15%; z-index:1; display:flex; flex-direction:column; justify-content:space-around; overflow:hidden; pointer-events:none; }
+.contact-review-shell .contact-hero-marquee-row { width:100%; overflow:hidden; }
+.contact-review-shell .contact-hero-marquee-track { display:flex; width:max-content; animation:contact-hero-marquee-left 32s linear infinite; }
+.contact-review-shell .contact-hero-marquee-row--1 .contact-hero-marquee-track { animation-direction:reverse; animation-duration:36s; }
+.contact-review-shell .contact-hero-marquee-track span { flex:none; white-space:pre; color:transparent; -webkit-text-stroke:1px rgba(244,219,156,.40); font-family:Georgia,'Times New Roman',serif; font-size:clamp(45px,6vw,108px); font-weight:700; line-height:1.1; }
+@keyframes contact-hero-marquee-left { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@media (min-width:768px) {
+ .contact-review-shell .contact-reference-hero { overflow:visible; z-index:2; }
+ .contact-review-shell .contact-reference-hero > .contact-lanyard-stage { position:absolute; top:0; left:0; right:0; width:100%; height:135%; z-index:8; display:block; transform:none; pointer-events:none; }
+ .contact-review-shell .contact-reference-hero > .contact-lanyard-stage .lanyard-canvas { width:100%; height:100%; pointer-events:none; }
+ .contact-review-shell .contact-reference-hero > .contact-lanyard-stage canvas { display:block; width:100%; height:100%; pointer-events:none; }
+}
+@media (prefers-reduced-motion:reduce) { .contact-review-shell .contact-hero-marquee-track { animation:none; } }
+
+/* Enquiry section: white animated grid and a clean outlined form. */
+.contact-review-shell .contact-page-content { position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:center; box-sizing:border-box; background:#fff!important; padding:clamp(70px,7vw,110px) max(6vw,24px)!important; }
+.contact-review-shell .contact-page-content::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background-image:linear-gradient(rgba(24,88,87,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(24,88,87,.055) 1px,transparent 1px)!important; background-size:60px 60px!important; animation:contact-enquiry-grid-drift 24s linear infinite; }
+@keyframes contact-enquiry-grid-drift { from { background-position:0 0,0 0; } to { background-position:60px 60px,60px 60px; } }
+.contact-review-shell .contact-enquiry-heading { position:relative; z-index:1; width:100%; max-width:1050px; margin:0 auto 40px; text-align:center; }
+.contact-review-shell .contact-enquiry-heading .section-label { margin:0 0 18px; color:#185857; font-size:14px; font-weight:800; letter-spacing:.13em; }
+.contact-review-shell .contact-enquiry-heading h2 { margin:0; color:#111!important; font-family:Georgia,'Times New Roman',serif!important; font-size:clamp(40px,4.2vw,72px); line-height:1.1; letter-spacing:-.025em; font-weight:700; }
+.contact-review-shell .contact-enquiry-heading h2 em { color:#d4af37; font-style:italic; }
+.contact-review-shell .contact-page-content .contact-enquiry-form { position:relative; z-index:1; box-sizing:border-box; display:block; width:100%; max-width:780px; min-height:0; margin:0 auto; padding:0; border:0; border-radius:0; background:transparent!important; box-shadow:none; backdrop-filter:none; }
+.contact-review-shell .contact-enquiry-form .contact-form-fields { display:grid; grid-template-columns:1fr; gap:16px; }
+.contact-review-shell .contact-enquiry-form .contact-form-fields label { display:block; grid-column:1/-1; margin:0; }
+.contact-review-shell .contact-enquiry-form .contact-field-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.contact-review-shell .contact-enquiry-form .contact-form-fields :is(input,textarea) { display:block; box-sizing:border-box; width:100%; min-height:60px; margin:0; padding:16px 18px; border:1px solid #7c968a!important; border-radius:0; background:rgba(255,255,255,.9); color:#123e32; font:400 16px/1.5 'Plus Jakarta Sans',sans-serif; box-shadow:none; }
+.contact-review-shell .contact-enquiry-form .contact-form-fields textarea { min-height:128px; resize:vertical; }
+.contact-review-shell .contact-enquiry-form .contact-form-fields :is(input,textarea)::placeholder { color:#60786d; opacity:1; }
+.contact-review-shell .contact-enquiry-form > label.contact-form-wide { display:flex; align-items:flex-start; gap:10px; margin:18px 0; color:#435f54; font-size:13px; line-height:1.45; }
+.contact-review-shell .contact-enquiry-form > label.contact-form-wide input { flex:none; width:16px; height:16px; margin:2px 0 0; accent-color:#185857; }
+.contact-review-shell .contact-enquiry-form .contact-form-submit { display:flex; justify-content:center; align-items:center; gap:12px; width:100%; min-height:60px; border:0; border-radius:0; background:#e8b829!important; color:#103d33!important; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
+.contact-review-shell .contact-enquiry-form .contact-form-submit .btn-kbd { position:static; background:transparent; border:0; box-shadow:none; color:inherit; }
+.contact-review-shell .contact-enquiry-form .contact-form-submit:hover { background:#f2c747!important; }
+.contact-review-shell .contact-page-content .contact-review-qr { position:relative; z-index:1; }
+@media(prefers-reduced-motion:reduce) { .contact-review-shell .contact-page-content::before { animation:none; } }
+
+/* Fade the moving grid at its edges and keep the review gradient inside its card. */
+.contact-review-shell .contact-page-content::before { -webkit-mask-image:radial-gradient(ellipse 90% 65% at 50% 45%,#000 25%,transparent 100%); mask-image:radial-gradient(ellipse 90% 65% at 50% 45%,#000 25%,transparent 100%); }
+.contact-review-shell .contact-enquiry-heading .contact-enquiry-subtitle { max-width:720px; margin:22px auto 0; color:#52645e; font-size:clamp(17px,1.35vw,22px); line-height:1.6; }
+.contact-review-shell .contact-enquiry-form .contact-form-submit span { margin-left:2px; }
+.contact-review-shell .contact-page-content .contact-review-qr { background:linear-gradient(125deg,#103d33 0%,#185857 65%,#216a47 100%)!important; border-color:rgba(212,175,55,.25); }
+.contact-review-shell .contact-review-qr .contact-review-qr-copy .section-label { color:#e8cf8b!important; }
+.contact-review-shell .contact-review-qr #contact-review-qr-title { color:#fff!important; font-family:Georgia,'Times New Roman',serif!important; font-weight:700; font-size:clamp(40px,4.2vw,72px); line-height:1.1; letter-spacing:-.025em; }
+.contact-review-shell .contact-review-qr #contact-review-qr-title em { color:#e8cf8b!important; font-style:italic; }
+.contact-review-shell .contact-review-qr .contact-review-qr-copy > p:not(.section-label),.contact-review-shell .contact-review-qr .contact-review-qr-copy > span { color:#fff!important; }
+.contact-review-shell .contact-review-qr .contact-review-qr-copy > span i { color:#e8cf8b!important; }

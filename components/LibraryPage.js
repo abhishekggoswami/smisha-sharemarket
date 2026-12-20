@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import SiteHeader from "./SiteHeader";
+import HeroAccent from './HeroAccent';
 import {SiteCTA,SiteFAQ,SiteFooter} from "./SharedSiteSections";
 import LibraryIcon from "./LibraryIcon";
 import {libraryResources,libraryTypes,physicalBooks,retailLinks} from "../lib/library-catalog";
@@ -28,6 +29,7 @@ export default function LibraryPage({recommendations=[]}){
  return <main className="course-shell library-shell knowledge-library library-review-shell">
  <SiteHeader active="Library" demoHref="/contact" referenceHome/>
  <section className="library-reference-hero" aria-labelledby="library-title">
+        <HeroAccent />
  <div className="library-reference-copy">
    <p className="library-reference-kicker">THE DIGITAL KNOWLEDGE LIBRARY</p>
    <h1 id="library-title">Go beyond<em>the classroom.</em></h1>

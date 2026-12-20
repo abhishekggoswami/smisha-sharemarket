@@ -47,18 +47,9 @@ export default function FinalDemoForm({ initialOpen = false }) {
 
   if (view === 'intro') return <>
     <div className="final-demo-card">
-      <div className="final-demo-avatars" aria-hidden="true">
-        <img src="/assets/students/student-1.jpeg" alt="" loading="lazy" decoding="async" />
-        <img src="/assets/students/student-2.jpeg" alt="" loading="lazy" decoding="async" />
-        <img src="/assets/students/student-3.jpeg" alt="" loading="lazy" decoding="async" />
-      </div>
       <h2 id="final-demo-title">Get tomorrow&apos;s<br /><span>competitive <em className="heading-gold">edge</em> today</span></h2>
       <p className="final-demo-copy">Start with a free demo and discover a practical learning path built around your market goals.</p>
       <button type="button" className="final-demo-button" ref={introButtonRef} onClick={() => setView('form')}>Let&apos;s Start a Conversation <i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
-    </div>
-    <div className="final-demo-partners" aria-label="Market platform partners">
-      <p>Trusted by learners · Connected with leading market platforms</p>
-      <div className="final-demo-logos"><img src="/assets/about/angel-one-logo.webp" alt="Angel One" loading="lazy" decoding="async" /><img src="/assets/about/dhan-logo.webp" alt="Dhan" loading="lazy" decoding="async" /></div>
     </div>
   </>;
 

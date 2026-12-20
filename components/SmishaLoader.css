@@ -1,4 +1,5 @@
 /* Brand loader: deep teal canvas, soft mint light and gold accents. */
+.smisha-loader > * { visibility: visible; }
 .smisha-loader {
   position: fixed; inset: 0; z-index: 2147483000;
   display: grid; place-items: center; isolation: isolate;

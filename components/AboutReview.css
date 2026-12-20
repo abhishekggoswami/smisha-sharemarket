@@ -264,3 +264,29 @@
   48%, 82% { transform: scaleY(1); fill-opacity: .6; }
   100% { transform: scaleY(1); fill-opacity: .35; }
 }
+
+/* Gentle one-time reveal for the real workshop photograph. */
+.about-page-shell .about-reference-hero { border-bottom:0; }
+.about-page-shell .about-reference-art img {
+  object-position:48% center;
+  transform:translate3d(2.5%,0,0) scale(1.04);
+  opacity:.82;
+  transition:transform 1s cubic-bezier(.22,.7,.3,1),opacity 1s ease;
+}
+.about-page-shell .about-reference-art.is-ready img { transform:translate3d(0,0,0) scale(1.04); opacity:.96; }
+.about-page-shell .about-reference-art::after { background:linear-gradient(100deg,rgba(16,61,51,.33),rgba(16,61,51,.08) 55%,rgba(16,61,51,.12)); }
+@media(max-width:900px) { .about-page-shell .about-reference-art img { object-position:center 42%; } }
+@media(prefers-reduced-motion:reduce) {
+  .about-page-shell .about-reference-art img,
+  .about-page-shell .about-reference-art.is-ready img { transform:none; opacity:.96; transition:none; }
+}
+
+/* A quiet edge keeps the hero division neat alongside the soft lower ribbon. */
+.about-page-shell .about-reference-hero { border-bottom:1px solid rgba(196,155,66,.28); }
+
+/* Match the workshop photo caption treatment. */
+.about-page-shell .about-reference-art::after { background:linear-gradient(0deg,rgba(10,46,46,.78),transparent 48%),linear-gradient(100deg,rgba(16,61,51,.24),rgba(16,61,51,.08) 55%,rgba(16,61,51,.12)); }
+.about-page-shell .about-reference-caption { position:absolute; z-index:3; right:5%; bottom:7%; max-width:55%; color:#fff; text-align:right; }
+.about-page-shell .about-reference-caption span,.about-page-shell .about-reference-caption small { display:block; color:#f2dfab; font-size:11px; font-weight:700; letter-spacing:.12em; }
+.about-page-shell .about-reference-caption strong { display:block; font-family:Georgia,serif; font-size:clamp(20px,2vw,33px); line-height:1.15; margin:9px 0; }
+@media(max-width:900px) { .about-page-shell .about-reference-caption { max-width:75%; right:5%; bottom:8%; } }

@@ -174,3 +174,10 @@
  .courses-review-shell .courses-mentor-lineup {left:9%;right:4%;top:14%}
  .courses-review-shell .courses-mentor-heading {top:5%;right:6%}
 }
+
+/* A quiet edge keeps the hero division neat alongside the soft lower ribbon. */
+.courses-review-shell .courses-reference-hero { border-bottom:1px solid rgba(196,155,66,.28); }
+
+/* Keep the call to action centred. */
+.courses-review-shell .course-cta { text-align:center; }
+.courses-review-shell .course-cta h2 { margin-left:auto; margin-right:auto; }

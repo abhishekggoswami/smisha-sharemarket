@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SiteHeader from "./SiteHeader";
+import HeroAccent from './HeroAccent';
 import { SiteFooter } from "./SharedSiteSections";
 import { pastWorkshops } from "../lib/workshops";
 import "./AboutReview.css";
@@ -16,43 +17,6 @@ function CommitmentIcon({ icon }) {
   };
   return <span className="commitment-icon" aria-hidden="true">{icons[icon]}</span>;
 }
-
-const principles = [
-  [
-    "fa-chart-line",
-    "Learn through application",
-    "Convert ideas into reliable habits with real charts, guided examples, and focused practice.",
-  ],
-  [
-    "fa-compass",
-    "Act with a plan",
-    "Follow a structured routine that puts preparation, exposure management, and risk first.",
-  ],
-  [
-    "fa-people-group",
-    "Advance together",
-    "Build momentum with mentors and peers who keep your development on track.",
-  ],
-];
-
-const learningReasons = [
-  [
-    "Built for every starting point",
-    "Follow a clear path from the essentials to advanced setups, strategies, and risk awareness.",
-  ],
-  [
-    "Market-led practice",
-    "Work with live charts, indicators, and real scenarios instead of studying ideas in isolation.",
-  ],
-  [
-    "Guided live learning",
-    "Join market walkthroughs, get questions answered, and receive ongoing direction from mentors.",
-  ],
-  [
-    "Calm, consistent trading",
-    "Strengthen risk habits, emotional control, and the patience behind sustainable decisions.",
-  ],
-];
 
 const tradingValues = [
   [
@@ -82,12 +46,6 @@ const tradingValues = [
   ],
 ];
 
-const proofPoints = [
-  ["8+", "years in active markets"],
-  ["100s", "learners supported"],
-  ["Live", "market-led learning"],
-];
-
 const trustStats = [
   ["8+", "years of experience"],
   ["100+", "successful courses"],
@@ -95,11 +53,47 @@ const trustStats = [
   ["1,100+", "happy traders"],
 ];
 
+function AnimatedStat({ value }) {
+  const ref = useRef(null);
+  const [display, setDisplay] = useState(value);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const target = Number(value.replace(/[^0-9]/g, ''));
+    const suffix = value.replace(/[0-9,]/g, '');
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const started = performance.now();
+      const tick = now => {
+        const progress = Math.min((now - started) / 1500, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setDisplay(Math.round(target * eased).toLocaleString('en-IN') + suffix);
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }, { threshold: .25 });
+    observer.observe(element);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [value]);
+  return <strong ref={ref} aria-label={value}><span aria-hidden="true">{display}</span></strong>;
+}
+
 function PastWorkshopSlideshow() {
   const photos = pastWorkshops[0]?.photos ?? [];
   const [activePhoto, setActivePhoto] = useState(0);
   const previewsRef = useRef(null);
   const lastPreviewInteraction = useRef(0);
+  const galleryVisible = useRef(false);
+
+  useEffect(() => {
+    const section = document.querySelector('.about-trust-section');
+    if (!section || !('IntersectionObserver' in window)) { galleryVisible.current = true; return; }
+    const observer = new IntersectionObserver(([entry]) => { galleryVisible.current = entry.isIntersecting; });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (
@@ -108,7 +102,7 @@ function PastWorkshopSlideshow() {
     )
       return undefined;
     const timer = window.setInterval(() => {
-      if (!document.hidden && (!window.matchMedia("(max-width: 640px)").matches || Date.now() - lastPreviewInteraction.current >= 4800))
+      if (!document.hidden && galleryVisible.current && (!window.matchMedia("(max-width: 640px)").matches || Date.now() - lastPreviewInteraction.current >= 4800))
         setActivePhoto((current) => (current + 1) % photos.length);
     }, window.matchMedia("(max-width: 640px)").matches ? 5000 : 3000);
     return () => window.clearInterval(timer);
@@ -189,13 +183,21 @@ function PastWorkshopSlideshow() {
 }
 
 export default function AboutPage() {
+  const [heroReady, setHeroReady] = useState(false);
+  useEffect(() => {
+    const reveal = () => setHeroReady(true);
+    if (window.__SMISHA_LOADER_COMPLETE__ || !document.querySelector('.smisha-loader')) reveal();
+    else window.addEventListener('smisha-loader-complete', reveal, { once: true });
+    return () => window.removeEventListener('smisha-loader-complete', reveal);
+  }, []);
   return (
     <main className="course-shell about-page-shell">
       <SiteHeader active="About Us" demoHref="#contact" referenceHome />
 
       <section className="about-page-hero about-reference-hero" aria-labelledby="about-page-title">
-        <div className="about-reference-art">
-          <img src={pastWorkshops[0].photos[6].src} alt={pastWorkshops[0].photos[6].alt} fetchPriority="high" />
+        <HeroAccent />
+        <div className={`about-reference-art${heroReady ? ' is-ready' : ''}`}>
+          <img src={pastWorkshops[0].photos[5].src} alt={pastWorkshops[0].photos[5].alt} fetchPriority="high" decoding="async" />
           <svg className="about-reference-ribbon" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="about-ribbon-gold" x1="0" y1="1" x2="1" y2="0">
@@ -206,6 +208,7 @@ export default function AboutPage() {
             <path d="M0 0H530C295 0 265 500 0 500Z" fill="#faf8f3"/>
             <path d="M530 0C295 0 265 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
           </svg>
+          <div className="about-reference-caption"><span>THE SMISHA EXPERIENCE</span><strong>Learning beyond the<br />classroom.</strong><small>IIEBM · July 2025</small></div>
         </div>
         <div className="about-page-hero-inner">
           <div>
@@ -219,51 +222,34 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-who" aria-labelledby="about-who-title">
-        <div className="about-who-intro">
-          <p className="about-who-kicker">MEET SMISHA</p>
-          <h2 id="about-who-title">A practical place to learn the markets</h2>
-          <p className="about-who-subtitle">
-            Market education for informed trading choices
+
+
+      <section className="about-story" aria-labelledby="about-story-title">
+        <div className="about-story-media">
+          <img
+            src={pastWorkshops[0].photos[0].src}
+            alt={pastWorkshops[0].photos[0].alt}
+          />
+          <span>SMISHA SHARE MARKET · LIVE LEARNING</span>
+        </div>
+        <div className="about-story-copy">
+          <p className="section-label">OUR STORY</p>
+          <h2 id="about-story-title">
+            We make the market
+            <br />
+            <strong>more approachable.</strong>
+          </h2>
+          <p>
+            Markets can feel overwhelming when learning stays theoretical. At
+            Smisha, our focus is on helping learners connect concepts with the
+            situations they will actually encounter: reading charts,
+            understanding risk, building a process, and asking better questions.
           </p>
-          <div className="about-who-rule" aria-hidden="true" />
-          <div className="about-who-copy">
-            <p>
-              <strong>Smisha Share Market</strong> gives aspiring traders and
-              investors the knowledge, tools, and direction to approach the
-              market with greater certainty. Drawing on{" "}
-              <strong>more than eight years of active market experience</strong>
-              , we have supported hundreds of learners as they develop
-              confidence and make clearer decisions.
-            </p>
-            <p>
-              Our team teaches from experience, not from theory alone. As{" "}
-              <strong>active market participants</strong>, we keep every lesson
-              simple, actionable, and connected to the decisions learners face
-              in real conditions.
-            </p>
-          </div>
-          <div
-            className="about-proof-strip"
-            aria-label="Smisha experience at a glance"
-          >
-            {proofPoints.map(([value, label]) => (
-              <article key={label}>
-                <strong>{value}</strong>
-                <span>{label}</span>
-              </article>
-            ))}
-          </div>
-          <h3>What sets us apart?</h3>
-          <div className="about-learning-reasons">
-            {learningReasons.map(([title, copy], index) => (
-              <article key={title}>
-                <span>0{index + 1}</span>
-                <h4>{title}</h4>
-                <p>{copy}</p>
-              </article>
-            ))}
-          </div>
+          <p>
+            Whether you are taking your first step or refining an existing
+            approach, our learning experience is built to be clear, practical,
+            and grounded in long-term thinking.
+          </p>
         </div>
       </section>
 
@@ -325,66 +311,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-story" aria-labelledby="about-story-title">
-        <div className="about-story-media">
-          <img
-            src={pastWorkshops[0].photos[0].src}
-            alt={pastWorkshops[0].photos[0].alt}
-          />
-          <span>SMISHA SHARE MARKET · LIVE LEARNING</span>
-        </div>
-        <div className="about-story-copy">
-          <p className="section-label">OUR STORY</p>
-          <h2 id="about-story-title">
-            We make the market
-            <br />
-            <strong>more approachable.</strong>
-          </h2>
-          <p>
-            Markets can feel overwhelming when learning stays theoretical. At
-            Smisha, our focus is on helping learners connect concepts with the
-            situations they will actually encounter: reading charts,
-            understanding risk, building a process, and asking better questions.
-          </p>
-          <p>
-            Whether you are taking your first step or refining an existing
-            approach, our learning experience is built to be clear, practical,
-            and grounded in long-term thinking.
-          </p>
-        </div>
-      </section>
 
-      <section className="about-principles" aria-labelledby="principles-title">
-        <div className="about-section-heading">
-          <p className="section-label">HOW WE HELP YOU GROW</p>
-          <h2 id="principles-title">
-            Build market skills
-            <br />
-            <strong>that work in practice.</strong>
-          </h2>
-        </div>
-        <div className="about-principles-grid">
-          {principles.map(([icon, title, text], index) => (
-            <article key={title}>
-              <span>0{index + 1}</span>
-              <i className={`fa-solid ${icon}`} aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section
         className="about-trust-section"
         aria-labelledby="about-trust-title"
       >
         <div className="about-trust" aria-labelledby="about-trust-title">
-          <h3 id="about-trust-title">Trusted by 1,000+ traders across India</h3>
+          <h3 id="about-trust-title">Trusted by 1,000+ traders <em>across India.</em></h3>
           <div className="about-trust-stats">
             {trustStats.map(([value, label]) => (
               <article key={label}>
-                <strong>{value}</strong>
+                <AnimatedStat value={value} />
                 <span>{label}</span>
               </article>
             ))}
@@ -398,7 +336,7 @@ export default function AboutPage() {
         aria-labelledby="associations-title"
       >
         <p className="about-associations-kicker">Our market ecosystem</p>
-        <h2 id="associations-title">Officially associated with</h2>
+        <h2 id="associations-title">Officially <em>associated with.</em></h2>
         <div className="about-associations-logos">
           <div className="about-association-logo">
             <img
@@ -421,22 +359,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-vision" aria-labelledby="vision-title">
-        <div className="about-vision-heading">
-          <p className="section-label">LOOKING AHEAD</p>
-          <h2 id="vision-title">
-            Make informed choices
-            <br />
-            <strong>feel within reach.</strong>
-          </h2>
-        </div>
-        <p>
-          We want useful financial education to be accessible from day one. By
-          combining clear teaching, hands-on market exposure, and dependable
-          guidance, we help learners participate thoughtfully and make more
-          considered decisions.
-        </p>
-      </section>
+
 
       <SiteFooter hideContactStrip />
     </main>

@@ -1,11 +1,13 @@
 'use client';
 import SiteHeader from './SiteHeader';
+import HeroAccent from './HeroAccent';
 import CourseCard from './CourseCard';
 import { courses } from '../lib/course-catalog';
 import './CoursesReview.css';
 
 import { useState } from 'react';
-import { SiteCTA, SiteFAQ, SiteFooter } from './SharedSiteSections';
+import { SiteCTA, SiteFooter } from './SharedSiteSections';
+import CourseFAQ from './CourseFAQ';
 
 
 
@@ -17,6 +19,7 @@ export default function CoursesPage() {
   return <main className="course-shell courses-review-shell">
     <SiteHeader active="Courses" demoHref="/contact" referenceHome />
     <section className="courses-reference-hero" aria-labelledby="courses-title">
+        <HeroAccent />
       <div className="courses-reference-copy">
         <p className="courses-reference-kicker">OUR COURSES</p>
         <h1 id="courses-title">Market learning programs <em>for real investors.</em></h1>
@@ -45,7 +48,7 @@ export default function CoursesPage() {
     <section className="course-intro" id="course-list" aria-labelledby="course-list-heading"><div><p className="section-label">OUR COURSE LIBRARY</p><h2 id="course-list-heading">Learn the skills that make <strong>every decision clearer.</strong></h2></div><p>Choose a focused starting point or build your capability across investing, trading, research and certification.</p></section>
     <section className="course-grid" aria-label="Courses">{courses.map(course=><CourseCard key={course.slug} course={course}/>)}</section>
     <SiteCTA><span>Let’s find the right</span><br /><strong>learning path for you.</strong></SiteCTA>
-    <SiteFAQ />
+    <CourseFAQ course={{ slug: "courses", title: "Smisha courses" }} />
     <SiteFooter />
     {selectedCourse && <div className="curriculum-dialog" role="dialog" aria-modal="true" aria-labelledby="curriculum-title" onClick={() => setSelectedCourse(null)}><div className="curriculum-panel" onClick={(event) => event.stopPropagation()}><button className="dialog-close" type="button" onClick={() => setSelectedCourse(null)} aria-label="Close curriculum"><i className="fa-solid fa-xmark" /></button><p className="section-label">COURSE CURRICULUM</p><p className="dialog-subtitle">{selectedCourse.subtitle}</p><h2 id="curriculum-title">{selectedCourse.title}</h2><p className="dialog-description">{selectedCourse.description}</p><div className="dialog-stats"><span><i className="fa-regular fa-clock" /> {selectedCourse.duration}</span><span><i className="fa-solid fa-signal" /> {selectedCourse.level}</span></div><ol className="module-list">{selectedCourse.modules.map((module, index) => <li key={module}><span>{String(index + 1).padStart(2, '0')}</span>{module}</li>)}</ol><a className="course-primary-button dialog-cta" href="mailto:support@smishasharemarket.com">Enquire about this course <i className="fa-solid fa-arrow-right" /></a></div></div>}
   </main>;

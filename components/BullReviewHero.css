@@ -107,16 +107,16 @@
   .bull-review-ground-haze{background:radial-gradient(ellipse 43% 48% at 17% 100%,#faf8f3 0%,rgba(250,248,243,.85) 32%,rgba(250,248,243,.30) 65%,transparent 100%),linear-gradient(0deg,rgba(250,248,243,.25),transparent 12%)}
 }
 
-/* Match the Why choose Smisha heading typography, at hero scale. */
+/* Use the client-approved homepage heading face at hero scale. */
 .landing-page .page-shell .bull-review-copy #bull-review-title,
 .landing-page .page-shell .bull-review-copy #bull-review-title > span {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: var(--smisha-home-heading-font, Georgia, serif) !important;
   font-weight: 700 !important;
   font-style: normal !important;
   letter-spacing: -.025em !important;
 }
 .landing-page .page-shell .bull-review-copy #bull-review-title em {
-  font-family: 'Playfair Display', serif !important;
+  font-family: var(--smisha-home-heading-font, Georgia, serif) !important;
   font-style: italic !important;
   font-weight: 700 !important;
   color: #D4AF37 !important;
@@ -226,4 +226,41 @@
   .landing-page > .review4-reference-header .smisha-reference-brand {
     transform: scale(1.15);
   }
+}
+
+/* Hold the first frame until the motion has decoded, then keep the last frame on screen. */
+.bull-review-art > picture { display:block; width:100%; height:100%; transition:opacity 0s linear .25s; }
+.bull-review-art > .bull-review-motion { position:absolute; inset:0; opacity:0; transition:opacity .2s ease; }
+.bull-review-art > .bull-review-motion.is-ready { opacity:1; }
+.bull-review-art.has-motion > picture { opacity:0; }
+@media (prefers-reduced-motion:reduce) {
+  .bull-review-art.has-motion > picture { opacity:1; }
+  .bull-review-art > .bull-review-motion { display:none; }
+}
+/* Clear the decorative corner without changing the logo artwork. */
+.landing-page > .review4-reference-header .smisha-reference-brand { margin-left:clamp(14px, 1.7vw, 26px); }
+@media (max-width:900px) {
+  .landing-page > .review4-reference-header .smisha-reference-brand { margin-left:12px; }
+}
+
+/* Blend the cinematic footage into the existing emerald hero stage. */
+.bull-review-art > .bull-review-video {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  object-fit:cover; object-position:center bottom;
+  mask-image:radial-gradient(ellipse 70% 72% at 52% 56%, #000 45%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 72% at 52% 56%, #000 45%, transparent 100%);
+}
+
+/* Fade every edge so the footage has no visible rectangular boundary. */
+.bull-review-art > .bull-review-video {
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+}
+
+/* Preserve the whole bull while feathering the video into the stage. */
+.bull-review-art > .bull-review-video {
+  mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 93%, transparent);
+  mask-composite:intersect;
+  -webkit-mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 93%, transparent);
+  -webkit-mask-composite:source-in;
 }

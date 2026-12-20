@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import SiteHeader from "./SiteHeader";
-import { SiteFAQ, SiteFooter } from "./SharedSiteSections";
+import HeroAccent from './HeroAccent';
+import { SiteFooter } from "./SharedSiteSections";
+import CourseFAQ from "./CourseFAQ";
+import CourseMetaIcon from "./CourseMetaIcon";
 import { pastWorkshops, upcomingWorkshops } from "../lib/workshops";
 import "./workshops.css";
 import "./WorkshopsReview.css";
@@ -313,6 +316,13 @@ function EnquiryForm({ kind = "host", event, onRegistered }) {
 }
 
 export default function WorkshopsPage() {
+  const [heroReady, setHeroReady] = useState(false);
+  useEffect(() => {
+    const reveal = () => setHeroReady(true);
+    if (window.__SMISHA_LOADER_COMPLETE__ || !document.querySelector('.smisha-loader')) reveal();
+    else window.addEventListener('smisha-loader-complete', reveal, { once: true });
+    return () => window.removeEventListener('smisha-loader-complete', reveal);
+  }, []);
   const [tab, setTab] = useState("upcoming");
   const [gallery, setGallery] = useState("Photos");
   const [pastId, setPastId] = useState(pastWorkshops[0]?.id);
@@ -367,7 +377,8 @@ export default function WorkshopsPage() {
     <main className="course-shell ws-shell workshops-review-shell">
       <SiteHeader active="Workshops" referenceHome />
       <section className="ws-reference-hero" aria-labelledby="workshops-title">
-        <div className="ws-reference-art">
+        <HeroAccent />
+        <div className={`ws-reference-art${heroReady ? ' is-ready' : ''}`}>
           <img src={pastWorkshops[0].photos[2].src} alt={pastWorkshops[0].photos[2].alt} fetchPriority="high" />
           <svg className="ws-reference-ribbon" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
             <defs>
@@ -379,7 +390,7 @@ export default function WorkshopsPage() {
             <path d="M0 0H530C295 0 265 500 0 500Z" fill="#faf8f3"/>
             <path d="M530 0C295 0 265 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
           </svg>
-          <div className="ws-reference-caption"><span>THE SMISHA EXPERIENCE</span><strong>Learning beyond the classroom.</strong><small>IIEBM ? July 2025</small></div>
+          <div className="ws-reference-caption"><span>THE SMISHA EXPERIENCE</span><strong>Learning beyond the classroom.</strong><small>IIEBM · July 2025</small></div>
         </div>
         <div className="ws-reference-copy">
           <p className="ws-reference-kicker">OUR WORKSHOPS</p>
@@ -431,7 +442,7 @@ export default function WorkshopsPage() {
                 }
               }}
             >
-              <i className={`fa-regular fa-${icon}`} aria-hidden="true" />
+              <CourseMetaIcon kind={["modules", "classes", "level"][index]} />
               <span>{label}</span>
               <small>0{index + 1}</small>
             </button>
@@ -474,7 +485,7 @@ export default function WorkshopsPage() {
                           <h3>{event.title}</h3>
                           <p className="ws-event-description">{event.description}</p>
                           <div className="ws-event-facts"><span><i className="fa-regular fa-calendar" aria-hidden="true"/>{event.startsAt ? new Date(event.startsAt).toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})+" IST" : "Date to be announced"}</span><span><i className="fa-solid fa-globe" aria-hidden="true"/>{event.location}</span></div>
-                          {event.highlights && <div className="ws-event-topics">{event.highlights.map(topic=><div key={topic.title}><i className={"fa-solid fa-"+topic.icon} aria-hidden="true"/><h4>{topic.title}</h4><p>{topic.copy}</p></div>)}</div>}
+                          {event.highlights && <div className="ws-event-topics">{event.highlights.map((topic,index)=><div key={topic.title}><CourseMetaIcon kind={["level", "modules", "classes"][index % 3]} /><h4>{topic.title}</h4><p>{topic.copy}</p></div>)}</div>}
                           {event.startsAt && <Countdown date={event.startsAt}/>}
                           {event.status !== "planned" && <p>{availability[event.id] === undefined ? "Checking seat availability…" : availability[event.id]+" of "+event.capacity+" seats available"}</p>}
                           <div className="ws-event-actions"><button className="course-primary-button" disabled={event.status !== "planned" && !availability[event.id]} onClick={()=>setRegistration(event)}>{event.status === "planned" ? "Notify me when dates open" : availability[event.id] === 0 ? "Fully booked" : "Register now"} {arrow}</button><small>{event.status === "planned" ? "Register your interest. Date, fees and joining details will be announced once confirmed." : "Reserve your place in this workshop."}</small></div>
@@ -783,7 +794,12 @@ export default function WorkshopsPage() {
           )}
         </section>
       </div>
-      <SiteFAQ />
+      <section className="course-cta ws-workshop-cta" aria-labelledby="workshop-cta-title">
+        <p>READY TO LEARN TOGETHER?</p>
+        <h2 id="workshop-cta-title"><span>Bring market learning</span><br /><strong>to life with Smisha.</strong></h2>
+        <a href="/contact">Enquire About Workshops {arrow}</a>
+      </section>
+      <CourseFAQ course={{ slug: "workshops", title: "Smisha workshops" }} />
       <SiteFooter />
       <dialog
         ref={dialog}

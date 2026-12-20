@@ -1,9 +1,10 @@
 'use client';
 
 import { Component, lazy, Suspense, useEffect, useRef } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { indiaFallback, landingMarkup } from './landing-markup';
 import SiteHeader from './SiteHeader';
+import GlobalFooter from './GlobalFooter';
 import './AcademyMap.css';
 import HomeCourseCarousel from './HomeCourseCarousel';
 import HomeSplitHero from './HomeSplitHero';
@@ -11,9 +12,8 @@ import ScrollStack, { ScrollStackItem } from './ScrollStack';
 import SplitText from './SplitText';
 import AcademyAccordionGallery from './AcademyAccordionGallery';
 import FinalDemoForm from './FinalDemoForm';
-import MarketGrowthChart from './MarketGrowthChart';
+import HomeLocation from './HomeLocation';
 const IndiaMapTestimonials = lazy(() => import('./IndiaMapTestimonials'));
-const Grainient = lazy(() => import('./Grainient'));
 
 class IslandBoundary extends Component {
   state = { failed: false };
@@ -31,6 +31,17 @@ export default function LandingPage() {
     const select = (selector) => root.querySelector(selector);
     const selectAll = (selector) => [...root.querySelectorAll(selector)];
     const cleanups = [];
+    // Schedule the decorative loops only when their owner can actually be seen.
+    if ('IntersectionObserver' in window) {
+      const motionOwner = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+          target.toggleAttribute('data-smisha-motion-paused', !isIntersecting);
+        }
+      }, { rootMargin: '80px 0px' });
+      selectAll('.home-split-hero-mount, .home-offer-strip, .final-demo-cta').forEach(node => motionOwner.observe(node));
+      cleanups.push(() => motionOwner.disconnect());
+    }
+
 
     // Preserve every component and animation, but initialize below-fold React
     // islands only as visitors approach them rather than all on page load.
@@ -56,7 +67,13 @@ export default function LandingPage() {
       else { const anchor = observeSlot ? slot : (slot.parentElement || slot); const mounts = lazyIslands.get(anchor) || []; mounts.push(mount); lazyIslands.set(anchor, mounts); islandObserver.observe(anchor); }
       cleanups.push(() => mountedRoot?.unmount());
     };
-    mountIsland('.home-split-hero-mount', <HomeSplitHero />, true);
+    // Hydrate the matching server-rendered hero instead of replacing it after first paint.
+    const heroSlot = select('.home-split-hero-mount');
+    if (heroSlot) {
+      const heroRoot = hydrateRoot(heroSlot, <HomeSplitHero />);
+      cleanups.push(() => heroRoot.unmount());
+    }
+    mountIsland('.home-location-slot', <HomeLocation />, true);
     const reasonsList = select('.why-choose-list');
     if (reasonsList && window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 650px) and (min-width: 701px)').matches) {
       const cards = [...reasonsList.querySelectorAll(':scope > .why-choose-card')].map(card => card.outerHTML);
@@ -68,11 +85,9 @@ export default function LandingPage() {
       cleanups.push(() => reasonsRoot.unmount());
     }
     mountIsland('#why-choose-title', <SplitText text="Why choose Smisha?" highlightWords="2" className="why-choose-title-text" delay={22} duration={0.62} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} />);
-    mountIsland('.home-courses-slot', <HomeCourseCarousel />, true);
-    mountIsland('.academy-gallery-slot', <AcademyAccordionGallery />, true);
-    mountIsland('.india-testimonials-slot', <IslandBoundary fallback={indiaBackup}><Suspense fallback={indiaBackup}><IndiaMapTestimonials /></Suspense></IslandBoundary>, true);
-    mountIsland('.final-demo-grainient-slot', <Suspense fallback={null}><Grainient className="final-demo-grainient" color1="#f8fcfb" color2="#dcefeb" color3="#ecf7f4" colors={['#f8fcfb', '#e7f4f1', '#dcefeb', '#ecf7f4', '#f8fcfb']} flow={0.65} speed={0.35} silk={0.12} grainAmount={0.018} contrast={1} saturation={0.8} interactive={false} clickSwirl={false} intro={false} dpr={1} /></Suspense>);
-    mountIsland('.final-demo-candles', <MarketGrowthChart />, false, true);
+    mountIsland('.home-courses-slot', <HomeCourseCarousel />);
+    mountIsland('.academy-gallery-slot', <AcademyAccordionGallery />);
+    mountIsland('.india-testimonials-slot', <IslandBoundary fallback={indiaBackup}><Suspense fallback={indiaBackup}><IndiaMapTestimonials /></Suspense></IslandBoundary>);
     // Mount the conversion form immediately so the visible CTA is interactive
     // even when the visitor jumps directly to this section via an anchor.
     const finalDemoSlot = select('.final-demo-content-slot');
@@ -150,18 +165,21 @@ export default function LandingPage() {
         });
       }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
       const scanReveals = (scope = root) => {
+        const pending = [];
         revealGroups.forEach(([selector, step]) => {
           const matches = [...(scope.matches?.(selector) ? [scope] : []), ...scope.querySelectorAll(selector)];
           matches.forEach((element, index) => {
             if (seen.has(element)) return;
             seen.add(element);
-            // Do not hide content already passed on an anchor jump or refresh.
-            if (element.getBoundingClientRect().bottom <= 0) return;
-            element.style.setProperty('--home-reveal-delay', `${Math.min(index % 5 * step, 300)}ms`);
-            element.classList.add('home-reveal-pending');
-            revealObserver.observe(element);
+            // Batch geometry reads before changing classes or styles.
+            if (element.getBoundingClientRect().bottom > 0) pending.push([element, Math.min(index % 5 * step, 300)]);
           });
         });
+        for (const [element, delay] of pending) {
+          element.style.setProperty('--home-reveal-delay', delay + 'ms');
+          element.classList.add('home-reveal-pending');
+          revealObserver.observe(element);
+        }
       };
       let scanFrame = 0;
       const pendingNodes = new Set();
@@ -297,45 +315,32 @@ export default function LandingPage() {
       });
     }
 
+    const faqAskForm = select('.faq-ask-form');
+    const sendFaqQuestion = (event) => { event.preventDefault(); const question = new FormData(faqAskForm).get('question'); window.location.href = 'mailto:support@smishasharemarket.com?subject=' + encodeURIComponent('Question about Smisha courses') + '&body=' + encodeURIComponent(String(question || '')); };
+    faqAskForm?.addEventListener('submit', sendFaqQuestion);
+    cleanups.push(() => faqAskForm?.removeEventListener('submit', sendFaqQuestion));
+
     const faqItems = selectAll('.faq-item');
-    const faqAnimations = new Map();
-    const faqDesired = new Map(faqItems.map((item) => [item, item.open]));
-    const animateFaq = (item, shouldOpen) => {
-      const summary = item.querySelector('summary');
-      if (!summary || faqDesired.get(item) === shouldOpen) return;
-      faqDesired.set(item, shouldOpen);
-      const startHeight = item.getBoundingClientRect().height;
-      faqAnimations.get(item)?.cancel();
-      faqAnimations.delete(item);
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !item.animate) {
-        item.open = shouldOpen;
-        return;
-      }
-      if (shouldOpen) item.open = true;
-      const borderHeight = item.offsetHeight - item.clientHeight;
-      const targetHeight = (shouldOpen ? item.scrollHeight : summary.getBoundingClientRect().height) + borderHeight;
-      const animation = item.animate(
-        [{ height: `${startHeight}px` }, { height: `${targetHeight}px` }],
-        { duration: 380, easing: 'cubic-bezier(.22, 1, .36, 1)' },
-      );
-      faqAnimations.set(item, animation);
-      animation.onfinish = () => {
-        item.open = shouldOpen;
-        faqAnimations.delete(item);
-      };
-    };
-    faqItems.forEach((item) => {
-      const summary = item.querySelector('summary');
-      const toggleFaq = (event) => {
-        event.preventDefault();
-        const shouldOpen = !faqDesired.get(item);
-        faqItems.forEach((other) => { if (other !== item) animateFaq(other, false); });
-        animateFaq(item, shouldOpen);
-      };
-      summary?.addEventListener('click', toggleFaq);
-      cleanups.push(() => summary?.removeEventListener('click', toggleFaq));
-    });
-    cleanups.push(() => faqAnimations.forEach((animation) => animation.cancel()));
+    const faqSection = select('#faq');
+    const faqAnswerTitle = select('.faq-answer-title');
+    const faqAnswerCopy = select('.faq-answer-copy');
+    if (faqItems.length && faqAnswerTitle && faqAnswerCopy) {
+      faqSection?.classList.add('faq-enhanced');
+      faqItems.forEach((item) => {
+        const summary = item.querySelector('summary');
+        const toggleFaq = (event) => {
+          event.preventDefault();
+          const nextOpen = !item.open;
+          faqItems.forEach(other => { other.open = false; });
+          item.open = nextOpen;
+          faqAnswerTitle.textContent = nextOpen ? summary.textContent.trim() : 'Choose a question';
+          faqAnswerCopy.textContent = nextOpen ? item.querySelector('p').textContent.trim() : 'Select a question to see the answer here.';
+        };
+        summary?.addEventListener('click', toggleFaq);
+        cleanups.push(() => summary?.removeEventListener('click', toggleFaq));
+      });
+      cleanups.push(() => faqSection?.classList.remove('faq-enhanced'));
+    }
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const storyViewport = select('.stories-viewport');
@@ -485,5 +490,5 @@ export default function LandingPage() {
     return () => cleanups.forEach((cleanup) => cleanup());
   }, []);
 
-  return <div className="landing-page"><SiteHeader active="Homepage" demoHref="#contact" homePattern referenceHome /><div ref={rootRef} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: landingMarkup }} /></div>;
+  return <div className="landing-page"><SiteHeader active="Homepage" demoHref="#contact" homePattern referenceHome /><div ref={rootRef} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: landingMarkup }} /><GlobalFooter /></div>;
 }

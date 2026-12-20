@@ -1,22 +1,29 @@
 'use client';
 import { useEffect, useState } from 'react';
-import './BullReviewHero.css';
+import { homeHeroCopyMarkup } from './home-hero-copy';
 
 // Decorative market illustration, not live price data.
 const candles = [[202,346,24,0],[223,325,20,0],[246,315,19,1],[268,293,29,0],[279,263,30,1],[299,247,22,0],[318,226,25,0],[337,193,22,0],[357,190,18,1],[374,208,18,1],[394,195,20,0],[414,177,25,0],[435,148,31,1],[455,143,21,0],[475,127,21,0],[494,116,26,0],[516,117,27,1],[537,148,27,1],[554,168,21,1],[572,154,12,0],[588,127,27,0],[606,103,32,0],[626,80,22,0],[646,80,27,1],[665,98,24,0],[686,82,25,1],[707,69,30,1]];
 export default function HomeSplitHero() {
   const [animate,setAnimate] = useState(false);
-  const [finished,setFinished] = useState(false);
+  const [motionReady,setMotionReady] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let timer, started = false;
-    const start = () => { if(started || mq.matches) return; started = true; setAnimate(true); timer = window.setTimeout(() => setFinished(true), 8400); };
+    let started = false;
+    let motionTimer;
+    const start = () => {
+      if (started || mq.matches) return;
+      started = true;
+      fetch('/assets/home-hero/bull-motion-v2.webp', { cache: 'force-cache', priority: 'low' }).catch(() => {});
+      motionTimer = window.setTimeout(() => setAnimate(true), 2000);
+    };
     window.addEventListener('smisha-loader-complete',start,{once:true});
     if(window.__SMISHA_LOADER_COMPLETE__ || !document.querySelector('.smisha-loader')) start();
-    const safeguard = window.setTimeout(start,5000);
-    return () => {clearTimeout(timer);clearTimeout(safeguard);window.removeEventListener('smisha-loader-complete',start);};
+    const safeguard = window.setTimeout(() => { if (!document.querySelector('.smisha-loader')) start(); }, 5000);
+    return () => {clearTimeout(motionTimer);clearTimeout(safeguard);window.removeEventListener('smisha-loader-complete',start);};
   },[]);
   return <section className="bull-review-hero" aria-labelledby="bull-review-title">
+    <span className="page-hero-sunlight" aria-hidden="true"><span /></span>
     <div className="bull-review-stage" aria-hidden="true">
       <svg className="bull-review-market" viewBox="0 0 800 600" preserveAspectRatio="none">
         <defs>
@@ -37,10 +44,13 @@ export default function HomeSplitHero() {
         <path d="M711 38 L735 23 L730 49 Z" fill="#fffbe5"/>
       </svg>
       <div className="bull-review-rock-extension" />
-      <picture className="bull-review-art">
-        <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/home-hero/bull-final-v2.webp"/>
-        <img src={animate&&!finished?'/assets/home-hero/bull-motion-v2.webp':finished?'/assets/home-hero/bull-final-v2.webp':'/assets/home-hero/bull-start-v2.webp'} onError={e=>{if(!e.currentTarget.src.endsWith('bull-review4-poster.svg'))e.currentTarget.src='/assets/home-hero/bull-review4-poster.svg';}} alt="" fetchPriority="high"/>
-      </picture>
+      <div className={`bull-review-art${motionReady?' has-motion':''}`}>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/home-hero/bull-final-v2.webp"/>
+          <img src="/assets/home-hero/bull-start-v2.webp" onError={e=>{if(!e.currentTarget.src.endsWith('bull-review4-poster.svg'))e.currentTarget.src='/assets/home-hero/bull-review4-poster.svg';}} alt="" fetchPriority="high"/>
+        </picture>
+        {animate && <img className={`bull-review-motion${motionReady?' is-ready':''}`} src="/assets/home-hero/bull-motion-v2.webp" onLoad={()=>setMotionReady(true)} alt="" />}
+      </div>
       <div className="bull-review-ground-haze" />
       <svg className="bull-review-stage-trim" viewBox="0 0 800 600" preserveAspectRatio="none">
         <defs>
@@ -61,12 +71,7 @@ export default function HomeSplitHero() {
         </g>
       </svg>
     </div>
-    <div className="bull-review-copy">
-      <p className="bull-review-kicker">Pune’s leading share market academy</p>
-      <h1 id="bull-review-title"><span>Pune learns to trade</span> <span><em>with Smisha,</em> then</span> <span>trades with confidence.</span></h1>
-      <p className="bull-review-description">Live market classes, expert mentorship, and risk-first training for Pune learners.</p>
-      <a href="/contact" className="bull-review-cta"><i className="fa-regular fa-calendar" aria-hidden="true"/> Get your free consultation <i className="fa-solid fa-arrow-right" aria-hidden="true"/></a>
-    </div>
+    <div className="bull-review-copy" dangerouslySetInnerHTML={{ __html: homeHeroCopyMarkup }} />
     <svg className="bull-review-ribbon" viewBox="0 0 1600 280" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="br-ivory-wave" x1="0" y1="0" x2=".8" y2="1"><stop stopColor="#ead7a5"/><stop offset=".24" stopColor="#f0e2c5"/><stop offset=".62" stopColor="#f7efdf"/><stop offset="1" stopColor="#faf8f3"/></linearGradient>

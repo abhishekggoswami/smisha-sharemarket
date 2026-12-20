@@ -128,3 +128,26 @@
  .workshops-review-shell .ws-reference-art img {object-position:center}
 }
 @media(max-width:560px){.workshops-review-shell .ws-reference-actions {gap:12px}.workshops-review-shell .ws-reference-host {font-size:13px}}
+
+/* A quiet edge keeps the hero division neat alongside the soft lower ribbon. */
+.workshops-review-shell .ws-reference-hero { border-bottom:1px solid rgba(196,155,66,.28); }
+
+/* Workshop call to action, matching the centred Courses section. */
+.workshops-review-shell .ws-workshop-cta { position:relative; overflow:hidden; padding:clamp(72px,7vw,110px) 24px; text-align:center; background:linear-gradient(120deg,#103d33,#185857 65%,#216a47)!important; }
+.workshops-review-shell .ws-workshop-cta::after { content:''; position:absolute; width:clamp(300px,34vw,640px); aspect-ratio:1; top:-35%; right:-4%; border:1px solid rgba(212,175,55,.3); border-radius:50%; pointer-events:none; }
+.workshops-review-shell .ws-workshop-cta > * { position:relative; z-index:1; }
+.workshops-review-shell .ws-workshop-cta p { margin:0 0 24px; color:#fff!important; font-size:14px; font-weight:800; letter-spacing:.12em; }
+.workshops-review-shell .ws-workshop-cta h2 { margin:0 auto 34px; font-family:Georgia,'Times New Roman',serif!important; font-size:clamp(38px,4.2vw,72px); line-height:1.1; letter-spacing:-.025em; font-weight:400; color:#fff!important; }
+.workshops-review-shell .ws-workshop-cta h2 strong { color:#e8cf8b!important; }
+.workshops-review-shell .ws-workshop-cta a { display:inline-flex; align-items:center; justify-content:center; gap:14px; padding:18px 28px; border-radius:999px; background:#d4af37; color:#103d33!important; font-weight:700; text-decoration:none; }
+.workshops-review-shell .ws-workshop-cta a:hover { background:#faf8f3; }
+
+/* Match the About hero proportions and its one-time photograph reveal. */
+@media (min-width:901px) { .workshops-review-shell .ws-reference-hero { min-height:clamp(380px,52vh,520px); padding:clamp(32px,4vw,62px) max(6vw,24px); } }
+.workshops-review-shell .ws-reference-art img { transform:translate3d(2.5%,0,0) scale(1.04); opacity:.82; transition:transform 1s cubic-bezier(.22,.7,.3,1),opacity 1s ease; }
+.workshops-review-shell .ws-reference-art.is-ready img { transform:translate3d(0,0,0) scale(1.04); opacity:.96; }
+@media (prefers-reduced-motion:reduce) { .workshops-review-shell .ws-reference-art img,.workshops-review-shell .ws-reference-art.is-ready img { transform:none; opacity:.96; transition:none; } }
+
+/* Carry the site's emerald tones into the workshop artwork; keep the portrait natural. */
+.workshops-review-shell .ws-event-banner img.ws-event-banner-art { filter:hue-rotate(-65deg) saturate(.8) sepia(.12); }
+@media (min-width:901px) { .workshops-review-shell .ws-reference-hero { min-height:clamp(410px,calc(52vh + 27px),550px); } }

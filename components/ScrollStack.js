@@ -242,9 +242,7 @@ const ScrollStack = ({ children, className = '', itemDistance = 100, itemStackDi
         target.addEventListener('scroll', onScroll, {
             passive: true
         });
-        target.addEventListener('wheel', onWheel, {
-            passive: false
-        });
+        if (smoothScroll) target.addEventListener('wheel', onWheel, { passive: false });
         target.addEventListener('pointerdown', onPress, {
             passive: true
         });
@@ -270,9 +268,7 @@ const ScrollStack = ({ children, className = '', itemDistance = 100, itemStackDi
             window.removeEventListener('resize', schedule);
             scheduleRef.current = null;
         };
-    }, [
-        useWindowScroll
-    ]);
+    }, [useWindowScroll, smoothScroll]);
     return /*#__PURE__*/ _jsx("div", {
         ref: rootRef,
         className: `scroll-stack-root ${useWindowScroll ? '' : 'scroll-stack-root--internal'} ${className}`.trim(),

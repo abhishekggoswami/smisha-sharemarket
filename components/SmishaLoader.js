@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import './SmishaLoader.css';
 
 const DIR = '/assets/smisha-loader';
 const DURATION = 3500;

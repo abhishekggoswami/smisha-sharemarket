@@ -123,3 +123,17 @@
  .calculators-review-shell .calc-reference-overline,.calculators-review-shell .calc-reference-caption {font-size:10px}
 }
 @media(max-width:560px){.calculators-review-shell .calc-reference-kicker {font-size:11px;gap:10px}.calculators-review-shell .calc-reference-kicker::after{width:38px}}
+
+/* A quiet edge keeps the hero division neat alongside the soft lower ribbon. */
+.calculators-review-shell .calc-reference-hero { border-bottom:1px solid rgba(196,155,66,.28); }
+
+/* Centre the calculator call to action to match the other pages. */
+.calculators-review-shell .course-cta { text-align:center; }
+.calculators-review-shell .course-cta h2 { margin-left:auto; margin-right:auto; }
+
+/* User-provided photo and the same loader-aware reveal as the About hero. */
+.calculators-review-shell .calc-reference-art .calc-reference-photo { display:block; width:100%; height:100%; object-fit:cover; object-position:76% center; transform:translate3d(2.5%,0,0) scale(1.04); opacity:.82; transition:transform 1s cubic-bezier(.22,.7,.3,1),opacity 1s ease; }
+.calculators-review-shell .calc-reference-art.is-ready .calc-reference-photo { transform:translate3d(0,0,0) scale(1.04); opacity:.96; }
+.calculators-review-shell .calc-reference-art::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(10,46,46,.42),transparent 26%,transparent 70%,rgba(10,46,46,.48)); }
+@media(max-width:900px) { .calculators-review-shell .calc-reference-art { height:clamp(220px,42vw,340px); } .calculators-review-shell .calc-reference-art .calc-reference-photo { object-position:78% center; } }
+@media(prefers-reduced-motion:reduce) { .calculators-review-shell .calc-reference-art .calc-reference-photo,.calculators-review-shell .calc-reference-art.is-ready .calc-reference-photo { transform:none; opacity:.96; transition:none; } }

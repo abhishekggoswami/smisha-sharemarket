@@ -137,3 +137,6 @@
 }
 @media(max-width:560px){.library-review-shell .library-reference-kicker {font-size:11px;gap:10px}.library-review-shell .library-reference-kicker::after {width:38px}.library-review-shell .library-reference-actions {gap:12px}.library-review-shell .library-reference-link {font-size:13px}}
 @media(prefers-reduced-motion:reduce){.library-review-shell .library-reference-books a {transition:none}}
+
+/* A quiet edge keeps the hero division neat alongside the soft lower ribbon. */
+.library-review-shell .library-reference-hero { border-bottom:1px solid rgba(196,155,66,.28); }
