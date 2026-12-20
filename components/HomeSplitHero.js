@@ -40,7 +40,7 @@ export default function HomeSplitHero() {
     const start = () => {
       if (started || mq.matches) return;
       started = true;
-      fetch('/assets/home-hero/bull-motion-v2.webp', { cache: 'force-cache', priority: 'low' }).catch(() => {});
+      fetch('/assets/home-hero/bull-blue-screen-cutout.webp', { cache: 'force-cache', priority: 'low' }).catch(() => {});
       motionTimer = window.setTimeout(() => setAnimate(true), 2000);
     };
     window.addEventListener('smisha-loader-complete',start,{once:true});
@@ -72,10 +72,10 @@ export default function HomeSplitHero() {
       <div className="bull-review-rock-extension" />
       <div className={`bull-review-art${motionReady?' has-motion':''}`}>
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/home-hero/bull-final-v2.webp"/>
-          <img src="/assets/home-hero/bull-start-v2.webp" onError={e=>{if(!e.currentTarget.src.endsWith('bull-review4-poster.svg'))e.currentTarget.src='/assets/home-hero/bull-review4-poster.svg';}} alt="" fetchPriority="high"/>
+          <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/home-hero/bull-blue-screen-poster.webp"/>
+          <img src="/assets/home-hero/bull-blue-screen-poster.webp" onError={e=>{if(!e.currentTarget.src.endsWith('bull-review4-poster.svg'))e.currentTarget.src='/assets/home-hero/bull-review4-poster.svg';}} alt="" fetchPriority="high"/>
         </picture>
-        {animate && <img className={`bull-review-motion${motionReady?' is-ready':''}`} src="/assets/home-hero/bull-motion-v2.webp" onLoad={()=>setMotionReady(true)} alt="" />}
+        {animate && <img className={`bull-review-motion${motionReady?' is-ready':''}`} src="/assets/home-hero/bull-blue-screen-cutout.webp" onLoad={()=>setMotionReady(true)} alt="" />}
       </div>
       <div className="bull-review-ground-haze" />
       <svg className="bull-review-stage-trim" viewBox="0 0 800 600" preserveAspectRatio="none">
