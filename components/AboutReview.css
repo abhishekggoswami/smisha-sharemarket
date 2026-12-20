@@ -290,3 +290,28 @@
 .about-page-shell .about-reference-caption span,.about-page-shell .about-reference-caption small { display:block; color:#f2dfab; font-size:11px; font-weight:700; letter-spacing:.12em; }
 .about-page-shell .about-reference-caption strong { display:block; font-family:Georgia,serif; font-size:clamp(20px,2vw,33px); line-height:1.15; margin:9px 0; }
 @media(max-width:900px) { .about-page-shell .about-reference-caption { max-width:75%; right:5%; bottom:8%; } }
+
+/* Keep the story text inside its gold rule on phone screens. */
+@media (max-width:620px) {
+  .about-page-shell .about-story .about-story-copy {
+    min-width:0;
+    padding:clamp(16px,4.6vw,22px) clamp(12px,4.2vw,20px) 4px;
+  }
+  .about-page-shell .about-story .about-story-copy #about-story-title {
+    font-size:clamp(23px,7.15vw,39px) !important;
+    line-height:1.13 !important;
+    letter-spacing:-.035em;
+    margin:0 0 16px;
+    overflow-wrap:normal;
+  }
+  .about-page-shell #about-story-title > br { display:none; }
+  .about-page-shell #about-story-title > strong {
+    display:block; font-size:inherit !important; line-height:inherit !important;
+  }
+  .about-page-shell .about-story .about-story-copy > p:not(.section-label) {
+    font-size:clamp(15px,4.05vw,17px) !important;
+    line-height:1.57 !important;
+    margin:0;
+  }
+  .about-page-shell .about-story .about-story-copy > p + p:not(.section-label) { margin-top:16px; }
+}
