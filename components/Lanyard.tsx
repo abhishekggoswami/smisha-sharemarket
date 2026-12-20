@@ -42,6 +42,7 @@ export interface LanyardProps {
   maxFrameRate?: number;
   interactive?: boolean;
   intro?: boolean;
+  onReady?: () => void;
   className?: string;
   style?: CSSProperties;
 }
@@ -908,6 +909,7 @@ const Lanyard = ({
   maxFrameRate = 60,
   interactive = true,
   intro = true,
+  onReady,
   className = '',
   style
 }: LanyardProps) => {
@@ -1174,6 +1176,8 @@ const Lanyard = ({
           images.strap = strap;
           paintFaces();
           repaintStrap();
+          render();
+          onReady?.();
         });
       }
       const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;

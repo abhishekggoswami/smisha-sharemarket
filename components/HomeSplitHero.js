@@ -14,14 +14,21 @@ export default function HomeSplitHero() {
     if (!page || !header || !strip || !('ResizeObserver' in window)) return;
     const measure = () => {
       page.style.setProperty('--home-viewport-header', `${header.getBoundingClientRect().height}px`);
+      const fullscreen = Boolean(document.fullscreenElement) || (window.innerWidth >= screen.width - 2 && window.innerHeight >= screen.height - 2);
+      page.classList.toggle('is-browser-fullscreen', fullscreen);
       page.style.setProperty('--home-viewport-strip', `${strip.getBoundingClientRect().height}px`);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(header);
     observer.observe(strip);
+    window.addEventListener('resize', measure);
+    document.addEventListener('fullscreenchange', measure);
     measure();
     return () => {
       observer.disconnect();
+      window.removeEventListener('resize', measure);
+      document.removeEventListener('fullscreenchange', measure);
+      page.classList.remove('is-browser-fullscreen');
       page.style.removeProperty('--home-viewport-header');
       page.style.removeProperty('--home-viewport-strip');
     };

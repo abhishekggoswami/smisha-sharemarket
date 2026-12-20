@@ -48,6 +48,7 @@ function ContactBackgroundSlideshow() {
    and avoids spending GPU time on an element that is not shown there. */
 function DesktopContactLanyard() {
   const [showLanyard, setShowLanyard] = useState(false);
+  const [lanyardReady, setLanyardReady] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia('(min-width: 768px)');
@@ -57,10 +58,9 @@ function DesktopContactLanyard() {
     return () => query.removeEventListener('change', update);
   }, []);
 
-  if (!showLanyard) return null;
-
   return <aside className="contact-lanyard-stage" aria-label="Smisha Academy student ID card">
-    <Lanyard frontImage="/assets/contact/smisha-student-id-front-current.svg" backImage="/assets/contact/smisha-student-id-back-current.svg" strapImage="/assets/contact/smisha-lanyard-strap-review5.svg" imageFit="cover" cardColor="#FFFFFF" orientation="portrait" finish="glossy" cornerRadius={0.42} size={0.43} anchor="contact" strapLength={0.4} strapColor="#185857" strapWidth={0.72} metal="gold" gravity={2.15} damping={0.66} elasticity={0.3} breeze={0.24} maxPixelRatio={1.25} maxFrameRate={45} interactive intro />
+    {!lanyardReady && <div className="contact-lanyard-placeholder" aria-hidden="true"><span /><img src="/assets/contact/smisha-student-id-front-current.svg" alt="" /></div>}
+    {showLanyard && <Lanyard frontImage="/assets/contact/smisha-student-id-front-current.svg" backImage="/assets/contact/smisha-student-id-back-current.svg" strapImage="/assets/contact/smisha-lanyard-strap-review5.svg" imageFit="cover" cardColor="#FFFFFF" orientation="portrait" finish="glossy" cornerRadius={0.42} size={0.43} anchor="contact" strapLength={0.4} strapColor="#185857" strapWidth={0.72} metal="gold" gravity={2.15} damping={0.66} elasticity={0.3} breeze={0.24} maxPixelRatio={1.25} maxFrameRate={45} interactive intro={false} onReady={() => setLanyardReady(true)} />}
   </aside>;
 }
 

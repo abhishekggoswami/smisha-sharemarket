@@ -221,3 +221,10 @@
 .contact-review-shell .contact-review-qr #contact-review-qr-title em { color:#e8cf8b!important; font-style:italic; }
 .contact-review-shell .contact-review-qr .contact-review-qr-copy > p:not(.section-label),.contact-review-shell .contact-review-qr .contact-review-qr-copy > span { color:#fff!important; }
 .contact-review-shell .contact-review-qr .contact-review-qr-copy > span i { color:#e8cf8b!important; }
+
+@media (min-width:768px) {
+ .contact-lanyard-placeholder { position:absolute; inset:0; pointer-events:none; }
+ .contact-lanyard-placeholder span { position:absolute; top:0; left:88%; width:2.3%; height:25%; background:#185857 url('/assets/contact/smisha-lanyard-strap-review5.svg') center / cover; }
+ .contact-lanyard-placeholder img { position:absolute; top:24%; left:81%; width:14%; height:auto; border-radius:10px; }
+}
+@media (max-width:767px) { .contact-review-shell .contact-reference-hero > .contact-lanyard-stage { display:none; } }

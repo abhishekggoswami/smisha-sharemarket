@@ -27,6 +27,7 @@ export default function CoursesPage() {
         <a className="course-primary-button" href="#course-list"><i className="fa-solid fa-graduation-cap" aria-hidden="true" /> Explore all courses <i className="fa-solid fa-arrow-down" aria-hidden="true" /></a>
       </div>
       <div className="courses-reference-stage">
+        <div className="courses-hero-marquee" aria-hidden="true">{[0,1,2].map(row => <div className="courses-hero-marquee-row" key={row}><div className="courses-hero-marquee-track"><span>COURSES · COURSES · COURSES · </span><span>COURSES · COURSES · COURSES · </span></div></div>)}</div>
         <svg className="courses-reference-trim" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="courses-trim-gold" x1="0" y1="1" x2="1" y2="0">
