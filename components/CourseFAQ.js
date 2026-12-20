@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import './CourseFAQ.css';
+import UiArrow from './UiArrow';
 
 const questions = {
   calculators: [
@@ -53,7 +54,7 @@ export default function CourseFAQ({ course }) {
             <h2 id="faq-title"><strong>Your questions,</strong><span className="faq-title-accent">answered <em className="heading-gold">with clarity.</em></span></h2>
             <p>Practical details about {course.title}, so you can take your next step with confidence.</p>
           </div>
-          <a className="faq-all-link" href={["workshops", "courses", "calculators"].includes(course.slug) ? "/contact" : "#enquiry"}>Ask our team <i className="fa-solid fa-arrow-right" aria-hidden="true" /></a>
+          <a className="faq-all-link" href={["workshops", "courses", "calculators"].includes(course.slug) ? "/contact" : "#enquiry"}>Ask our team <UiArrow className="faq-small-arrow" /></a>
         </div>
         <div className="faq-layout">
           <div className="faq-left-column">
@@ -62,13 +63,13 @@ export default function CourseFAQ({ course }) {
                 <summary onClick={event => { event.preventDefault(); setActive(value => value === index ? null : index); }}><span className="faq-question-text">{question}</span></summary>
                 <p>{answer}</p>
               </details>)}
-              <span className="faq-paper-arrow" aria-hidden="true">↪</span><p className="faq-paper-note">Courses. Timings. Guidance.<br />Your questions, answered.</p><span className="faq-paper-rays" aria-hidden="true" />
+              <div className="faq-paper-doodle"><UiArrow direction="turn" className="faq-paper-arrow" /><p className="faq-paper-note">Courses. Timings. Guidance.<br />Your questions, answered.</p><UiArrow direction="rays" className="faq-paper-rays" /></div>
             </div>
             <aside className="faq-ask-card">
-              <p className="faq-ask-kicker">WE’RE HERE TO HELP</p><h3>Ask anything below <span aria-hidden="true">→</span></h3>
+              <p className="faq-ask-kicker">WE’RE HERE TO HELP</p><h3>Ask anything below <UiArrow className="faq-small-arrow" /></h3>
               <p>Have a question about {course.slug === 'workshops' ? 'a workshop' : 'this course'}? Send it to our team.</p>
               <form className="faq-ask-form" onSubmit={event => { event.preventDefault(); const text = new FormData(event.currentTarget).get('question'); window.location.href = 'mailto:support@smishasharemarket.com?subject=' + encodeURIComponent('Question about ' + course.title) + '&body=' + encodeURIComponent(String(text || '')); }}>
-                <label htmlFor="course-faq-question">Your question</label><div><input id="course-faq-question" name="question" placeholder="Type your question..." maxLength="1000" required /><button type="submit" aria-label="Send your question"><i className="fa-solid fa-arrow-right" aria-hidden="true" /></button></div>
+                <label htmlFor="course-faq-question">Your question</label><div><input id="course-faq-question" name="question" placeholder="Type your question..." maxLength="1000" required /><button type="submit" aria-label="Send your question"><UiArrow className="faq-small-arrow" /></button></div>
               </form>
             </aside>
           </div>

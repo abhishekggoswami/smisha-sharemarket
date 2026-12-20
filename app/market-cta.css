@@ -201,10 +201,21 @@ html body :is(h1,h2,h3):not(#smisha-heading-exception):not(#smisha-heading-excep
 .landing-page .faq-layout .faq-list:after{content:"";position:absolute;z-index:-1;left:-16px;top:5px;width:92%;height:68%;background:#104e40;transform:rotate(2deg);pointer-events:none}
 .landing-page .faq-layout .faq-item summary:after{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;box-sizing:border-box;line-height:1!important;text-align:center;font-family:Arial,sans-serif!important;font-size:18px!important;font-weight:400!important}
 .landing-page .faq-paper-note{width:max-content!important;max-width:min(78%,360px)!important;margin:12px 0 -73px 32px!important;padding:10px 16px!important;background:#f5bc32!important;color:#103d33!important;white-space:normal}
-.landing-page .faq-paper-arrow{position:absolute;left:16px;bottom:-17px;color:#13584b;font-family:Arial,sans-serif;font-size:38px;line-height:1;transform:rotate(22deg)}
-.landing-page .faq-paper-rays{position:absolute;left:min(80%,410px);bottom:-14px;width:24px;height:26px;border-top:2px solid #13584b;transform:rotate(-30deg)}
-.landing-page .faq-paper-rays:after{content:"";position:absolute;top:8px;left:0;width:19px;border-top:2px solid #13584b;transform:rotate(25deg)}
-@media(max-width:600px){.landing-page .faq-paper-note{max-width:76%!important;margin-left:26px!important;font-size:13px!important}.landing-page .faq-paper-arrow{left:3px;font-size:30px}.landing-page .faq-paper-rays{display:none}}
+/* These strokes are SVG, so phones cannot substitute an emoji glyph. */
+.landing-page .faq-paper-doodle {
+  display:inline-grid; grid-template-columns:clamp(23px,4vw,36px) minmax(0,max-content) clamp(18px,3.6vw,28px);
+  align-items:center; gap:6px; max-width:calc(100% + 13px); margin:14px 0 -68px -13px;
+  position:relative; z-index:1;
+}
+.landing-page .faq-paper-doodle > .faq-paper-note { min-width:0; width:auto!important; max-width:100%!important; margin:0!important; box-sizing:border-box; }
+.landing-page .faq-paper-doodle > :is(.faq-paper-arrow,.faq-paper-rays) { display:block; width:100%; height:auto; color:#13584b; }
+.landing-page .faq-paper-arrow { transform:rotate(16deg); }
+.landing-page .faq-paper-rays { transform:rotate(-18deg); }
+.landing-page .faq-small-arrow { width:1em; height:1em; flex:0 0 auto; vertical-align:-.12em; }
+@media(max-width:600px) {
+ .landing-page .faq-paper-doodle { gap:5px; }
+ .landing-page .faq-paper-doodle > .faq-paper-note { padding:9px 11px!important; }
+}
 @media(prefers-reduced-motion:reduce){.smisha-footer-invite>a:after{transition:none}}
 
 /* Only the exposed edge of the dark backing should show behind the paper. */
@@ -659,4 +670,12 @@ body :is(#about-page-title,#courses-title,#workshops-title,#library-title,#calcu
 @media(max-width:450px) {
  .about-page-shell .about-trust-stats article > strong,
  .about-page-shell .about-trust-stats article > strong > span { font-size:clamp(34px,9vw,43px) !important; }
+}
+
+/* Match arrow artwork between desktop and mobile, including iOS. */
+.smisha-footer-arrow { width:14px; height:14px; flex:0 0 14px; }
+.smisha-footer-marquee-arrow { width:.78em; height:.78em; vertical-align:.035em; color:#f0c950; stroke-width:1.15; }
+.workshops-review-shell .ws-form .ws-request-arrow {
+  display:inline-block; width:1.05em; height:1.05em; flex:0 0 1.05em;
+  background:none; border:0; box-shadow:none; vertical-align:-.13em; color:currentColor;
 }

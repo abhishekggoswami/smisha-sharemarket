@@ -5,6 +5,7 @@ import SiteHeader from "./SiteHeader";
 import HeroAccent from './HeroAccent';
 import { SiteFooter } from "./SharedSiteSections";
 import CourseFAQ from "./CourseFAQ";
+import UiArrow from "./UiArrow";
 import CourseMetaIcon from "./CourseMetaIcon";
 import { pastWorkshops, upcomingWorkshops } from "../lib/workshops";
 import "./workshops.css";
@@ -302,7 +303,7 @@ function EnquiryForm({ kind = "host", event, onRegistered }) {
             : kind === "register"
               ? "Confirm registration"
               : "Keep me updated"}{" "}
-        {arrow}
+        <UiArrow className="ws-request-arrow" />
       </button>
       <p className="ws-form-note">
         {host

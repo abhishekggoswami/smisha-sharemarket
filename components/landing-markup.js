@@ -1,4 +1,5 @@
 import { homeHeroFallback } from './HomeHeroFallback';
+import { arrowMarkup } from './UiArrow';
 import { courses } from '../lib/course-catalog';
 import { learnerLocations } from '../lib/learner-locations';
 
@@ -200,9 +201,9 @@ export const landingMarkup = String.raw`
               <details class="faq-item"><summary><span class="faq-question-text">Do you provide live market sessions?</span></summary><p>Yes. Our learning experience includes practical chart discussions and live-market guidance to help you connect concepts with real trading situations.</p></details>
               <details class="faq-item"><summary><span class="faq-question-text">Which markets and strategies can I learn?</span></summary><p>You can learn equity, derivatives, forex, and crypto concepts along with technical analysis, risk management, and trading psychology.</p></details>
               <details class="faq-item"><summary><span class="faq-question-text">Are the classes available online and offline?</span></summary><p>Yes. Smisha Share Market offers flexible learning options so you can choose the format that best fits your schedule and learning style.</p></details>
-              <span class="faq-paper-arrow" aria-hidden="true">↪</span><p class="faq-paper-note">Courses. Timings. Guidance.<br />Your questions, answered.</p><span class="faq-paper-rays" aria-hidden="true"></span>
+              <div class="faq-paper-doodle">${arrowMarkup("turn","faq-paper-arrow")}<p class="faq-paper-note">Courses. Timings. Guidance.<br />Your questions, answered.</p>${arrowMarkup("rays","faq-paper-rays")}</div>
             </div>
-<aside class="faq-ask-card"><p class="faq-ask-kicker">WE’RE HERE TO HELP</p><h3>Ask anything below <span aria-hidden="true">→</span></h3><p>Have a question about learning with Smisha? Send it to our team.</p><form class="faq-ask-form"><label for="home-faq-question">Your question</label><div><input id="home-faq-question" name="question" placeholder="Type your question..." required maxlength="1000" /><button type="submit" aria-label="Send your question"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></form></aside></div>
+<aside class="faq-ask-card"><p class="faq-ask-kicker">WE’RE HERE TO HELP</p><h3>Ask anything below ${arrowMarkup("right","faq-small-arrow")}</h3><p>Have a question about learning with Smisha? Send it to our team.</p><form class="faq-ask-form"><label for="home-faq-question">Your question</label><div><input id="home-faq-question" name="question" placeholder="Type your question..." required maxlength="1000" /><button type="submit" aria-label="Send your question">${arrowMarkup("right","faq-small-arrow")}</button></div></form></aside></div>
             <aside class="faq-answer-panel" aria-live="polite" aria-atomic="true"><p class="faq-answer-kicker">ANSWERS FOR YOU</p><h3 class="faq-answer-title">Choose a question</h3><p class="faq-answer-copy">Select a question to see the answer here.</p></aside>
           </div>
         </section>
