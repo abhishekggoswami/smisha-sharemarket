@@ -42,6 +42,7 @@ export interface LanyardProps {
   maxFrameRate?: number;
   interactive?: boolean;
   intro?: boolean;
+  onReady?: () => void;
   className?: string;
   style?: CSSProperties;
 }
@@ -174,7 +175,7 @@ const CARD_SIZES: Record<string, [number, number]> = {
 };
 /* This aligns the pass with the Contact navigation link without relying on
    fixed page pixels, so the same composition survives viewport changes. */
-const ANCHORS: Record<string, number> = { left: 0.27, center: 0.5, right: 0.73, contact: 0.62 };
+const ANCHORS: Record<string, number> = { left: 0.27, center: 0.5, right: 0.73, contact: 0.88 };
 const THICKNESS = 0.018;
 const BEVEL = 0.007;
 const JOINTS = 4;
@@ -307,9 +308,9 @@ if (foilStrength > 0.0) {
 `;
 
 const METALS: Record<string, { color: string; roughness: number }> = {
-  silver: { color: '#d9dce2', roughness: 0.16 },
-  gold: { color: '#e4b965', roughness: 0.2 },
-  graphite: { color: '#4d4f55', roughness: 0.28 }
+  silver: { color: '#FFFFFF', roughness: 0.16 },
+  gold: { color: '#D4AF37', roughness: 0.2 },
+  graphite: { color: '#201A30', roughness: 0.28 }
 };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -490,7 +491,9 @@ const buildEnvironment = (renderer: THREE.WebGLRenderer) => {
   panel(0.5, [0, -7, 1], [16, 6]);
   panel(0.9, [8, 0, -2], [4, 10]);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const target = pmrem.fromScene(scene, 0.035);
+  // The card is small on screen; a compact environment keeps the same studio
+  // reflections without the very costly default 256px GPU prefilter.
+  const target = pmrem.fromScene(scene, 0.035, 0.1, 100, { size: 64 });
   pmrem.dispose();
   geometry.dispose();
   materials.forEach(material => material.dispose());
@@ -886,7 +889,7 @@ const Lanyard = ({
   frontImage,
   backImage,
   imageFit = 'cover',
-  cardColor = '#ffffff',
+  cardColor = '#FFFFFF',
   orientation = 'portrait',
   finish = 'glossy',
   cornerRadius = 0.3,
@@ -895,7 +898,7 @@ const Lanyard = ({
   strapLength = 0.5,
   verticalOffset = 0,
   strapImage,
-  strapColor = '#111111',
+  strapColor = '#4A3B6A',
   strapWidth = 0.65,
   metal = 'silver',
   gravity = 1,
@@ -906,6 +909,7 @@ const Lanyard = ({
   maxFrameRate = 60,
   interactive = true,
   intro = true,
+  onReady,
   className = '',
   style
 }: LanyardProps) => {
@@ -953,6 +957,8 @@ const Lanyard = ({
     } catch {
       return undefined;
     }
+    // Shader diagnostics synchronously stall the GPU on first use; retain them in development.
+    renderer.debug.checkShaderErrors = process.env.NODE_ENV !== 'production';
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
@@ -1170,6 +1176,8 @@ const Lanyard = ({
           images.strap = strap;
           paintFaces();
           repaintStrap();
+          render();
+          onReady?.();
         });
       }
       const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;

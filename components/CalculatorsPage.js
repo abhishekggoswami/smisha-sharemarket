@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import SiteHeader from "./SiteHeader";
-import { SiteCTA, SiteFAQ, SiteFooter } from "./SharedSiteSections";
-import TextPressure from "./TextPressure";
-import Hero3DCalculator from "./Hero3DCalculator";
+import HeroAccent from './HeroAccent';
+import { SiteCTA, SiteFooter } from "./SharedSiteSections";
+import CourseFAQ from "./CourseFAQ";
+import CalculatorIcon from "./CalculatorIcon";
+import "./CalculatorsReview.css";
 
 const calculators = [
   {
@@ -420,6 +422,13 @@ const defaultValues = (calculator) =>
   );
 
 export default function CalculatorsPage() {
+  const [heroReady, setHeroReady] = useState(false);
+  useEffect(() => {
+    const reveal = () => setHeroReady(true);
+    if (window.__SMISHA_LOADER_COMPLETE__ || !document.querySelector('.smisha-loader')) reveal();
+    else window.addEventListener('smisha-loader-complete', reveal, { once: true });
+    return () => window.removeEventListener('smisha-loader-complete', reveal);
+  }, []);
   const [activeId, setActiveId] = useState("sip");
   const [values, setValues] = useState(defaultValues(calculators[0]));
   const [bundle, setBundle] = useState([]);
@@ -451,7 +460,7 @@ export default function CalculatorsPage() {
     if (!bundle.length) return;
     let logo = null;
     try {
-      const response = await fetch("/assets/smisha-academy-logo-transparent.png");
+      const response = await fetch("/assets/smisha-logo-light.png");
       const blob = await response.blob();
       logo = await new Promise((resolve) => {
         const reader = new FileReader();
@@ -476,46 +485,31 @@ export default function CalculatorsPage() {
         : inr(result.value);
 
   return (
-    <main className="course-shell calculators-shell">
-      <SiteHeader active="Calculators" demoHref="#contact" />
-      <section
-        className="course-hero calculators-hero shared-atmosphere-hero"
-        aria-labelledby="calculators-title"
-      >
-        <video
-          className="shared-hero-atmosphere"
-          src="/assets/courses/courses-hero-atmosphere.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        />
-        <div className="shared-hero-atmosphere-shade" aria-hidden="true" />
-        <div className="course-hero-ring ring-one" />
-        <div className="course-hero-ring ring-two" />
-        <div className="course-hero-grid" />
-        <div className="course-hero-content">
-          <p className="course-kicker">
-            <i className="fa-solid fa-calculator" /> Plan with clarity
-          </p>
-          <h1 id="calculators-title">
-            <TextPressure text="Every smart decision" />
-            <br />
-            <strong>
-              <TextPressure text="starts with the numbers." minWeight={700} />
-            </strong>
-          </h1>
-          <p className="course-hero-copy">
-            Practical calculators for your savings, investments, returns, loans
-            and long-term goals. Build a personal bundle as you go.
-          </p>
-          <a className="course-primary-button" href="#calculator-directory">
-            Explore calculators <i className="fa-solid fa-arrow-down" />
-          </a>
+    <main className="course-shell calculators-shell calculators-review-shell">
+      <SiteHeader active="Calculators" demoHref="#contact" referenceHome />
+      <section className="calc-reference-hero" aria-labelledby="calculators-title">
+        <HeroAccent />
+        <div className="calc-reference-copy">
+          <p className="calc-reference-kicker">FINANCIAL CALCULATORS</p>
+          <h1 id="calculators-title">Every smart decision<em>starts with the numbers.</em></h1>
+          <p>Practical calculators for your savings, investments, returns, loans and long-term goals. Build a personal bundle as you go.</p>
+          <a className="course-primary-button" href="#calculator-directory"><i className="fa-solid fa-calculator" aria-hidden="true" /> Explore calculators <i className="fa-solid fa-arrow-down" aria-hidden="true" /></a>
         </div>
-        <Hero3DCalculator />
+        <div className={`calc-reference-art${heroReady ? ' is-ready' : ''}`}>
+          <img className="calc-reference-photo" src="/assets/calculators-hero-photo.jpg" alt="Calculator, notebook, pen and ruler on a yellow desk" fetchPriority="high" decoding="async" />
+          <svg className="calc-reference-ribbon" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="calc-ribbon-gold" x1="0" y1="1" x2="1" y2="0">
+                <stop stopColor="#b68a35"/><stop offset=".32" stopColor="#f4db9c"/><stop offset=".56" stopColor="#fff4d5"/><stop offset=".8" stopColor="#c59a42"/><stop offset="1" stopColor="#f5dfab"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0H585C340 0 300 500 0 500Z" fill="url(#calc-ribbon-gold)"/>
+            <path d="M0 0H530C295 0 265 500 0 500Z" fill="#faf8f3"/>
+            <path d="M530 0C295 0 265 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
+          </svg>
+          <div className="calc-reference-overline"><span /> YOUR FINANCIAL TOOLKIT</div>
+          <div className="calc-reference-caption">Plan. Calculate. Understand.</div>
+        </div>
       </section>
       <section
         className="calculator-directory"
@@ -545,7 +539,7 @@ export default function CalculatorsPage() {
               onClick={() => chooseCalculator(calculator)}
             >
               <span>0{index + 1}</span>
-              <i className={`fa-solid ${calculator.icon}`} aria-hidden="true" />
+              <CalculatorIcon id={calculator.id} />
               <b>{calculator.title}</b>
               <small>{calculator.category}</small>
             </button>
@@ -614,7 +608,7 @@ export default function CalculatorsPage() {
           <div className="calculator-result">
             <div className="calculator-result-kicker">
               <span>YOUR ESTIMATE</span>
-              <i className={`fa-solid ${active.icon}`} />
+              <CalculatorIcon id={active.id} />
             </div>
             <p>{result.label}</p>
             <strong>{displayValue}</strong>
@@ -690,7 +684,7 @@ export default function CalculatorsPage() {
           </div>
         ) : (
           <div className="bundle-empty">
-            <i className="fa-solid fa-layer-group" />
+            <CalculatorIcon id="bundle" />
             <div>
               <h3>Your bundle starts here.</h3>
               <p>
@@ -706,7 +700,7 @@ export default function CalculatorsPage() {
         <br />
         <strong>clearer financial learning.</strong>
       </SiteCTA>
-      <SiteFAQ />
+      <CourseFAQ course={{ slug: "calculators", title: "the calculators" }} />
       <SiteFooter />
     </main>
   );

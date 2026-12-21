@@ -2,10 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import SiteHeader from "./SiteHeader";
-import { SiteFAQ, SiteFooter } from "./SharedSiteSections";
+import HeroAccent from './HeroAccent';
+import { SiteFooter } from "./SharedSiteSections";
+import CourseFAQ from "./CourseFAQ";
+import UiArrow from "./UiArrow";
+import CourseMetaIcon from "./CourseMetaIcon";
 import { pastWorkshops, upcomingWorkshops } from "../lib/workshops";
-import TextPressure from "./TextPressure";
 import "./workshops.css";
+import "./WorkshopsReview.css";
 
 const tabs = [
   ["upcoming", "Upcoming workshops", "calendar-days"],
@@ -299,7 +303,7 @@ function EnquiryForm({ kind = "host", event, onRegistered }) {
             : kind === "register"
               ? "Confirm registration"
               : "Keep me updated"}{" "}
-        {arrow}
+        <UiArrow className="ws-request-arrow" />
       </button>
       <p className="ws-form-note">
         {host
@@ -313,6 +317,13 @@ function EnquiryForm({ kind = "host", event, onRegistered }) {
 }
 
 export default function WorkshopsPage() {
+  const [heroReady, setHeroReady] = useState(false);
+  useEffect(() => {
+    const reveal = () => setHeroReady(true);
+    if (window.__SMISHA_LOADER_COMPLETE__ || !document.querySelector('.smisha-loader')) reveal();
+    else window.addEventListener('smisha-loader-complete', reveal, { once: true });
+    return () => window.removeEventListener('smisha-loader-complete', reveal);
+  }, []);
   const [tab, setTab] = useState("upcoming");
   const [gallery, setGallery] = useState("Photos");
   const [pastId, setPastId] = useState(pastWorkshops[0]?.id);
@@ -364,71 +375,33 @@ export default function WorkshopsPage() {
     setRegistration(null);
   }
   return (
-    <main className="course-shell ws-shell">
-      <SiteHeader active="Workshops" />
-      <section className="course-hero ws-hero shared-atmosphere-hero">
-        <video
-          className="shared-hero-atmosphere"
-          src="/assets/courses/courses-hero-atmosphere.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        />
-        <div className="shared-hero-atmosphere-shade" aria-hidden="true" />
-        <div className="course-hero-ring ring-one" />
-        <div className="course-hero-ring ring-two" />
-        <div className="course-hero-grid" />
-        <div className="course-hero-content">
-          <p className="course-kicker">LEARN TOGETHER. GROW TOGETHER.</p>
-          <h1>
-            <TextPressure text="Beyond the charts." />
-            <br />
-            <strong>
-              <TextPressure text="Into the real world." minWeight={700} />
-            </strong>
-          </h1>
-          <p className="course-hero-copy">
-            Fresh perspectives. Practical market knowledge. A room full of
-            possibilities. Experience learning, the Smisha way.
-          </p>
-          <div className="course-hero-actions">
-            <button
-              className="course-primary-button"
-              onClick={() => selectTab("upcoming", true)}
-            >
-              Explore workshops <i className="fa-solid fa-arrow-down" />
-            </button>
-            <button
-              className="course-text-link ws-hero-link"
-              onClick={() => selectTab("host", true)}
-            >
-              Bring Smisha to your team {arrow}
-            </button>
+    <main className="course-shell ws-shell workshops-review-shell">
+      <SiteHeader active="Workshops" referenceHome />
+      <section className="ws-reference-hero" aria-labelledby="workshops-title">
+        <HeroAccent />
+        <div className={`ws-reference-art${heroReady ? ' is-ready' : ''}`}>
+          <img src={pastWorkshops[0].photos[2].src} alt={pastWorkshops[0].photos[2].alt} fetchPriority="high" />
+          <svg className="ws-reference-ribbon" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="workshop-ribbon-gold" x1="0" y1="1" x2="1" y2="0">
+                <stop stopColor="#b68a35"/><stop offset=".32" stopColor="#f4db9c"/><stop offset=".56" stopColor="#fff4d5"/><stop offset=".8" stopColor="#c59a42"/><stop offset="1" stopColor="#f5dfab"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0H585C340 0 300 500 0 500Z" fill="url(#workshop-ribbon-gold)"/>
+            <path d="M0 0H530C295 0 265 500 0 500Z" fill="#faf8f3"/>
+            <path d="M530 0C295 0 265 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
+          </svg>
+          <div className="ws-reference-caption"><span>THE SMISHA EXPERIENCE</span><strong>Learning beyond the classroom.</strong><small>IIEBM · July 2025</small></div>
+        </div>
+        <div className="ws-reference-copy">
+          <p className="ws-reference-kicker">OUR WORKSHOPS</p>
+          <h1 id="workshops-title">Beyond the charts.<em>Into the real world.</em></h1>
+          <p>Fresh perspectives. Practical market knowledge. A room full of possibilities. Experience learning, the Smisha way.</p>
+          <div className="ws-reference-actions">
+            <button className="course-primary-button" onClick={() => selectTab("upcoming", true)}><i className="fa-regular fa-calendar-days" aria-hidden="true" /> Explore workshops <i className="fa-solid fa-arrow-down" aria-hidden="true" /></button>
+            <button className="ws-reference-host" onClick={() => selectTab("host", true)}>Bring Smisha to your team {arrow}</button>
           </div>
         </div>
-        <aside className="ws-hero-photo">
-          <img
-            src={pastWorkshops[0].photos[1].src}
-            alt={pastWorkshops[0].photos[1].alt}
-          />
-          <div>
-            <span>
-              <i className="fa-solid fa-circle" /> THE SMISHA EXPERIENCE
-            </span>
-            <p>
-              Real conversations.
-              <br />
-              <b>Lasting knowledge.</b>
-            </p>
-          </div>
-          <small>
-            IIEBM · July 2025{" "}
-            <i className="fa-solid fa-arrow-up-right-from-square" />
-          </small>
-        </aside>
       </section>
       <div className="ws-body" ref={panel}>
         <div className="ws-backdrop" aria-hidden="true">
@@ -470,7 +443,7 @@ export default function WorkshopsPage() {
                 }
               }}
             >
-              <i className={`fa-regular fa-${icon}`} aria-hidden="true" />
+              <CourseMetaIcon kind={["modules", "classes", "level"][index]} />
               <span>{label}</span>
               <small>0{index + 1}</small>
             </button>
@@ -513,7 +486,7 @@ export default function WorkshopsPage() {
                           <h3>{event.title}</h3>
                           <p className="ws-event-description">{event.description}</p>
                           <div className="ws-event-facts"><span><i className="fa-regular fa-calendar" aria-hidden="true"/>{event.startsAt ? new Date(event.startsAt).toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})+" IST" : "Date to be announced"}</span><span><i className="fa-solid fa-globe" aria-hidden="true"/>{event.location}</span></div>
-                          {event.highlights && <div className="ws-event-topics">{event.highlights.map(topic=><div key={topic.title}><i className={"fa-solid fa-"+topic.icon} aria-hidden="true"/><h4>{topic.title}</h4><p>{topic.copy}</p></div>)}</div>}
+                          {event.highlights && <div className="ws-event-topics">{event.highlights.map((topic,index)=><div key={topic.title}><CourseMetaIcon kind={["level", "modules", "classes"][index % 3]} /><h4>{topic.title}</h4><p>{topic.copy}</p></div>)}</div>}
                           {event.startsAt && <Countdown date={event.startsAt}/>}
                           {event.status !== "planned" && <p>{availability[event.id] === undefined ? "Checking seat availability…" : availability[event.id]+" of "+event.capacity+" seats available"}</p>}
                           <div className="ws-event-actions"><button className="course-primary-button" disabled={event.status !== "planned" && !availability[event.id]} onClick={()=>setRegistration(event)}>{event.status === "planned" ? "Notify me when dates open" : availability[event.id] === 0 ? "Fully booked" : "Register now"} {arrow}</button><small>{event.status === "planned" ? "Register your interest. Date, fees and joining details will be announced once confirmed." : "Reserve your place in this workshop."}</small></div>
@@ -822,7 +795,12 @@ export default function WorkshopsPage() {
           )}
         </section>
       </div>
-      <SiteFAQ />
+      <section className="course-cta ws-workshop-cta" aria-labelledby="workshop-cta-title">
+        <p>READY TO LEARN TOGETHER?</p>
+        <h2 id="workshop-cta-title"><span>Bring market learning</span><br /><strong>to life with Smisha.</strong></h2>
+        <a href="/contact">Enquire About Workshops {arrow}</a>
+      </section>
+      <CourseFAQ course={{ slug: "workshops", title: "Smisha workshops" }} />
       <SiteFooter />
       <dialog
         ref={dialog}

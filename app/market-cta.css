@@ -1,0 +1,681 @@
+/* Illustrated homepage conversation CTA. Each side owns one artwork layer. */
+.landing-page .cta-faq-background .final-demo-cta {
+  --cta-art-height: clamp(170px, 23vw, 335px);
+  --cta-circle-size: clamp(118px, 19vw, 275px);
+  background: #fff !important;
+  isolation: isolate;
+  min-height: clamp(495px, 40vw, 640px);
+  overflow: hidden;
+  padding: clamp(66px, 6.1vw, 105px) 24px calc(var(--cta-art-height) * .74);
+  position: relative;
+}
+.landing-page .final-demo-content-slot {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.landing-page .final-demo-card {
+  margin: 0 auto;
+  max-width: min(690px, 100%);
+  text-align: center;
+}
+.landing-page .final-demo-card h2 { margin-top: 0; }
+.landing-page .final-demo-card .final-demo-copy { max-width: 48ch; }
+.landing-page .final-demo-art {
+  bottom: 0;
+  height: var(--cta-art-height);
+  inset-inline: 0;
+  margin-inline: auto;
+  max-width: 1560px;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.landing-page .final-demo-art-circle {
+  background: #f7cf4e;
+  border-radius: 50%;
+  bottom: 16%;
+  height: var(--cta-circle-size);
+  position: absolute;
+  width: var(--cta-circle-size);
+}
+.landing-page .final-demo-art-circle-left {
+  left: max(-20px, calc(2vw - 26px));
+  --cta-drift-x: 13px;
+  --cta-drift-y: -15px;
+}
+.landing-page .final-demo-art-circle-right {
+  right: max(-20px, calc(2vw - 26px));
+  --cta-drift-x: -14px;
+  --cta-drift-y: -11px;
+}
+.landing-page .final-demo-art-group {
+  bottom: -3px;
+  display: block;
+  height: auto;
+  max-height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom;
+  position: absolute;
+  width: min(27%, var(--cta-art-height));
+}
+.landing-page .final-demo-art-left { left: clamp(4px, 1.15vw, 20px); }
+.landing-page .final-demo-art-right { right: clamp(4px, 1.15vw, 20px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-page .final-demo-art-circle { animation: smisha-cta-circle-drift 8s ease-in-out infinite alternate; }
+  .landing-page .final-demo-art-circle-right { animation-duration: 9s; animation-delay: -3s; }
+}
+@keyframes smisha-cta-circle-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(var(--cta-drift-x), var(--cta-drift-y), 0) scale(1.05); }
+}
+
+@media (max-width: 1150px) {
+  .landing-page .cta-faq-background .final-demo-cta {
+    padding-bottom: calc(var(--cta-art-height) + 30px);
+  }
+}
+@media (max-width: 700px) {
+  .landing-page .cta-faq-background .final-demo-cta {
+    --cta-art-height: clamp(135px, 42vw, 218px);
+    --cta-circle-size: clamp(98px, 31vw, 153px);
+    min-height: 0;
+    padding: 57px 20px calc(var(--cta-art-height) + 26px);
+  }
+  .landing-page .final-demo-art-group { width: min(44%, var(--cta-art-height)); }
+  .landing-page .final-demo-art-circle-left { left: -13px; --cta-drift-x: 7px; --cta-drift-y: -9px; }
+  .landing-page .final-demo-art-circle-right { right: -13px; --cta-drift-x: -7px; --cta-drift-y: -8px; }
+}
+
+/* Shared editorial heading font from the homepage hero. */
+body :is(h1,h2,h3){font-family:'Playfair Display',Georgia,serif!important}
+body :is(h1,h2,h3) :is(strong,span,em){font-family:inherit!important}
+body :is(h1,h2,h3) em{font-style:italic}
+body .course-hero-board strong,body .course-hero-board strong *{font-family:inherit!important}
+.course-detail-shell .course-testimonials{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box;padding-inline:max(5vw,24px)!important;background:linear-gradient(120deg,#0b3d3a 0%,#155a4e 48%,#21775a 100%)!important}
+.course-detail-shell .testimonial-heading,.course-detail-shell .testimonial-track{max-width:1600px;margin-inline:auto}
+.course-detail-shell .testimonial-heading h2{font-family:'Playfair Display',Georgia,serif!important}
+.course-detail-shell .curriculum-outcome-mark{background:none!important;box-shadow:none!important}
+.course-detail-shell .outcome-animated-icon{width:54px;height:54px;stroke:#e3bd40;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;animation:outcome-float 3s ease-in-out infinite}
+.course-detail-shell .outcome-icon-check{stroke-dasharray:20;stroke-dashoffset:20;animation:outcome-check 3s ease-in-out infinite}
+@keyframes outcome-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes outcome-check{0%,15%{stroke-dashoffset:20}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:20}}
+@media(prefers-reduced-motion:reduce){.course-detail-shell .outcome-animated-icon,.course-detail-shell .outcome-icon-check{animation:none}.course-detail-shell .outcome-icon-check{stroke-dashoffset:0}}
+/* Numbered FAQ sheet, preserving the functional disclosure controls. */
+.landing-page .faq-layout .faq-list{counter-reset:faq-paper;transform:rotate(-1deg);background:#faf9f3!important;border-radius:2px;padding:30px 38px 50px;box-shadow:-13px 12px 0 #0c4b3e,0 18px 32px rgba(13,55,45,.18)}
+.landing-page .faq-layout .faq-list:before{content:'';position:absolute;width:13px;height:42px;right:24px;top:-20px;border:2px solid #165848;border-radius:10px;transform:rotate(19deg);background:#faf9f3}
+.landing-page .faq-layout .faq-item{counter-increment:faq-paper;background:transparent!important}
+.landing-page .faq-layout .faq-item summary{position:relative;display:flex;align-items:center;min-height:83px;gap:20px;padding:15px 42px 15px 0;color:#113e33;font-family:'Plus Jakarta Sans',sans-serif!important;font-size:16px;font-weight:700}
+.landing-page .faq-layout .faq-item summary:before{content:counter(faq-paper,decimal-leading-zero);font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(30px,3vw,48px);font-weight:800;color:#a7b4ac;border-right:1px solid #c5ccc5;padding-right:18px;line-height:1}
+.landing-page .faq-layout .faq-item summary:after{content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;border:1px solid #7a9a8a;border-radius:50%;color:#155747;font-size:18px;background:transparent}
+.landing-page .faq-layout .faq-item[open] summary:after{content:'−'}
+.landing-page .faq-layout .faq-item>p{padding:0 48px 20px 78px;color:#405e52}
+.landing-page .faq-paper-note{position:relative;display:inline-block;max-width:90%;margin:15px 0 -72px 30px;padding:10px 18px;background:#e8bd3e;color:#103d33;font:700 15px/1.35 'Plus Jakarta Sans',sans-serif;transform:rotate(-2deg);box-shadow:0 7px 14px #0002}
+@media(max-width:640px){.landing-page .faq-layout .faq-list{padding:20px 18px 38px}.landing-page .faq-layout .faq-item summary{font-size:14px;gap:12px}.landing-page .faq-layout .faq-item summary:before{font-size:30px;padding-right:10px}.landing-page .faq-layout .faq-item>p{padding-left:50px}.landing-page .faq-paper-note{margin-left:10px}}
+
+/* Use the actual homepage hero serif, including headings with page-specific rules. */
+html body :is(h1,h2,h3):not(#smisha-heading-exception),html body :is(h1,h2,h3):not(#smisha-heading-exception) :is(span,strong,em){font-family:Georgia,'Noto Serif','Times New Roman',serif!important}
+
+html body :is(h1,h2,h3):not(#smisha-heading-exception):not(#smisha-heading-exception-2),html body :is(h1,h2,h3):not(#smisha-heading-exception):not(#smisha-heading-exception-2) :is(span,strong,em){font-family:Georgia,'Noto Serif','Times New Roman',serif!important}
+
+/* Keep the FAQ readable even if its scroll-reveal observer has not fired. */
+.landing-page .faq-layout .faq-item{opacity:1!important;visibility:visible!important;transform:none!important}
+
+/* Match the deep teal-to-green gradient used by the enrollment section. */
+.course-detail-shell .course-testimonials{background:linear-gradient(110deg,#2b746c 0%,#124e4a 40%,#082f30 72%,#062727 100%)!important}
+
+/* Homepage-style student stories on the course page. */
+.course-detail-shell .course-feedback-subtitle{color:#fff!important;opacity:.92;font:500 clamp(16px,1.2vw,20px)/1.55 'Plus Jakarta Sans',sans-serif;margin:15px 0 0;max-width:780px}
+.course-detail-shell .testimonial-track{display:flex!important;justify-content:flex-start!important;gap:clamp(24px,3vw,52px);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;background:transparent!important;padding:12px 3px 24px}
+.course-detail-shell .testimonial-track::-webkit-scrollbar{display:none}
+.course-detail-shell .course-story-card{flex:0 0 min(92%,1250px);scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(30px,4vw,70px);padding:clamp(24px,3vw,50px);border-radius:32px;background:#fff;color:#172b28;box-shadow:0 16px 36px rgba(0,24,21,.16)}
+.course-detail-shell .course-story-image{position:relative;display:block;overflow:hidden;min-width:0;aspect-ratio:1/1;border-radius:24px;background:#e7e0d6}
+.course-detail-shell .course-story-portrait{width:100%;height:100%;object-fit:cover;display:block}
+.course-detail-shell .course-story-logo{position:absolute;top:20px;right:20px;width:80px;height:auto}
+.course-detail-shell .course-story-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:78px;height:56px;display:grid;place-items:center;background:#ed0000;color:#fff;border-radius:14px;font-size:23px;box-shadow:0 5px 15px #0003}
+.course-detail-shell .course-story-body{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding-block:12px}
+.course-detail-shell .course-story-label{color:#596662;font:800 13px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em}
+.course-detail-shell .course-story-body blockquote{position:relative;margin:28px 0 24px;color:#596460;font:400 clamp(26px,2.4vw,40px)/1.28 'Plus Jakarta Sans',sans-serif;letter-spacing:-.04em}
+.course-detail-shell .course-story-body blockquote:before{content:'“';color:#d4af37;font-family:Georgia,serif;font-weight:700}
+.course-detail-shell .course-story-link{color:#16645e;font-weight:800;text-decoration:none}
+.course-detail-shell .course-story-link span{display:inline-grid;place-items:center;border:1px solid #8eaca6;border-radius:50%;width:23px;height:23px;margin-left:8px}
+.course-detail-shell .course-story-person{display:flex;width:100%;justify-content:space-between;align-items:end;gap:20px;border-top:1px solid #dbe1de;margin-top:auto;padding-top:25px}
+.course-detail-shell .course-story-person strong,.course-detail-shell .course-story-person span{display:block}
+.course-detail-shell .course-story-person em{font:italic 38px 'Pinyon Script',cursive;color:#1c2623}
+.course-detail-shell .course-story-image:focus-visible,.course-detail-shell .course-story-link:focus-visible{outline:3px solid #dfb73b;outline-offset:4px}
+@media(max-width:700px){.course-detail-shell .course-story-card{flex-basis:90%;grid-template-columns:1fr;gap:20px;padding:20px;border-radius:23px}.course-detail-shell .course-story-image{aspect-ratio:4/3}.course-detail-shell .course-story-body blockquote{margin:18px 0;font-size:23px}.course-detail-shell .course-story-person{margin-top:25px}.course-detail-shell .course-feedback-subtitle{font-size:16px}}
+
+/* Compact course feedback cards. */
+@media (min-width:701px){
+  .course-detail-shell .course-story-card{flex-basis:min(78%,950px);gap:clamp(24px,3vw,48px);padding:clamp(22px,2.3vw,34px);border-radius:26px}
+  .course-detail-shell .course-story-image{aspect-ratio:1.1/1}
+  .course-detail-shell .course-story-body blockquote{font-size:clamp(23px,1.8vw,32px);margin:20px 0}
+}
+
+/* Shared footer: one layout across the academy. */
+.smisha-global-footer{background:linear-gradient(112deg,#2d746a 0%,#17574f 45%,#082f2e 100%)!important;color:#fff;position:relative;width:100%;font-family:'Plus Jakarta Sans',sans-serif}
+.smisha-footer-inner{max-width:1720px;padding:0 clamp(24px,5vw,90px);margin:auto}
+.smisha-footer-top{min-height:105px;display:flex;align-items:center;justify-content:space-between;gap:30px;border-bottom:1px solid rgba(255,255,255,.27)}
+.smisha-footer-brand{display:block;flex:none}
+.smisha-footer-brand img{display:block;width:clamp(100px,9vw,145px);height:75px;object-fit:contain}
+.smisha-footer-top nav{display:flex;justify-content:flex-end;gap:clamp(15px,2vw,32px);flex-wrap:wrap}
+.smisha-global-footer a{color:inherit;text-decoration:none}
+.smisha-footer-top nav a{font-size:13px;font-weight:700}
+.smisha-global-footer a:hover{text-decoration:underline;text-underline-offset:5px}
+.smisha-global-footer a:focus-visible{outline:3px solid #e7c148;outline-offset:5px}
+.smisha-footer-invite{padding:clamp(38px,4.5vw,72px) 0;border-bottom:1px solid rgba(255,255,255,.27)}
+.smisha-footer-invite p{margin:0 0 20px;color:#eef8f5;font-size:13px;font-weight:750;letter-spacing:.1em}
+.smisha-footer-invite>a{display:inline-flex;align-items:center;gap:18px;color:#edc54a;font:700 clamp(42px,5.5vw,88px)/1.05 Georgia,serif}
+.smisha-footer-invite>a span{font:400 .7em 'Plus Jakarta Sans',sans-serif}
+.smisha-footer-columns{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:clamp(30px,5vw,90px);padding:48px 0 60px}
+.smisha-footer-columns h2{color:#fff!important;font:700 clamp(24px,2vw,30px)/1.2 Georgia,serif!important;margin:0 0 21px}
+.smisha-footer-about p{max-width:310px;color:#e3efea;line-height:1.7;margin:0 0 24px}
+.smisha-footer-columns nav a,.smisha-footer-contact a{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.2);padding:11px 0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.smisha-footer-social{display:flex;gap:12px}
+.smisha-footer-social a{display:grid;place-items:center;width:37px;height:37px;border:1px solid rgba(255,255,255,.5);border-radius:50%}
+.smisha-footer-bottom{border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:24px 0;font-size:12px;color:#e4f0eb}
+.smisha-footer-bottom p{margin:0}.smisha-footer-bottom div{display:flex;flex-wrap:wrap;gap:22px}
+@media(max-width:800px){.smisha-footer-top{padding:18px 0;align-items:flex-start}.smisha-footer-top nav{gap:12px 18px}.smisha-footer-columns{grid-template-columns:1fr 1fr}.smisha-footer-about{grid-column:1/-1}}
+@media(max-width:500px){.smisha-footer-top{display:block}.smisha-footer-top nav{justify-content:flex-start;margin-top:15px}.smisha-footer-columns{grid-template-columns:1fr}.smisha-footer-about{grid-column:auto}.smisha-footer-invite>a{font-size:42px}}
+/* FAQ answers stay visible once their question is expanded. */
+.landing-page .faq-layout .faq-item[open]>p{display:block!important;visibility:visible!important;opacity:1!important;max-height:none!important;height:auto!important;overflow:visible!important;color:#36584d!important;margin:0!important}
+.landing-page .faq-layout .faq-item summary{justify-content:flex-start!important;text-align:left!important}
+.landing-page .faq-layout .faq-item summary:before{flex:0 0 auto}
+.landing-page .faq-layout .faq-item summary:after{flex:0 0 auto}
+
+.smisha-footer-brand img{width:clamp(125px,10vw,165px);height:90px}
+
+/* Footer invite and logo placement. */
+.smisha-footer-invite{padding-top:clamp(50px,6vw,90px)}
+.smisha-footer-invite>a{position:relative;font-weight:400!important;background:linear-gradient(100deg,#f8df77,#c99a20 60%,#ffe48a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none!important}
+.smisha-footer-invite>a:after{content:"";position:absolute;bottom:-8px;left:0;width:100%;height:2px;background:linear-gradient(90deg,#f8df77,#c99a20,#ffe48a);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.smisha-footer-invite>a:hover:after,.smisha-footer-invite>a:focus-visible:after{transform:scaleX(1)}
+.smisha-footer-about .smisha-footer-brand{display:block;width:max-content;margin:-10px 0 20px}
+.smisha-footer-about .smisha-footer-brand img{width:155px;height:105px;object-fit:contain;object-position:left center}
+/* FAQ paper, partial green backing and annotation details. */
+.landing-page .faq-layout .faq-list{z-index:0;isolation:isolate;box-shadow:0 18px 32px rgba(13,55,45,.16)!important}
+.landing-page .faq-layout .faq-list:after{content:"";position:absolute;z-index:-1;left:-16px;top:5px;width:92%;height:68%;background:#104e40;transform:rotate(2deg);pointer-events:none}
+.landing-page .faq-layout .faq-item summary:after{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;box-sizing:border-box;line-height:1!important;text-align:center;font-family:Arial,sans-serif!important;font-size:18px!important;font-weight:400!important}
+.landing-page .faq-paper-note{width:max-content!important;max-width:min(78%,360px)!important;margin:12px 0 -73px 32px!important;padding:10px 16px!important;background:#f5bc32!important;color:#103d33!important;white-space:normal}
+/* These strokes are SVG, so phones cannot substitute an emoji glyph. */
+.landing-page .faq-paper-doodle {
+  display:inline-grid; grid-template-columns:clamp(23px,4vw,36px) minmax(0,max-content) clamp(18px,3.6vw,28px);
+  align-items:center; gap:6px; max-width:calc(100% + 13px); margin:14px 0 -68px -13px;
+  position:relative; z-index:1;
+}
+.landing-page .faq-paper-doodle > .faq-paper-note { min-width:0; width:auto!important; max-width:100%!important; margin:0!important; box-sizing:border-box; }
+.landing-page .faq-paper-doodle > :is(.faq-paper-arrow,.faq-paper-rays) { display:block; width:100%; height:auto; color:#13584b; }
+.landing-page .faq-paper-arrow { transform:rotate(16deg); }
+.landing-page .faq-paper-rays { transform:rotate(-18deg); }
+.landing-page .faq-small-arrow { width:1em; height:1em; flex:0 0 auto; vertical-align:-.12em; }
+@media(max-width:600px) {
+ .landing-page .faq-paper-doodle { gap:5px; }
+ .landing-page .faq-paper-doodle > .faq-paper-note { padding:9px 11px!important; }
+}
+@media(prefers-reduced-motion:reduce){.smisha-footer-invite>a:after{transition:none}}
+
+/* Only the exposed edge of the dark backing should show behind the paper. */
+.landing-page .faq-layout .faq-list:after{clip-path:polygon(0 0,100% 0,100% 4%,3% 4%,3% 100%,0 100%)}
+
+/* Match footer to the homepage bull hero's emerald stage. */
+.smisha-global-footer{background:radial-gradient(ellipse at 64% 80%,#529a70 0%,#206a4c 27%,#1b5e5e 61%,#0d3c2e 100%)!important}
+/* Homepage section headings share the hero's responsive type scale. */
+.landing-page .page-shell :is(#why-choose-title,#services-title,#academy-gallery-title,#credibility-title,#stories-title,#india-testimonials-title,#faq-title,#home-location-title,#final-demo-title,#market-growth-title):not(#heading-scale-exception):not(#heading-scale-exception-2){font-size:clamp(36px,4.05vw,72px)!important;line-height:1.09!important;font-weight:700!important;letter-spacing:-.05em!important}
+.landing-page .faq-heading>div>p:not(.section-kicker){font-size:clamp(15px,1.52vw,23px)!important;line-height:1.55!important}
+.landing-page .faq-section{background:#fff!important;background-image:none!important}
+.landing-page .faq-section:before,.landing-page .faq-section:after{background:none!important;content:none!important}
+.landing-page .faq-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,5vw,80px);align-items:start}
+.landing-page .faq-left-column{min-width:0}
+.landing-page .faq-layout .faq-list{margin-bottom:60px}
+.landing-page .faq-layout .faq-item summary .faq-question-text{display:block;max-width:27ch;line-height:1.3;font-family:'Plus Jakarta Sans',sans-serif!important}
+.landing-page .faq-enhanced .faq-layout .faq-item[open]>p{display:none!important}
+.landing-page .faq-answer-panel{background:#f6f7f2;border:1px solid #dbe5dc;border-radius:18px;padding:clamp(26px,3vw,45px);color:#103d33;min-height:220px}
+.landing-page .faq-answer-kicker{font:800 12px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:#9d7819}
+.landing-page .faq-answer-title{font-size:clamp(25px,2vw,34px);line-height:1.2;margin:16px 0;color:#103d33}
+.landing-page .faq-answer-copy{font-size:clamp(16px,1.1vw,19px);line-height:1.7;color:#36584d}
+.landing-page .faq-left-column .faq-ask-card{margin-top:30px;background:transparent;border:0;border-radius:0;padding:20px 0;max-width:640px}
+.landing-page .faq-left-column .faq-ask-card>p{display:none}
+.landing-page .faq-left-column .faq-ask-form label{margin-top:12px}
+.landing-page .faq-paper-note{background:#ffbc30!important;width:max-content!important;max-width:min(75%,340px)!important;color:#103d33!important;font-size:clamp(13px,.95vw,17px)!important;line-height:1.25!important}
+@media(max-width:800px){.landing-page .faq-layout{grid-template-columns:1fr;gap:20px}.landing-page .faq-answer-panel{grid-row:2;min-height:0}.landing-page .faq-layout .faq-item summary .faq-question-text{max-width:22ch}}
+
+/* Exact desktop hero stage colour stops and heading scale. */
+.smisha-global-footer{background:radial-gradient(ellipse at 64% 86%,#56946a 0%,#216a47 35%,#1b5e5e 71%,#124431 100%)!important}
+.landing-page .faq-layout .faq-item summary .faq-question-text{max-width:20ch}
+@media(min-width:1151px){.landing-page .page-shell :is(#why-choose-title,#services-title,#academy-gallery-title,#credibility-title,#stories-title,#india-testimonials-title,#faq-title,#home-location-title,#final-demo-title,#market-growth-title):not(#heading-scale-exception):not(#heading-scale-exception-2){font-size:clamp(36px,3.8vw,68px)!important;line-height:1.12!important;letter-spacing:-.025em!important}}
+@media(max-width:450px){.landing-page .page-shell :is(#why-choose-title,#services-title,#academy-gallery-title,#credibility-title,#stories-title,#india-testimonials-title,#faq-title,#home-location-title,#final-demo-title,#market-growth-title):not(#heading-scale-exception):not(#heading-scale-exception-2){font-size:clamp(30px,8.4vw,40px)!important;line-height:1.16!important;letter-spacing:-.025em!important}}
+
+/* One responsive scale for section titles and their supporting copy. */
+:where(main,.landing-page .page-shell) :is(h1,h2):not(.course-detail-accessible-title):not(footer *):not(#global-size-one):not(#global-size-two):not(#global-size-three),.landing-page .faq-answer-title:not(#global-size-one):not(#global-size-two):not(#global-size-three){font-size:clamp(36px,4.05vw,72px)!important;line-height:1.12!important;letter-spacing:-.025em!important}
+:where(main,.landing-page .page-shell) :is(h1,h2):not(footer *) + p:not(.section-label):not(#subtitle-size-one):not(#subtitle-size-two),:where(main,.landing-page .page-shell) header>p:not(.section-label):not(.section-kicker):not([class*="kicker"]):not(#subtitle-size-one):not(#subtitle-size-two),.landing-page :is(.faq-answer-copy,.faq-heading>div>p:not(.section-kicker),.final-demo-copy):not(#subtitle-size-one):not(#subtitle-size-two){font-size:clamp(15px,1.52vw,23px)!important;line-height:1.55!important}
+@media(min-width:1151px){:where(main,.landing-page .page-shell) :is(h1,h2):not(.course-detail-accessible-title):not(footer *):not(#global-size-one):not(#global-size-two):not(#global-size-three),.landing-page .faq-answer-title:not(#global-size-one):not(#global-size-two):not(#global-size-three){font-size:clamp(36px,3.8vw,68px)!important}}
+@media(max-width:450px){:where(main,.landing-page .page-shell) :is(h1,h2):not(.course-detail-accessible-title):not(footer *):not(#global-size-one):not(#global-size-two):not(#global-size-three),.landing-page .faq-answer-title:not(#global-size-one):not(#global-size-two):not(#global-size-three){font-size:clamp(30px,8.4vw,40px)!important;line-height:1.16!important}}
+/* CTA uses the same gentle, vertically faded moving square grid. */
+.landing-page .cta-faq-background .final-demo-cta:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(18,91,70,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(18,91,70,.12) 1px,transparent 1px);background-size:48px 48px;background-repeat:repeat;mask-image:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(0,0,0,.16) 15%,rgba(0,0,0,.85) 48%,rgba(0,0,0,.85) 65%,rgba(0,0,0,.1));-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(0,0,0,.16) 15%,rgba(0,0,0,.85) 48%,rgba(0,0,0,.85) 65%,rgba(0,0,0,.1));animation:course-grid-drift 20s linear infinite}
+.landing-page .final-demo-art{z-index:1}
+/* A single accessible link with decorative, continuous outline lettering. */
+.smisha-footer-invite .smisha-footer-connect{display:block;width:100%;overflow:hidden;background:none!important;-webkit-text-fill-color:initial!important;text-decoration:none!important}
+.smisha-footer-invite .smisha-footer-connect:after{display:none}
+.smisha-footer-marquee{display:flex;width:max-content;font:400 clamp(42px,5.5vw,88px)/1.15 Georgia,serif;white-space:nowrap;animation:footer-connect-scroll 30s linear infinite}
+.smisha-footer-marquee>span{flex:none;font:inherit!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:1.4px #f0c950}
+.smisha-footer-connect:hover .smisha-footer-marquee,.smisha-footer-connect:focus-visible .smisha-footer-marquee{animation-play-state:paused}
+@keyframes footer-connect-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.landing-page .cta-faq-background .final-demo-cta:before,.smisha-footer-marquee{animation:none}}
+
+.smisha-footer-invite .smisha-footer-marquee{font:400 clamp(42px,5.5vw,88px)/1.15 Georgia,serif!important}
+
+/* Softly faded moving grid behind the homepage FAQ. */
+.landing-page .faq-section{position:relative;isolation:isolate;overflow:hidden}
+.landing-page .faq-section:before{content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(18,91,70,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(18,91,70,.12) 1px,transparent 1px)!important;background-size:48px 48px!important;background-repeat:repeat!important;mask-image:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(0,0,0,.16) 15%,rgba(0,0,0,.85) 48%,rgba(0,0,0,.85) 65%,rgba(0,0,0,.1));-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(0,0,0,.16) 15%,rgba(0,0,0,.85) 48%,rgba(0,0,0,.85) 65%,rgba(0,0,0,.1));animation:course-grid-drift 20s linear infinite}
+@media(prefers-reduced-motion:reduce){.landing-page .faq-section:before{animation:none}}
+
+/* Section-only grid behind the homepage learner-story carousel. */
+.landing-page .stories-section{position:relative;isolation:isolate}
+.landing-page .stories-section-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(18,91,70,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(18,91,70,.12) 1px,transparent 1px);background-size:48px 48px;background-repeat:repeat;mask-image:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(0,0,0,.16) 15%,rgba(0,0,0,.85) 48%,rgba(0,0,0,.85) 65%,rgba(0,0,0,.1));-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(0,0,0,.16) 15%,rgba(0,0,0,.85) 48%,rgba(0,0,0,.85) 65%,rgba(0,0,0,.1));animation:course-grid-drift 20s linear infinite}
+@media(prefers-reduced-motion:reduce){.landing-page .stories-section-grid{animation:none}}
+
+/* Handwritten answer on a taped paper note, shared by home and course FAQs. */
+.landing-page .faq-layout .faq-answer-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  margin-top: 18px;
+  padding: clamp(38px, 3.7vw, 58px);
+  background: linear-gradient(145deg, #fff4c4 0%, #f8e5a4 100%) !important;
+  border: 1px solid rgba(169, 139, 69, .2);
+  border-radius: 2px;
+  box-shadow: 0 16px 20px rgba(75, 61, 35, .17), 0 34px 30px -23px rgba(59, 48, 30, .45), 0 3px 5px rgba(65, 48, 21, .1);
+}
+.landing-page .faq-layout .faq-answer-panel::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -18px;
+  left: 50%;
+  width: clamp(95px, 10vw, 140px);
+  height: 39px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: linear-gradient(175deg, rgba(244,237,212,.9), rgba(224,214,186,.73));
+  border: 1px solid rgba(187,172,133,.2);
+  box-shadow: 0 2px 3px rgba(86,72,46,.1);
+  clip-path: polygon(1% 0,99% 0,96% 23%,100% 49%,97% 72%,99% 100%,1% 100%,3% 75%,0 50%,3% 25%);
+  pointer-events: none;
+}
+.landing-page .faq-layout .faq-answer-copy:not(#handwriting-override-one):not(#handwriting-override-two) {
+  font-family: 'Kalam', 'Comic Sans MS', cursive !important;
+  font-weight: 400;
+  font-size: clamp(19px, 1.5vw, 24px) !important;
+  line-height: 1.55 !important;
+  color: #263c31;
+}
+@media (max-width: 800px) {
+  .landing-page .faq-layout .faq-answer-panel { margin-top: 25px; padding: 38px 27px 32px; }
+}
+
+/* A fixed-size sticky note with only the answer, and centered question form. */
+.landing-page .faq-layout .faq-answer-panel {
+  box-sizing: border-box;
+  height: clamp(350px, 31vw, 480px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: -5px 8px 10px rgba(86, 61, 31, .17), 0 22px 25px -9px rgba(74, 48, 20, .32), 0 40px 34px -29px rgba(59, 38, 19, .45);
+}
+.landing-page .faq-layout .faq-answer-title,
+.landing-page .faq-layout .faq-answer-kicker { display: none !important; }
+.landing-page .faq-layout .faq-answer-copy:not(#handwriting-override-one):not(#handwriting-override-two) {
+  margin: 0;
+  overflow-y: auto;
+  max-height: 100%;
+  overscroll-behavior: contain;
+}
+.landing-page .faq-left-column .faq-ask-card {
+  margin-inline: auto;
+  text-align: center;
+}
+.landing-page .faq-left-column .faq-ask-form label { text-align: left; }
+@media (max-width: 800px) {
+  .landing-page .faq-layout .faq-answer-panel { height: 340px; min-height: 340px; }
+}
+
+/* Keep the question form centered below both FAQ columns. */
+.landing-page .faq-layout .faq-left-column { display: contents; }
+.landing-page .faq-layout .faq-list { grid-column: 1; grid-row: 1; }
+.landing-page .faq-layout .faq-answer-panel { grid-column: 2; grid-row: 1; }
+.landing-page .faq-layout .faq-left-column .faq-ask-card {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: min(100%, 720px);
+  box-sizing: border-box;
+  margin: 20px auto 0;
+  text-align: center;
+}
+.landing-page .faq-layout .faq-item summary {
+  font-size: clamp(17px, 1.1vw, 20px) !important;
+}
+.landing-page .faq-layout .faq-answer-copy:not(#handwriting-override-one):not(#handwriting-override-two) {
+  font-size: clamp(22px, 1.65vw, 28px) !important;
+}
+@media (max-width: 800px) {
+  .landing-page .faq-layout .faq-list { grid-column: 1; grid-row: 1; }
+  .landing-page .faq-layout .faq-answer-panel { grid-column: 1; grid-row: 2; }
+  .landing-page .faq-layout .faq-left-column .faq-ask-card { grid-column: 1; grid-row: 3; margin-top: 8px; }
+  .landing-page .faq-layout .faq-item summary { font-size: 16px !important; }
+  .landing-page .faq-layout .faq-answer-copy:not(#handwriting-override-one):not(#handwriting-override-two) { font-size: 21px !important; }
+}
+
+.landing-page #faq .faq-layout .faq-answer-copy:not(#handwriting-override-one):not(#handwriting-override-two) { font-size: clamp(23px, 1.8vw, 29px) !important; }
+@media (max-width: 800px) { .landing-page #faq .faq-layout .faq-answer-copy:not(#handwriting-override-one):not(#handwriting-override-two) { font-size: 21px !important; } }
+
+/* Let the complete handwritten answer flow naturally without an inner scrollbar. */
+.landing-page #faq .faq-layout .faq-answer-copy:not(#handwriting-override-one):not(#handwriting-override-two) {
+  overflow: visible;
+  max-height: none;
+  flex: 0 0 auto;
+}
+
+/* Workshop page: white content area and the same animated line icons as course details. */
+.workshops-review-shell .ws-body { background:#fff !important; margin-top:0; padding-top:clamp(24px,3vw,44px); }
+.workshops-review-shell .ws-backdrop { display:none !important; }
+.workshops-review-shell .ws-tabs button { font-size:clamp(16px,1.16vw,20px) !important; gap:12px; }
+.workshops-review-shell .ws-tabs button small { font-size:clamp(12px,.85vw,15px); }
+.workshops-review-shell :is(.ws-tabs,.ws-event-topics) .course-meta-icon {
+  display:block; flex:0 0 auto; width:clamp(28px,2.4vw,40px); height:auto;
+  fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; overflow:visible;
+  color:#165846;
+}
+.workshops-review-shell .ws-tabs button[aria-selected=true] .course-meta-icon { color:#f2d272; }
+.workshops-review-shell .course-meta-icon .course-icon-accent { fill:#d4af37; fill-opacity:.34; }
+.workshops-review-shell .ws-event-topics .course-meta-icon { width:44px; margin-bottom:14px; }
+.workshops-review-shell .ws-heading h2 { font-family:Georgia,'Noto Serif',serif !important; font-size:clamp(36px,3.8vw,68px) !important; line-height:1.12 !important; }
+.workshops-review-shell .ws-heading > p,
+.workshops-review-shell .ws-event-description,
+.workshops-review-shell .ws-event-topics p,
+.workshops-review-shell .ws-past-copy > p { font-size:clamp(17px,1.3vw,21px) !important; line-height:1.6 !important; }
+.workshops-review-shell .ws-event-topics h4 { font-size:clamp(20px,1.5vw,25px); }
+.workshops-review-shell .course-faq-wrapper .faq-item[open] { background:#f1f7f2 !important; }
+.workshops-review-shell .course-faq-wrapper .faq-item[open] summary { color:#113e33 !important; }
+@media (prefers-reduced-motion:no-preference) {
+  .workshops-review-shell :is(.ws-tabs,.ws-event-topics) .course-meta-icon { animation:course-icon-float 4s ease-in-out infinite; }
+  .workshops-review-shell .course-meta-icon .course-icon-trace { stroke-dasharray:1; animation:course-icon-draw 5.2s ease-in-out infinite; }
+  .workshops-review-shell .course-meta-icon .course-icon-bar { transform-box:fill-box; transform-origin:center bottom; animation:course-icon-grow 5.2s ease-in-out infinite; }
+}
+@media(max-width:700px) {
+  .workshops-review-shell .ws-tabs button { font-size:15px !important; }
+  .workshops-review-shell .ws-tabs button .course-meta-icon { width:26px; }
+}
+
+/* Extend workshop section white background to both viewport edges. */
+.workshops-review-shell { background: #fff !important; }
+
+/* Match the gold accent in the homepage hero on the other landing pages. */
+body :is(#about-page-title,#courses-title,#workshops-title,#library-title,#calculators-title,#contact-page-title) em { color:#d4af37 !important; }
+
+/* Workshop details, archive navigation, and host information stay readable. */
+.workshops-review-shell .ws-past-copy .ws-chip,
+.workshops-review-shell .ws-host-story .ws-chip { font-size:clamp(14px,1vw,17px) !important; line-height:1.5; }
+.workshops-review-shell .ws-past-copy h3 { font-size:clamp(30px,2.7vw,46px) !important; line-height:1.15 !important; }
+.workshops-review-shell .ws-event-meta span { font-size:clamp(16px,1.1vw,19px) !important; line-height:1.5; }
+.workshops-review-shell .ws-gallery-tabs button { font-size:clamp(16px,1.1vw,19px) !important; line-height:1.4; }
+.workshops-review-shell .ws-gallery-tabs button small { font-size:14px !important; }
+.workshops-review-shell .ws-host-story h3 { font-size:clamp(30px,2.7vw,46px) !important; line-height:1.15 !important; }
+.workshops-review-shell .ws-host-story > p,
+.workshops-review-shell .ws-host-benefits p { font-size:clamp(16px,1.1vw,19px) !important; line-height:1.6 !important; }
+.workshops-review-shell .ws-host-benefits h4 { font-size:clamp(19px,1.35vw,23px) !important; line-height:1.3; }
+.workshops-review-shell .ws-host-benefits b { font-size:15px !important; }
+@media (max-width:700px) {
+  .workshops-review-shell .ws-gallery-tabs { gap:8px 18px; flex-wrap:wrap; }
+  .workshops-review-shell .ws-gallery-tabs button { font-size:16px !important; }
+}
+
+/* Workshop headings use the same dark and gold treatment as homepage sections. */
+.workshops-review-shell .ws-heading h2 { color:#111 !important; }
+.workshops-review-shell .ws-heading h2 strong { color:#d4af37 !important; font-style:italic; }
+
+/* Match the course registration form while retaining workshop-specific fields. */
+.workshops-review-shell .ws-form--host {
+  background:#f5f3ec !important;
+  border:1px solid #e5e2d7;
+  box-shadow:none;
+}
+.workshops-review-shell .ws-form--host .ws-field input,
+.workshops-review-shell .ws-form--host .ws-field select,
+.workshops-review-shell .ws-form--host .ws-field textarea {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  padding:15px 17px !important;
+  min-height:54px;
+  border:1px solid #7c968a !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#123e32 !important;
+  font:inherit;
+  box-shadow:none !important;
+}
+.workshops-review-shell .ws-form--host .ws-field textarea { min-height:120px; }
+.workshops-review-shell .ws-form--host .ws-field :is(input,textarea)::placeholder { color:#60786d; opacity:1; }
+.workshops-review-shell .ws-form--host .ws-submit {
+  width:100%; max-width:none; border:0; border-radius:0 !important;
+  padding:17px 20px; background:#e8b829 !important; color:#113c30 !important;
+  text-transform:uppercase; letter-spacing:.06em; font-weight:700;
+}
+.workshops-review-shell .ws-form--host .ws-submit:hover { background:#f2c747 !important; }
+.workshops-review-shell .ws-form--host .ws-field :is(input,textarea,select):focus-visible { outline:2px solid #c59d1c; outline-offset:2px; }
+
+/* Homepage hero gradient on the workshop-host panel. */
+.workshops-review-shell .ws-host-story { background:radial-gradient(ellipse at 64% 86%,#56946a 0%,#216a47 35%,#1b5e5e 71%,#124431 100%) !important; }
+
+/* Give the past workshop copy comfortable margins at every width. */
+.workshops-review-shell .ws-past-copy { box-sizing:border-box; min-width:0; padding:clamp(24px,3vw,46px) !important; }
+.workshops-review-shell .ws-past-copy h3 { font-size:clamp(27px,2.25vw,39px) !important; line-height:1.16 !important; overflow-wrap:break-word; }
+.workshops-review-shell .ws-past-copy > p { font-size:clamp(16px,1.15vw,19px) !important; line-height:1.55 !important; }
+@media(max-width:700px) { .workshops-review-shell .ws-past-copy { padding:24px !important; } .workshops-review-shell .ws-past-copy h3 { font-size:28px !important; } }
+
+.workshops-review-shell .ws-panel .ws-host-layout .ws-host-story {
+  background:radial-gradient(ellipse at 64% 86%,#56946a 0%,#216a47 35%,#1b5e5e 71%,#124431 100%) !important;
+}
+
+/* Workshop forms and content use the same typography and spacing as the site. */
+.workshops-review-shell .ws-panel {
+  box-sizing:border-box;
+  padding-bottom:clamp(48px,5vw,80px);
+}
+.workshops-review-shell .ws-form--host {
+  box-sizing:border-box;
+  padding:clamp(28px,3.5vw,56px) !important;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+}
+.workshops-review-shell .ws-form--host .ws-form-title h3 {
+  font-family:Georgia,'Noto Serif','Times New Roman',serif !important;
+  font-style:normal !important;
+  font-weight:700;
+  color:#123e32;
+  line-height:1.14;
+}
+.workshops-review-shell .ws-form--host .ws-form-title h3 strong { font-family:inherit !important; font-style:normal !important; color:#c8a526; }
+.workshops-review-shell .ws-form--host .ws-submit {
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  min-height:54px; padding:17px 20px !important; border:0 !important;
+  border-radius:0 !important; box-shadow:none !important;
+  background:#e8b829 !important; color:#113c30 !important;
+  font:700 14px/1.2 'Plus Jakarta Sans',Arial,sans-serif !important;
+  text-transform:uppercase; letter-spacing:.06em;
+}
+.workshops-review-shell .ws-form--host .ws-submit i {
+  display:inline; width:auto; height:auto; padding:0; margin:0;
+  border:0; border-radius:0; background:transparent !important;
+  color:inherit !important; box-shadow:none; font-size:1em;
+}
+.workshops-review-shell .ws-form--host .ws-submit:hover { background:#f2c747 !important; }
+.workshops-review-shell .ws-past-copy { padding:clamp(32px,3.6vw,56px) !important; }
+.landing-page .faq-left-column .faq-ask-form label { text-align:center !important; }
+@media(max-width:700px) {
+  .workshops-review-shell .ws-form--host { padding:26px 20px !important; }
+  .workshops-review-shell .ws-past-copy { padding:28px 24px !important; }
+}
+
+/* The homepage CTA reused before the global footer with page-specific artwork. */
+.page-footer-cta { width:100%; background:#fff; }
+.page-footer-cta .page-shell { width:100%; max-width:none; margin:0; padding:0; }
+.page-footer-cta .final-demo-art { width:100%; }
+.page-footer-cta .page-cta-artwork {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  object-fit:fill; object-position:bottom; pointer-events:none;
+}
+.page-footer-cta .final-demo-card h2 { color:#111 !important; }
+.page-footer-cta .final-demo-card h2 span { color:inherit !important; }
+.page-footer-cta .final-demo-card h2 em { color:#d4af37 !important; }
+.page-footer-cta .final-demo-copy { color:#586561 !important; }
+.page-footer-cta .final-demo-button { background:#185857 !important; color:#fff !important; }
+.page-footer-cta .final-demo-button:hover { background:#104e46 !important; }
+@media(max-width:700px) {
+  .page-footer-cta .final-demo-art { height:clamp(135px,42vw,218px); }
+}
+
+/* This is a section wrapper, not a full-height page. */
+.page-footer-cta .page-shell { min-height:0 !important; height:auto !important; background:#fff !important; }
+
+/* Keep the central text area clean between the two illustration groups. */
+.page-footer-cta .page-cta-artwork {
+  mask-image:linear-gradient(to right,#000 0%,#000 34%,transparent 40%,transparent 60%,#000 66%,#000 100%);
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 34%,transparent 40%,transparent 60%,#000 66%,#000 100%);
+}
+
+/* Show each side of the shared illustration at its natural proportions. */
+.page-footer-cta .page-cta-art-crop {
+  position:absolute; bottom:0; height:100%; width:40%; overflow:hidden; pointer-events:none;
+}
+.page-footer-cta .page-cta-art-crop--left { left:0; }
+.page-footer-cta .page-cta-art-crop--right { right:0; }
+.page-footer-cta .page-cta-art-crop .page-cta-artwork {
+  position:absolute; top:auto; bottom:0; width:auto; max-width:none; height:100%;
+  object-fit:contain; mask-image:none; -webkit-mask-image:none;
+}
+.page-footer-cta .page-cta-art-crop--left .page-cta-artwork { left:0; right:auto; }
+.page-footer-cta .page-cta-art-crop--right .page-cta-artwork { left:auto; right:0; }
+@media(max-width:700px) { .page-footer-cta .page-cta-art-crop { width:46%; } }
+
+/* Courses listing heading and actions use the homepage palette. */
+.courses-review-shell #course-list-heading { color:#111 !important; }
+.courses-review-shell #course-list-heading strong { color:#d4af37 !important; font-style:italic; }
+.courses-review-shell .course-card .course-demo-button {
+  background:#185857 !important;
+  color:#fff !important;
+  border-color:#185857 !important;
+}
+.courses-review-shell .course-card .course-demo-button :is(span,i) { color:#fff !important; }
+.courses-review-shell .course-card .course-demo-button:hover,
+.courses-review-shell .course-card .course-demo-button:focus-visible { background:#104e46 !important; }
+.courses-review-shell .course-card .course-details-button { color:#185857 !important; }
+.courses-review-shell .course-faq-wrapper .faq-item[open] { background:#f1f7f2 !important; }
+.courses-review-shell .course-faq-wrapper .faq-item[open] summary { color:#113e33 !important; }
+
+/* Match the course-library heading and supporting copy to the homepage scale. */
+.courses-review-shell #course-list-heading { font-weight:700 !important; }
+.courses-review-shell .course-intro > p {
+  font-size:clamp(18px,1.52vw,23px) !important;
+  line-height:1.55 !important;
+}
+
+/* The selected course module title uses the site's black heading colour. */
+.course-detail-shell .curriculum-focus-heading h3 { color:#111 !important; }
+
+/* Calculator headings and line icons follow the shared homepage visual language. */
+.calculators-review-shell :is(#calculator-directory-title,#active-calculator-title,#bundle-title) {
+  color:#111 !important; font-family:Georgia,'Noto Serif',serif !important;
+  font-size:clamp(36px,3.8vw,68px) !important; line-height:1.12 !important; font-weight:700 !important;
+}
+.calculators-review-shell :is(#calculator-directory-title,#bundle-title) strong { color:#d4af37 !important; font-style:italic; }
+.calculators-review-shell .calculator-section-heading > p,
+.calculators-review-shell .calculator-workspace-top > div > p:last-child { font-size:clamp(18px,1.52vw,23px) !important; line-height:1.55 !important; }
+.calculators-review-shell .calculator-line-icon {
+  display:block; flex:0 0 auto; width:36px; height:36px;
+  fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+  color:#165846; overflow:visible; pointer-events:none;
+}
+.calculators-review-shell .calculator-line-icon .calc-icon-accent { fill:#d4af37; fill-opacity:.28; stroke:#bd9424; }
+.calculators-review-shell .calculator-picker { position:relative; }
+.calculators-review-shell .calculator-picker > .calculator-line-icon { position:absolute; top:16px; right:18px; width:38px; height:38px; }
+.calculators-review-shell .calculator-result-kicker .calculator-line-icon { width:56px; height:56px; padding:8px; box-sizing:border-box; border-radius:50%; background:#e4bd39; color:#12493c; }
+.calculators-review-shell .bundle-empty > .calculator-line-icon { width:62px; height:62px; padding:12px; box-sizing:border-box; border-radius:50%; background:#185857; color:#f0cf61; }
+.calculators-review-shell .calculator-line-icon .calc-icon-accent { stroke:#c39a27; }
+.calculators-review-shell .calculator-result-kicker .calc-icon-accent,
+.calculators-review-shell .bundle-empty .calc-icon-accent { stroke:currentColor; fill:#f7df89; fill-opacity:.4; }
+.calculators-review-shell .course-faq-wrapper .faq-item[open] { background:#f1f7f2 !important; }
+.calculators-review-shell .course-faq-wrapper .faq-item[open] summary { color:#113e33 !important; }
+@media (prefers-reduced-motion:no-preference) {
+ .calculators-review-shell .calculator-line-icon { animation:course-icon-float 4s ease-in-out infinite; }
+ .calculators-review-shell .calculator-line-icon .calc-icon-accent { animation:course-icon-champagne 4.4s ease-in-out infinite; }
+}
+@media(max-width:700px) {
+ .calculators-review-shell :is(#calculator-directory-title,#active-calculator-title,#bundle-title) { font-size:clamp(30px,8.4vw,40px) !important; }
+ .calculators-review-shell .calculator-picker > .calculator-line-icon { width:33px; height:33px; top:14px; right:14px; }
+}
+
+/* About story follows the shared homepage heading and supporting-copy scale. */
+.about-page-shell #about-story-title {
+  color:#111 !important; font-family:Georgia,'Noto Serif',serif !important;
+  font-size:clamp(36px,3.8vw,68px) !important; line-height:1.12 !important; font-weight:700 !important;
+}
+.about-page-shell #about-story-title strong { color:#d4af37 !important; font-style:italic; }
+.about-page-shell .about-story-copy > p:not(.section-label) {
+  font-size:clamp(18px,1.52vw,23px) !important; line-height:1.55 !important;
+}
+@media(max-width:620px) { .about-page-shell #about-story-title { font-size:clamp(23px,7.15vw,39px) !important; line-height:1.13 !important; } }
+
+/* About page: readable commitments, consistent section headings and animated statistics. */
+.about-page-shell .commitments-narrative p,
+.about-page-shell .commitments-pillars article p {
+  font-size:clamp(17px,1.25vw,21px) !important;
+  line-height:1.65 !important;
+}
+.about-page-shell .commitments-pillars article h3 { font-size:clamp(24px,1.8vw,30px) !important; }
+.about-page-shell #about-trust-title,
+.about-page-shell #associations-title {
+  font-family:Georgia,'Noto Serif',serif !important;
+  font-size:clamp(36px,3.8vw,68px) !important;
+  line-height:1.12 !important; font-weight:700 !important; letter-spacing:-.025em !important;
+}
+.about-page-shell #about-trust-title { color:#111 !important; }
+.about-page-shell #associations-title { color:#fff !important; }
+.about-page-shell :is(#about-trust-title,#associations-title) em { color:#d4af37 !important; font-style:italic; }
+.about-page-shell .about-trust-stats article > strong,
+.about-page-shell .about-trust-stats article > strong > span {
+  font-family:Georgia,'Times New Roman',serif !important;
+  font-variant-numeric:lining-nums tabular-nums;
+  font-size:clamp(44px,5.3vw,86px) !important;
+  line-height:1.05 !important;
+  font-weight:700 !important;
+  letter-spacing:-.035em !important;
+  color:#b58b1c !important;
+}
+.about-page-shell .about-trust-stats article > span { font-size:clamp(12px,.9vw,15px); }
+@media(max-width:450px) {
+ .about-page-shell :is(#about-trust-title,#associations-title) { font-size:clamp(30px,8.4vw,40px) !important; }
+ .about-page-shell .about-trust-stats article > strong,
+ .about-page-shell .about-trust-stats article > strong > span { font-size:clamp(37px,10vw,48px) !important; }
+}
+
+.about-page-shell .about-trust-stats article > strong,
+.about-page-shell .about-trust-stats article > strong > span {
+  color:#111 !important;
+  font-size:clamp(40px,4.5vw,72px) !important;
+}
+@media(max-width:450px) {
+ .about-page-shell .about-trust-stats article > strong,
+ .about-page-shell .about-trust-stats article > strong > span { font-size:clamp(34px,9vw,43px) !important; }
+}
+
+/* Match arrow artwork between desktop and mobile, including iOS. */
+.smisha-footer-arrow { width:14px; height:14px; flex:0 0 14px; }
+.smisha-footer-marquee-arrow { width:.78em; height:.78em; vertical-align:.035em; color:#f0c950; stroke-width:1.15; }
+.workshops-review-shell .ws-form .ws-request-arrow {
+  display:inline-block; width:1.05em; height:1.05em; flex:0 0 1.05em;
+  background:none; border:0; box-shadow:none; vertical-align:-.13em; color:currentColor;
+}

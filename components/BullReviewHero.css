@@ -1,0 +1,266 @@
+/* Review 4: client reference, with original brand teal blended into emerald. */
+.landing-page .page-shell .hero:has(.bull-review-hero){min-height:0!important;padding:0!important;background:#faf8f3!important;overflow:hidden}
+.bull-review-hero{position:relative;isolation:isolate;min-height:clamp(570px,44.2vw,780px);display:flex;align-items:center;background:#faf8f3;overflow:hidden;color:#0A2E2E}
+.bull-review-copy{position:relative;z-index:3;width:55%;padding:48px 0 145px max(6vw,32px)}
+.bull-review-kicker{display:flex;align-items:center;gap:14px;color:#16533e;font-size:clamp(11px,1.25vw,19px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 30px}
+.bull-review-kicker:after{content:'';width:100px;height:2px;background:#D4AF37;flex-shrink:1}
+.landing-page .bull-review-copy #bull-review-title{font-family:var(--alfabet-body,'Plus Jakarta Sans',sans-serif)!important;font-size:clamp(36px,4.05vw,72px)!important;line-height:1.09!important;letter-spacing:-.05em!important;font-weight:700!important;text-align:left!important;color:#0A2E2E!important;margin:0!important;max-width:none}
+.bull-review-copy h1>span{display:block}
+.bull-review-copy h1 em{font-style:italic;color:#b68b2d;font-weight:700;white-space:nowrap}
+.bull-review-description{font-size:clamp(15px,1.52vw,23px);line-height:1.55;max-width:590px;margin:25px 0 32px;color:#263c36}
+.bull-review-cta{display:inline-flex;gap:16px;align-items:center;justify-content:center;background:linear-gradient(110deg,#14553d,#1B5E5E);border:1px solid #D4AF37;border-radius:999px;color:#fff!important;text-decoration:none;font-weight:700;font-size:clamp(15px,1.45vw,22px);padding:17px 30px;min-height:60px}
+.bull-review-cta:hover{background:#0A2E2E}.bull-review-cta:focus-visible{outline:3px solid #D4AF37;outline-offset:4px}
+.bull-review-stage{position:absolute;z-index:1;right:0;top:0;bottom:0;width:62%;background:radial-gradient(ellipse at 64% 80%,#529a70 0%,#206a4c 27%,#1B5E5E 61%,#0d3c2e 100%);border-top-left-radius:70% 100%;overflow:hidden}
+.bull-review-stage:before{content:'';position:absolute;inset:0;z-index:4;border-top-left-radius:inherit;border-left:clamp(16px,3vw,48px) solid transparent;background:linear-gradient(139deg,#fff5d5 1%,#d3ad54 19%,#fff6df 39%,#c4a45b 61%,#f9efce 82%) border-box;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+.bull-review-stage:after{content:'';position:absolute;inset:0;z-index:3;background:linear-gradient(112deg,#faf8f3 0%,rgba(250,248,243,.8) 11%,rgba(250,248,243,.24) 26%,transparent 40%);pointer-events:none}
+.bull-review-market{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bull-review-art{position:absolute;z-index:2;width:92%;height:98%;bottom:-7%;right:-1%;display:flex;align-items:flex-end;justify-content:center}
+.bull-review-art img{width:100%;height:100%;object-fit:contain;object-position:right bottom;display:block;mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%)}
+.bull-review-ground-haze{position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 93%,#faf8f3 0%,rgba(250,248,243,.78) 13%,rgba(241,236,211,.25) 31%,transparent 56%),linear-gradient(0deg,rgba(244,237,208,.2),transparent 23%)}
+.bull-review-ribbon{position:absolute;bottom:-1px;width:100%;height:clamp(170px,15vw,260px);left:0;z-index:4;pointer-events:none}
+@media(max-width:1150px){.bull-review-copy{width:56%}.bull-review-copy h1>span{display:inline}.bull-review-copy{padding-bottom:115px}}
+@media(max-width:900px){.bull-review-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0}.bull-review-copy{order:0;width:100%;padding:44px 24px 24px;max-width:700px;margin:auto}.bull-review-stage{order:1;position:relative;width:100%;height:clamp(340px,76vw,570px);border-radius:30% 0 0 0 / 12% 0 0 0}.bull-review-stage:before{border-left-width:12px}.bull-review-stage:after{background:linear-gradient(120deg,#faf8f3 0%,rgba(250,248,243,.25) 16%,transparent 32%)}.bull-review-art{width:92%;right:0;bottom:-9%;height:105%}.bull-review-kicker{margin-bottom:18px}.bull-review-description{margin:18px 0 24px}.bull-review-ribbon{height:clamp(110px,23vw,180px)}}
+@media(max-width:450px){.landing-page .bull-review-copy #bull-review-title{font-size:clamp(32px,9vw,42px)!important}.bull-review-copy{padding:32px 20px 24px}.bull-review-cta{width:100%;padding-inline:14px;gap:10px}.bull-review-kicker{letter-spacing:.09em}.bull-review-kicker:after{width:28px}.bull-review-stage{height:350px}}
+/* One-row home-only navigation, preserving the existing logo artwork. */
+.landing-page > .smisha-reference-header.review4-reference-header{background:#faf8f3!important;position:relative;display:flex;align-items:center;justify-content:space-between;min-height:clamp(92px,7vw,116px);padding:10px max(4.8vw,24px) 10px max(7.8vw,32px);gap:28px;border:0;isolation:isolate;z-index:30}
+.review4-reference-header .review4-header-corner{position:absolute;left:0;top:0;width:clamp(100px,13vw,210px);height:140%;pointer-events:none;z-index:-1}
+.review4-reference-header .smisha-reference-header-main{display:contents}
+.review4-reference-header .smisha-reference-brand{display:flex;align-items:center;gap:9px;filter:none;background:none;border-radius:0;flex-shrink:0;text-decoration:none}
+.review4-reference-header .review4-logo-mark{display:block;width:clamp(54px,6vw,100px);aspect-ratio:1.35;overflow:hidden;position:relative}
+.review4-reference-header .review4-logo-mark img{position:absolute;width:175%;height:auto;max-width:none;left:-39%;top:-11%;object-fit:initial}
+.review4-reference-header .review4-logo-wordmark{display:flex;flex-direction:column;gap:3px;color:#0a2e2e;line-height:1.05;white-space:nowrap}
+.review4-logo-wordmark strong{font-size:clamp(25px,2.8vw,46px);font-weight:800;letter-spacing:.04em}
+.review4-logo-wordmark small{font-size:clamp(8px,.9vw,15px);font-weight:800;letter-spacing:.01em}
+.review4-reference-header .smisha-reference-nav{background:none;border:0;min-height:0;display:flex;justify-content:flex-end;align-items:center;gap:clamp(18px,3vw,57px);padding:0;flex-wrap:nowrap}
+.review4-reference-header .smisha-reference-nav :is(a,summary){font-family:inherit;font-size:clamp(13px,1.25vw,19px);font-weight:700;color:#152522;text-decoration:none;white-space:nowrap;cursor:pointer}
+.review4-reference-header .smisha-reference-nav>a[aria-current]{color:#16533e;position:relative}
+.review4-reference-header .smisha-reference-nav>a[aria-current]:after{content:'';height:4px;border-radius:4px;background:#D4AF37;position:absolute;bottom:-13px;left:0;right:0}
+.review4-reference-header details{position:relative}
+.review4-reference-header summary{list-style:none;display:flex;align-items:center;gap:7px}
+.review4-reference-header summary::-webkit-details-marker{display:none}
+.review4-reference-header summary i{font-size:10px}
+.review4-reference-header .review4-dropdown{position:absolute;top:calc(100% + 17px);left:50%;transform:translateX(-50%);min-width:180px;background:#fffdf8;box-shadow:0 12px 30px #0a2e2e22;border:1px solid #d4af3755;padding:8px;border-radius:10px;display:grid;gap:2px;z-index:40}
+.review4-reference-header details:not([open]) .review4-dropdown{display:none}
+.review4-reference-header .review4-dropdown a{padding:10px 14px;border-radius:6px;font-size:14px}
+.review4-reference-header .review4-dropdown a:hover{background:#e7f3eb;color:#14553d}
+.review4-reference-header :is(a,button,summary):focus-visible{outline:2px solid #D4AF37;outline-offset:4px}
+@media(max-width:900px){.landing-page > .smisha-reference-header.review4-reference-header{min-height:85px;padding:8px 20px 8px 35px;gap:12px}.review4-reference-header .smisha-reference-menu{display:flex;flex-shrink:0}.review4-reference-header .smisha-reference-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#faf8f3;padding:14px 22px 22px;align-items:stretch;gap:0;max-height:calc(100svh - 85px);overflow:auto;box-shadow:0 15px 25px #0a2e2e22}.review4-reference-header .smisha-reference-nav.is-open{display:flex;flex-direction:column}.review4-reference-header .smisha-reference-nav :is(a,summary){padding:13px 0;font-size:16px}.review4-reference-header .smisha-reference-nav>a[aria-current]:after{bottom:6px;width:32px}.review4-reference-header .review4-dropdown{position:static;transform:none;box-shadow:none;border:0;background:#eaf1e8;padding:4px 14px}.review4-reference-header .review4-logo-wordmark strong{font-size:28px}.review4-reference-header .review4-logo-wordmark small{font-size:9px}}
+@media(max-width:360px){.landing-page > .smisha-reference-header.review4-reference-header{padding-left:22px}.review4-reference-header .review4-logo-wordmark strong{font-size:23px}}
+
+/* Reference proportions: keep the artwork and all decoration independently sized. */
+.bull-review-stage{width:61%;border-radius:0;overflow:hidden;background:none}
+.bull-review-stage:before{inset:0;border:0;border-radius:0;mask:none;background:radial-gradient(ellipse at 68% 86%,#57966c 0%,#236c4d 30%,#1b5e5e 62%,#124431 100%);clip-path:polygon(0 100%,5% 87%,12% 71%,20% 55%,29% 40%,39% 25%,51% 12%,65% 0,100% 0,100% 100%);z-index:0}
+.bull-review-stage:after{z-index:3;background:linear-gradient(112deg,#faf8f3 0%,rgba(250,248,243,.94) 8%,rgba(250,248,243,.40) 22%,transparent 39%);clip-path:polygon(0 100%,5% 87%,12% 71%,20% 55%,29% 40%,39% 25%,51% 12%,65% 0,100% 0,100% 100%)}
+.bull-review-market{z-index:1;clip-path:polygon(0 100%,5% 87%,12% 71%,20% 55%,29% 40%,39% 25%,51% 12%,65% 0,100% 0,100% 100%)}
+.bull-review-stage-trim{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.bull-review-art{width:79%;height:80%;bottom:3%;right:4.5%}
+.bull-review-art img{object-position:right bottom;mask-image:linear-gradient(to bottom,#000 0%,#000 90%,transparent 100%)}
+.bull-review-ground-haze{background:radial-gradient(ellipse at 17% 96%,#faf8f3 0%,rgba(250,248,243,.76) 13%,rgba(241,236,211,.20) 31%,transparent 50%),linear-gradient(0deg,rgba(244,237,208,.13),transparent 20%);clip-path:polygon(0 100%,5% 87%,12% 71%,20% 55%,29% 40%,39% 25%,51% 12%,65% 0,100% 0,100% 100%)}
+.bull-review-ribbon{height:clamp(155px,14vw,245px)}
+.landing-page > .smisha-reference-header.review4-reference-header{gap:clamp(16px,2vw,32px);padding-right:max(4vw,22px)}
+.review4-reference-header .smisha-reference-nav{gap:clamp(14px,2.05vw,36px);min-width:0}
+.review4-reference-header .smisha-reference-nav>a{font-size:clamp(12px,1.05vw,17px);flex-shrink:0}
+@media(min-width:901px) and (max-width:1100px){.review4-reference-header .smisha-reference-nav{gap:12px}.landing-page > .smisha-reference-header.review4-reference-header{padding-left:45px;padding-right:20px;gap:14px}.review4-reference-header .review4-logo-wordmark strong{font-size:25px}.review4-reference-header .review4-logo-wordmark small{font-size:8px}.review4-reference-header .review4-logo-mark{width:50px}}
+@media(max-width:900px){.bull-review-stage{width:100%;border-radius:25% 0 0 0 / 12% 0 0 0;background:radial-gradient(ellipse at 68% 86%,#57966c,#236c4d 35%,#1b5e5e 65%,#124431);border-top:5px solid #e8d5a4}.bull-review-stage:before{display:none}.bull-review-stage:after,.bull-review-market,.bull-review-ground-haze{clip-path:none}.bull-review-stage-trim{display:none}.bull-review-art{width:86%;height:87%;right:5%;bottom:0}.bull-review-ribbon{height:clamp(92px,21vw,150px)}.review4-reference-header .smisha-reference-nav{gap:0}.review4-reference-header .smisha-reference-nav>a{font-size:16px;flex-shrink:0}}
+
+/* Fine-tuned to the client crop: smaller bull, visible rock shoulder, low-profile strands. */
+.bull-review-art{width:75%;height:74%;bottom:10%;right:6.8%}
+.bull-review-art img{mask-image:linear-gradient(to bottom,#000 0%,#000 94%,transparent 100%)}
+.bull-review-ground-haze{background:radial-gradient(ellipse at 15% 98%,#faf8f3 0%,rgba(250,248,243,.8) 13%,rgba(241,236,211,.12) 32%,transparent 48%),linear-gradient(0deg,rgba(244,237,208,.08),transparent 16%)}
+.bull-review-ribbon{height:clamp(145px,13.5vw,235px)}
+/* The chart remains entirely still, with breathing space above the bull's horns. */
+@media(max-width:900px){.bull-review-art{width:82%;height:82%;right:7%;bottom:7%}.bull-review-ribbon{height:clamp(92px,20vw,145px)}}
+
+/* Reference-mapped composition: chart, rock and bull use the same panel coordinates. */
+.bull-review-stage{width:56%}
+.bull-review-stage:before,.bull-review-stage:after,.bull-review-market,.bull-review-ground-haze{clip-path:polygon(2.50% 100.00%,4.94% 94.21%,7.44% 88.07%,10.01% 81.64%,12.68% 74.98%,15.46% 68.15%,18.37% 61.23%,21.42% 54.26%,24.63% 47.31%,28.01% 40.45%,31.58% 33.74%,35.37% 27.23%,39.38% 20.99%,43.63% 15.09%,48.14% 9.58%,52.92% 4.53%,58.00% 0.00%,100% 0,100% 100%)}
+.bull-review-stage:before{background:radial-gradient(ellipse at 64% 86%,#56946a 0%,#216a47 35%,#1b5e5e 71%,#124431 100%)}
+.bull-review-art{width:64%;height:74%;bottom:3%;right:7%;align-items:stretch}
+.bull-review-art img{object-fit:fill;mask-image:linear-gradient(to bottom,#000 0%,#000 91%,transparent 100%)}
+.bull-review-rock-extension{position:absolute;z-index:2;right:7%;bottom:3%;width:85%;height:74%;background:url('/assets/home-hero/bull-final-v2.webp') no-repeat right bottom/100% 100%;clip-path:polygon(0 86%,20% 78%,40% 76%,67% 76%,100% 83%,100% 100%,0 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 42%,transparent 72%);pointer-events:none}
+.bull-review-ground-haze{background:radial-gradient(ellipse at 21% 97%,#faf8f3 0%,rgba(250,248,243,.78) 14%,rgba(241,236,211,.19) 32%,transparent 52%),linear-gradient(0deg,rgba(250,248,243,.18),transparent 18%)}
+.bull-review-ribbon{height:clamp(130px,11.8vw,205px)}
+@media(max-width:900px){.bull-review-stage{width:100%}.bull-review-stage:before,.bull-review-stage:after,.bull-review-market,.bull-review-ground-haze{clip-path:none}.bull-review-art{width:78%;height:82%;bottom:2%;right:6%}.bull-review-art img{object-fit:contain}.bull-review-rock-extension{display:none}.bull-review-ribbon{height:clamp(86px,18vw,135px)}}
+
+/* Localised metallic highlights: the illustration geometry never moves. */
+.br-shine{pointer-events:none}
+.br-chart-shine{animation:br-chart-glide 7s ease-in-out infinite;stroke-dashoffset:10;opacity:0}
+.br-trim-shine{animation:br-trim-glide 8.5s ease-in-out infinite;stroke-dashoffset:10;opacity:0}
+.br-arrow-shine{animation:br-glint-pulse 5.5s ease-in-out infinite;opacity:.7}
+.br-ribbon-glint{animation:br-glint-pulse 5.5s ease-in-out infinite;opacity:.65}
+.br-ribbon-glint-second{animation-delay:-2.4s}
+@keyframes br-chart-glide{0%,12%{stroke-dashoffset:10;opacity:0}20%{opacity:1}64%{stroke-dashoffset:-92;opacity:.95}75%,100%{stroke-dashoffset:-105;opacity:0}}
+@keyframes br-trim-glide{0%,15%{stroke-dashoffset:10;opacity:0}27%{opacity:.9}65%{stroke-dashoffset:-91;opacity:.85}80%,100%{stroke-dashoffset:-110;opacity:0}}
+@keyframes br-glint-pulse{0%,100%{opacity:.42}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.br-shine{animation:none!important}.br-chart-shine,.br-trim-shine{opacity:0}.br-arrow-shine,.br-ribbon-glint{opacity:.65}}
+
+/* The reference uses an almost invisible transition, not a hard diagonal frame. */
+.bull-review-stage:before,.bull-review-market{mask-image:linear-gradient(120deg,transparent 0%,transparent 10%,#000 44%,#000 100%)}
+.bull-review-stage:after{background:radial-gradient(ellipse at 8% 94%,#faf8f3 0%,#faf8f3 12%,rgba(250,248,243,.94) 25%,rgba(250,248,243,.56) 39%,transparent 62%);pointer-events:none}
+.bull-review-ground-haze{background:radial-gradient(ellipse at 13% 98%,#faf8f3 0%,#faf8f3 12%,rgba(250,248,243,.91) 23%,rgba(250,248,243,.46) 36%,transparent 58%),linear-gradient(0deg,rgba(250,248,243,.2),transparent 19%)}
+@media(min-width:901px){.bull-review-ribbon{height:clamp(135px,12.1vw,210px)}}
+@media(max-width:900px){.bull-review-market{mask-image:linear-gradient(115deg,transparent 0%,#000 35%,#000 100%)}.bull-review-stage:after{background:radial-gradient(ellipse at 0% 100%,#faf8f3 0%,rgba(250,248,243,.72) 17%,transparent 48%)}.bull-review-ground-haze{background:radial-gradient(ellipse at 8% 99%,#faf8f3 0%,rgba(250,248,243,.75) 14%,transparent 44%)}}
+
+/* Preserve the metallic artwork: ivory haze is concentrated at the left edge and foot. */
+@media(min-width:901px){
+  .bull-review-stage:after{background:radial-gradient(ellipse 62% 81% at 3% 93%,#faf8f3 0%,#faf8f3 18%,rgba(250,248,243,.88) 43%,rgba(250,248,243,.30) 70%,transparent 100%)}
+  .bull-review-ground-haze{background:radial-gradient(ellipse 43% 48% at 17% 100%,#faf8f3 0%,rgba(250,248,243,.85) 32%,rgba(250,248,243,.30) 65%,transparent 100%),linear-gradient(0deg,rgba(250,248,243,.25),transparent 12%)}
+}
+
+/* Use the client-approved homepage heading face at hero scale. */
+.landing-page .page-shell .bull-review-copy #bull-review-title,
+.landing-page .page-shell .bull-review-copy #bull-review-title > span {
+  font-family: var(--smisha-home-heading-font, Georgia, serif) !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  letter-spacing: -.025em !important;
+}
+.landing-page .page-shell .bull-review-copy #bull-review-title em {
+  font-family: var(--smisha-home-heading-font, Georgia, serif) !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  color: #D4AF37 !important;
+  letter-spacing: -.025em !important;
+}
+@media (min-width: 1151px) {
+  .landing-page .page-shell .bull-review-copy #bull-review-title {
+    font-size: clamp(36px, 3.8vw, 68px) !important;
+    line-height: 1.12 !important;
+  }
+}
+@media (max-width: 450px) {
+  .landing-page .page-shell .bull-review-copy #bull-review-title {
+    font-size: clamp(30px, 8.4vw, 40px) !important;
+    line-height: 1.16 !important;
+  }
+}
+
+/* Original logo lettering and slightly stronger navigation, on the ivory navbar. */
+.landing-page > .review4-reference-header .smisha-reference-brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, .65vw, 12px);
+  flex: 0 0 auto;
+}
+.review4-reference-header .review4-original-bull {
+  display: block;
+  width: clamp(52px, 5.2vw, 88px);
+}
+.review4-reference-header .review4-original-wordmark {
+  display: block;
+  width: clamp(138px, 13.4vw, 225px);
+}
+.review4-reference-header :is(.review4-original-bull, .review4-original-wordmark) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.review4-reference-header .smisha-reference-nav > a {
+  font-size: clamp(13px, 1.15vw, 18px);
+  font-weight: 750;
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .review4-reference-header .smisha-reference-nav { gap: clamp(11px, 1.35vw, 17px); }
+}
+@media (max-width: 900px) {
+  .review4-reference-header .review4-original-bull { width: 53px; }
+  .review4-reference-header .review4-original-wordmark { width: 142px; }
+  .review4-reference-header .smisha-reference-nav > a { font-size: 17px; }
+}
+@media (max-width: 360px) {
+  .review4-reference-header .review4-original-bull { width: 45px; }
+  .review4-reference-header .review4-original-wordmark { width: 126px; }
+}
+
+/* The updated animation includes a fixed mountain, so no duplicate rock layer is needed. */
+.bull-review-rock-extension{display:none!important}
+
+/* Review 5: compact stacked original logo, preserving the ivory navbar. */
+.landing-page > .smisha-reference-header.review4-reference-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.landing-page > .review4-reference-header .smisha-reference-brand {
+  --stacked-wordmark-width: clamp(92px, 7.1vw, 106px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+.landing-page > .review4-reference-header .review4-original-bull {
+  width: calc(var(--stacked-wordmark-width) * .687);
+  margin: 0;
+}
+.landing-page > .review4-reference-header .review4-original-wordmark {
+  width: var(--stacked-wordmark-width);
+}
+.landing-page > .review4-reference-header .smisha-reference-nav > a {
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  .landing-page > .review4-reference-header .smisha-reference-brand {
+    --stacked-wordmark-width: 80px;
+  }
+  .landing-page > .review4-reference-header .smisha-reference-nav > a {
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .landing-page > .review4-reference-header .smisha-reference-brand {
+    --stacked-wordmark-width: 74px;
+  }
+}
+
+/* Review 5: visually enlarge stacked logo without affecting navbar layout. */
+.landing-page > .review4-reference-header .smisha-reference-brand {
+  transform: scale(1.14);
+  transform-origin: center center;
+}
+@media (max-width: 900px) {
+  .landing-page > .review4-reference-header .smisha-reference-brand {
+    transform: scale(1.15);
+  }
+}
+
+/* Hold the first frame until the motion has decoded, then keep the last frame on screen. */
+.bull-review-art > picture { display:block; width:100%; height:100%; transition:opacity 0s linear .25s; }
+.bull-review-art > .bull-review-motion { position:absolute; inset:0; opacity:0; transition:opacity .2s ease; }
+.bull-review-art > .bull-review-motion.is-ready { opacity:1; }
+.bull-review-art.has-motion > picture { opacity:0; }
+@media (prefers-reduced-motion:reduce) {
+  .bull-review-art.has-motion > picture { opacity:1; }
+  .bull-review-art > .bull-review-motion { display:none; }
+}
+/* Clear the decorative corner without changing the logo artwork. */
+.landing-page > .review4-reference-header .smisha-reference-brand { margin-left:clamp(14px, 1.7vw, 26px); }
+@media (max-width:900px) {
+  .landing-page > .review4-reference-header .smisha-reference-brand { margin-left:12px; }
+}
+
+/* Blend the cinematic footage into the existing emerald hero stage. */
+.bull-review-art > .bull-review-video {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  object-fit:cover; object-position:center bottom;
+  mask-image:radial-gradient(ellipse 70% 72% at 52% 56%, #000 45%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 72% at 52% 56%, #000 45%, transparent 100%);
+}
+
+/* Fade every edge so the footage has no visible rectangular boundary. */
+.bull-review-art > .bull-review-video {
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+}
+
+/* Preserve the whole bull while feathering the video into the stage. */
+.bull-review-art > .bull-review-video {
+  mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 93%, transparent);
+  mask-composite:intersect;
+  -webkit-mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 93%, transparent);
+  -webkit-mask-composite:source-in;
+}

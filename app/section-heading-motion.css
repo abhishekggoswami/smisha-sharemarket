@@ -1,0 +1,16 @@
+@media (prefers-reduced-motion: no-preference) {
+  .section-heading-pending { opacity: 0; }
+  .section-heading-reveal { animation: section-heading-rise 850ms cubic-bezier(.22,1,.36,1) both; }
+  .section-heading-reveal[data-heading-motion='left'] { animation-name: section-heading-left; }
+  .section-heading-reveal[data-heading-motion='right'] { animation-name: section-heading-right; }
+  .section-heading-reveal[data-heading-motion='soft'] { animation-name: section-heading-soft; }
+  .home-copy-enter :is(.about-reference-hero, .courses-reference-hero, .ws-reference-hero, .calc-reference-hero, .contact-reference-hero) h1 { animation: section-heading-rise 950ms cubic-bezier(.22,1,.36,1) both; }
+  .home-copy-enter .bull-review-copy .bull-review-kicker { animation: section-heading-rise 750ms cubic-bezier(.22,1,.36,1) both; }
+  .home-copy-enter .bull-review-copy .bull-review-description { animation: section-heading-rise 850ms 120ms cubic-bezier(.22,1,.36,1) both; }
+  .home-copy-enter .bull-review-copy .bull-review-cta { animation: section-heading-rise 850ms 220ms cubic-bezier(.22,1,.36,1) both; }
+}
+@keyframes section-heading-rise { from { opacity:0; transform:translate3d(0,28px,0); } to { opacity:1; transform:translate3d(0,0,0); } }
+@keyframes section-heading-left { from { opacity:0; transform:translate3d(-28px,12px,0); } to { opacity:1; transform:translate3d(0,0,0); } }
+@keyframes section-heading-right { from { opacity:0; transform:translate3d(28px,12px,0); } to { opacity:1; transform:translate3d(0,0,0); } }
+@keyframes section-heading-soft { from { opacity:0; transform:translate3d(0,16px,0) scale(.985); } to { opacity:1; transform:translate3d(0,0,0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .section-heading-pending, .section-heading-reveal { opacity:1 !important; animation:none !important; transform:none !important; } }

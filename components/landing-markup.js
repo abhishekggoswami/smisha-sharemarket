@@ -1,3 +1,21 @@
+import { homeHeroFallback } from './HomeHeroFallback';
+import { arrowMarkup } from './UiArrow';
+import { courses } from '../lib/course-catalog';
+import { learnerLocations } from '../lib/learner-locations';
+
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+const instructorImages = { sushil: 'sushil-course-cutout-optimized.webp', 'sushil-navy': 'sushil-navy-hero-cutout.webp', 'sushil-olive': 'sushil-olive-hero-cutout-optimized.webp', 'sushil-black': 'sushil-black-hero-cutout.webp', 'sushil-value': 'sushil-value-course-cutout.webp', navy: 'instructor-navy-course-cutout-optimized.webp', charcoal: 'instructor-charcoal-course-cutout-optimized.webp' };
+const initialCourseCards = courses.slice(0, 3).map((course) => {
+  const href = `/courses/${encodeURIComponent(course.slug)}`;
+  const board = course.boardTitle.split('\n').map(line => `<span>${escapeHtml(line)}</span>`).join('');
+  const highlights = course.highlights.map(point => `<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${escapeHtml(point)}</span></li>`).join('');
+  return `<article class="course-card course-card-link service-card service-card-link"><a class="course-card-top" href="${href}"><div><p class="course-subtitle">${escapeHtml(course.subtitle)}</p><h3>${escapeHtml(course.title)}</h3><p class="course-description">${escapeHtml(course.description)}</p></div><span class="course-card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></a><a href="${href}" aria-label="View ${escapeHtml(course.title)}"><div class="course-art course-art--${escapeHtml(course.theme)} course-instructor-art course-media"><div class="course-whiteboard"><span class="course-board-label">SMISHA ACADEMY</span><strong>${board}</strong><i class="course-board-marker"></i></div><div class="course-card-instructor course-card-instructor--${escapeHtml(course.instructor)}"><img loading="lazy" decoding="async" src="/assets/instructors/${escapeHtml(instructorImages[course.instructor] || instructorImages.sushil)}" alt="" /></div><div class="course-card-benefits"><span>Live learning</span><span>Mentor support</span></div></div></a><div class="course-card-facts"><ul class="course-card-highlights">${highlights}</ul><div class="course-card-schedule"><span>${escapeHtml(course.duration)}</span><span>Offline classes</span></div><p class="course-card-fee">Enquire for fees</p><div class="course-card-footer"><a class="course-details-button" href="${href}">View curriculum</a><a class="course-demo-button" href="/contact?course=${encodeURIComponent(course.title)}">Book a free demo class</a></div></div></article>`;
+}).join('');
+const galleryFallback = `<div class="academy-accordion academy-fallback" aria-label="Inside Smisha Share Market Academy">${[['academy-classroom-01.webp','Live learning in action'],['academy-classroom-02.webp','Focused classroom sessions'],['academy-classroom-03.webp','Practice that feels real'],['academy-office-01.webp','Support behind the scenes'],['academy-office-02.webp','Preparation in progress'],['academy-mentor-cabin-01-optimized.webp','Mentor-led market room']].map(([image,label],index)=>`<div class="academy-accordion-panel${index === 0 ? ' is-active' : ''}"><span class="academy-accordion-media"><img src="/assets/academy-gallery/${image}" alt="${label}" loading="lazy" decoding="async" /></span><span class="academy-accordion-shade"></span><span class="academy-accordion-caption"><i></i><span>${label}</span></span></div>`).join('')}</div>`;
+const indiaZones = ['left-upper', 'right-upper', 'left-mid', 'right-mid', 'left-lower', 'right-lower', 'left-far', 'right-far', 'left-bottom', 'right-bottom'];
+const indiaCards = learnerLocations.slice(0, indiaZones.length).map((review, index) => `<article class="india-review-card india-review-card--${indiaZones[index]} india-review-card--${escapeHtml(review.size)}${index === 0 ? ' is-active' : ''}"><div class="india-review-card-head"><span class="india-google-brand">Reviews</span></div><div class="india-review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="india-review-profile"><img src="${escapeHtml(review.avatar)}" alt="" loading="lazy" decoding="async" /><div><strong>${escapeHtml(review.studentName)}</strong><small>${escapeHtml(review.city)}, ${escapeHtml(review.state)}</small></div></div><p>${escapeHtml(review.reviewText)}</p></article>`).join('');
+export const indiaFallback = `<section class="india-testimonials-section is-visible india-fallback" aria-labelledby="india-fallback-title"><div class="india-testimonials-inner"><header class="india-testimonials-heading"><p class="section-kicker">STUDENTS ACROSS INDIA</p><h2 id="india-fallback-title">Trusted Across India</h2><p>Sample reviews shown for design preview; replace with verified learner feedback before publishing.</p></header><div class="india-review-map-layout"><div class="india-map-panel"><div class="india-map-glow"></div><img class="india-state-map india-fallback-map" src="/assets/maps/india-fallback.svg" alt="Map of India" decoding="async" /></div>${indiaCards}</div><a class="india-map-credit" href="https://www.openstreetmap.org/copyright">Map data &copy; OpenStreetMap contributors</a></div></section>`;
+
 export const landingMarkup = String.raw`
 <main class="page-shell">
       <div class="site-topbar">
@@ -19,7 +37,7 @@ export const landingMarkup = String.raw`
       </div>
       <header class="site-header">
         <a class="brand" href="#top" aria-label="Bisco home">
-          <img decoding="async" class="brand-logo" src="/assets/smisha-academy-wordmark-transparent.png" alt="Smisha" />
+          <img decoding="async" class="brand-logo" src="/assets/smisha-logo-dark-optimized.webp" alt="Smisha Share Market Classes" />
           <span class="brand-tagline">Share Market Academy</span>
         </a>
         <nav class="desktop-nav" id="primary-navigation" aria-label="Primary navigation">
@@ -37,68 +55,8 @@ export const landingMarkup = String.raw`
         </div>
       </header>
 
-      <section class="hero" id="top" aria-labelledby="keynote-title">
-        <div class="hero-fibers-slot" aria-hidden="true"></div>
-        <div class="market-candles-slot" aria-hidden="true"></div>
-        <div class="keynote-glow keynote-glow-one" aria-hidden="true"></div>
-        <div class="keynote-glow keynote-glow-two" aria-hidden="true"></div>
-        <div class="keynote-hero-inner">
-          <div class="keynote-copy">
-            <div class="keynote-heading">
-              <p class="keynote-kicker">PUNE'S LEADING SHARE MARKET ACADEMY</p>
-              <h1 id="keynote-title" class="keynote-title"><span>Pune learns to trade</span><em>with Smisha,</em><span>then trades with confidence.</span></h1>
-              <h1 class="keynote-title-mobile"><span>Learn</span><span class="mobile-title-to">to</span><span>trade</span><span>with</span><em>Smisha</em></h1>
-            </div>
-            <div class="keynote-actions">
-              <p class="keynote-description">Live market classes, expert mentorship, and risk-first training for Pune learners who want to understand the market, make better decisions, and build lasting confidence.</p>
-              <a href="/contact" class="keynote-button"><i class="fa-regular fa-calendar-days keynote-calendar-icon" aria-hidden="true"></i><span>Get your free consultation</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-              <p class="keynote-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Pune-based. Live, online, and offline learning.</p>
-            </div>
-          </div>
-          <div class="keynote-stage" aria-hidden="true">
-            <img decoding="async" loading="lazy" class="keynote-speaker keynote-speaker--one" src="/assets/sushil-keynote-mic-01.webp" alt="" />
-            <img decoding="async" loading="lazy" class="keynote-speaker keynote-speaker--two" src="/assets/sushil-keynote-mic-02.webp" alt="" />
-            <img decoding="async" loading="lazy" class="keynote-speaker keynote-speaker--three" src="/assets/sushil-keynote-mic-03.webp" alt="" />
-          </div>
-          <div class="mobile-hero-trust" aria-label="Trusted by more than 2,500 learners in Pune">
-            <div class="mobile-hero-faces" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p>Trusted by <strong>2,500+</strong><br />learners in Pune</p>
-          </div>
-        </div>
-        <video class="background-video" autoplay muted loop playsinline preload="auto">
-          <source src="/assets/home-hero-background.mp4" type="video/mp4" />
-        </video>
-        <div class="video-overlay" aria-hidden="true"></div>
-        <div class="orbit orbit-left" aria-hidden="true"></div>
-        <div class="orbit orbit-right" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <p class="eyebrow">India’s Practical Stock Market Academy</p>
-          <h1 id="hero-title" class="hero-title" aria-label="Master the Art of Trading and Investing"><strong><i class="hero-word" style="--word-delay:.08s">Master</i> <i class="hero-word" style="--word-delay:.18s">the</i> <i class="hero-word" style="--word-delay:.28s">Art</i> <i class="hero-word" style="--word-delay:.38s">of</i></strong><span><i class="hero-word" style="--word-delay:.51s">Trading</i> <i class="hero-word" style="--word-delay:.62s">&amp;</i> <i class="hero-word" style="--word-delay:.71s">Investing</i></span></h1>
-
-          <div class="hero-content">
-            <div class="intro-copy">
-              <p><b>Learn smarter.</b> Build market confidence with live, practical training in Equity, Forex, and Crypto—from beginner to advanced.</p>
-              <a href="#contact" class="primary-button">Book a Demo</a>
-              <div class="client-proof">
-                <div class="faces" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <p><b>2500+ students</b> are learning to trade smarter</p>
-              </div>
-            </div>
-
-            <div class="person-stage">
-              <div class="person-glow" aria-hidden="true"></div>
-              <img decoding="async" src="/assets/smisha-coach-hero-pointing.webp" alt="Smisha Share Market instructor pointing upward" />
-            </div>
-
-            <div class="progress-card" aria-label="Consulting performance metrics">
-              <div class="metric"><div><span>Technical Analysis</span><b>92%</b></div><i><em style="--progress:92%"></em></i></div>
-              <div class="metric"><div><span>Risk Management</span><b>88%</b></div><i><em style="--progress:88%"></em></i></div>
-              <div class="metric"><div><span>Trading Psychology</span><b>95%</b></div><i><em style="--progress:95%"></em></i></div>
-            </div>
-          </div>
-        </div>
+      <section class="hero" id="top" aria-label="Smisha Share Market Academy">
+        <div class="home-split-hero-mount">${homeHeroFallback.replace('<section class="bull-review-hero" aria-labelledby="bull-review-title">', '<section class="bull-review-hero" aria-labelledby="bull-review-title"><span class="page-hero-sunlight" aria-hidden="true"><span></span></span>')}</div>
       </section>
 
       <div class="landing-proof-bridge">
@@ -110,15 +68,49 @@ export const landingMarkup = String.raw`
         </div>
       </div>
 
-      <section class="event-gallery-section" aria-labelledby="event-gallery-title">
-        <div class="event-gallery-heading">
-          <div>
-            <p class="section-kicker">Learn with market practitioners</p>
-            <h2 id="event-gallery-title"><strong>Learn from the people who</strong><span>lead the market.</span></h2>
+      <section class="home-offer-strip" aria-label="Market platforms, publications, and course offer">
+        <div class="home-offer-content">
+          <div class="home-offer-clock" aria-label="Daily countdown resets at midnight India time">
+            <div><b data-offer-hours>--</b><span>Hours</span></div><div><b data-offer-minutes>--</b><span>Minutes</span></div><div><b data-offer-seconds>--</b><span>Seconds</span></div>
           </div>
-          <p>From packed auditoriums to focused conversations, Smisha brings market knowledge into the real world—where confidence is built through perspective, discipline, and practice.</p>
+          <div class="home-offer-copy"><strong>30% off on all courses</strong><span>Save on your course today</span></div>
+          <a href="/courses">Explore courses</a>
         </div>
-        <div class="event-gallery-slot"></div>
+        <div class="home-offer-brands" aria-label="Angel One, Dhan, Hindustan Times, Sakal, and Pune Chronicle">
+          <div class="home-offer-brands-track" aria-hidden="true">
+            <div class="home-offer-brands-group"><img src="/assets/about/angel-one-logo.webp" alt="" /><img src="/assets/about/dhan-logo.webp" alt="" /><img src="/assets/press-logos/hindustan-times.png" alt="" /><img src="/assets/press-logos/sakal.jpg" alt="" /><img src="/assets/press-logos/pune-chronicle.webp" alt="" /></div>
+            <div class="home-offer-brands-group"><img src="/assets/about/angel-one-logo.webp" alt="" /><img src="/assets/about/dhan-logo.webp" alt="" /><img src="/assets/press-logos/hindustan-times.png" alt="" /><img src="/assets/press-logos/sakal.jpg" alt="" /><img src="/assets/press-logos/pune-chronicle.webp" alt="" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-choose-section" aria-labelledby="why-choose-title">
+        <div class="why-choose-inner">
+          <div class="why-choose-heading">
+            <p class="section-kicker">THE SMISHA DIFFERENCE</p>
+            <h2 id="why-choose-title">Why choose <em>Smisha?</em></h2>
+            <p>Experience, practical learning, and a community that grows together.</p>
+          </div>
+          <div class="why-choose-list why-choose-centered">
+            <article class="why-choose-card">
+              <div class="why-choose-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M6 41h37M9 40V29h7v11M20 40V22h7v18M31 40V12h7v28"/><path d="M9 24 20 17l8 1 11-10M34 8h5v5"/><path d="M31 12h7v28h-7z" fill="#D4AF37" fill-opacity=".35"/></svg></div>
+              <div class="why-choose-copy"><span>EXPERIENCE THAT MATTERS</span><h3>15+ years of market experience</h3><p>Learn from an approach shaped by over 15 years of market research and experience, with lessons that connect market concepts to real charts and decisions.</p><ul class="why-choose-benefits"><li>Practical chart reading and market structure</li><li>Risk management and disciplined trade planning</li></ul><a class="why-choose-action" href="/courses">Explore our courses</a></div>
+              <div class="why-choose-image"><img src="/assets/why-choose/experience.webp" alt="Smisha's 15 years of stock market experience" loading="lazy" decoding="async" /></div>
+            </article>
+            <svg class="why-choose-connector why-choose-connector--right" viewBox="0 0 140 70" aria-hidden="true"><path d="M12 3 C 8 39, 87 22, 119 58"/><path d="M105 55 L120 59 L119 44"/></svg>
+            <article class="why-choose-card why-choose-card--reverse">
+              <div class="why-choose-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="5" fill="#D4AF37" fill-opacity=".4"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8"/></svg></div>
+              <div class="why-choose-copy"><span>ROOTED IN PUNE</span><h3>A trusted name in Pune</h3><p>Meet the team and experience the learning environment for yourself. Our Pune institute brings classroom guidance and practical market discussions together.</p><ul class="why-choose-benefits"><li>In-person learning and mentor guidance</li><li>Workshops and a community of market learners</li></ul><a class="why-choose-action" href="/contact">Plan your visit</a></div>
+              <div class="why-choose-image why-choose-image--press"><img src="/assets/why-choose/pune-chronicle.webp" alt="Pune Chronicle feature about Smisha's financial education workshop" loading="lazy" decoding="async" /></div>
+            </article>
+            <svg class="why-choose-connector why-choose-connector--left" viewBox="0 0 140 70" aria-hidden="true"><path d="M128 3 C 132 39, 53 22, 21 58"/><path d="M35 55 L20 59 L21 44"/></svg>
+            <article class="why-choose-card">
+              <div class="why-choose-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M5 17 14 8h20l9 9-19 23L5 17Z" fill="#D4AF37" fill-opacity=".25"/><path d="M5 17 14 8h20l9 9-19 23L5 17Zm0 0h38M14 8l5 9 5 23 5-23 5-9M19 17l5-9 5 9"/></svg></div>
+              <div class="why-choose-copy"><span>GROW WITH CONFIDENCE</span><h3>Focused on student success</h3><p>Build skills at your own pace with a clear learning path, practical examples, and guidance that helps you put market concepts into practice.</p><ul class="why-choose-benefits"><li>Build a foundation before moving to advanced topics</li><li>Practice with real charts and guided discussions</li></ul><a class="why-choose-action" href="/courses">Find your learning path</a></div>
+              <div class="why-choose-image"><img src="/assets/why-choose/student-success.webp" alt="Student success in stock market learning" loading="lazy" decoding="async" /></div>
+            </article>
+          </div>
+        </div>
       </section>
 
       <section class="below-hero" id="about" aria-label="Smisha learning programmes">
@@ -138,133 +130,105 @@ export const landingMarkup = String.raw`
         </div>
 
         <section class="services-section" id="services" aria-labelledby="services-title">
-          <div class="home-courses-slot"></div>
+          <div class="home-courses-slot"><div class="home-courses-carousel home-courses-fallback"><div class="services-heading"><div><p class="section-kicker">Learn With Smisha</p><h2 id="services-title"><strong>Explore our courses.</strong><span>Build your <em class="heading-gold">market</em> edge.</span></h2><p class="section-subheading services-subheading">Learn practical market skills with guided courses designed for every stage of your journey.</p></div><div class="services-actions"><a class="services-button" href="/courses">Explore courses &#8594;</a></div></div><div class="services-carousel-viewport"><div class="services-grid">${initialCourseCards}</div></div></div></div>
         </section>
 
         <section class="academy-gallery-section" aria-labelledby="academy-gallery-title">
-          <div class="academy-gallery-heading"><div><p class="section-kicker">Inside Smisha</p><h2 id="academy-gallery-title"><strong>See the work behind</strong><span>stronger market decisions.</span></h2></div><p>Focused learning, practical preparation, and a team that stays close to every learner's progress.</p></div>
-          <div class="academy-gallery-slot"></div>
+          <div class="academy-gallery-heading"><div><p class="section-kicker">Inside Smisha</p><h2 id="academy-gallery-title" class="academy-gallery-title-slot"><span class="academy-gallery-title-line">See the work behind</span><span class="academy-gallery-title-line academy-gallery-title-accent">stronger <em class="heading-gold">market</em> decisions.</span></h2></div><p>Focused learning, practical preparation, and a team that stays close to every learner's progress.</p></div>
+          <div class="academy-gallery-slot">${galleryFallback}</div>
         </section>
 
-        <section class="stories-section" id="stories" aria-labelledby="stories-title">
-          <div class="stories-header"><p class="section-kicker">Pune Learner Stories</p><h2 id="stories-title"><strong>Real students.</strong><span>Stronger market decisions.</span></h2></div>
+        <section class="credibility-section" aria-labelledby="credibility-title">
+          <div class="credibility-inner">
+            <div class="credibility-heading">
+              <p class="credibility-kicker">A MORE THOUGHTFUL START</p>
+              <h2 id="credibility-title"><span>Enroll with confidence,</span><strong>in <em class="heading-gold">five</em> simple steps.</strong></h2>
+              <p class="credibility-lead">Getting started is simple. Follow these steps to find the learning path that fits your goals.</p>
+            </div>
+            <div class="enrollment-flow-wrap">
+              <svg class="enrollment-connectors" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true">
+                <defs><marker id="enrollment-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l5 3-5 3" fill="none" stroke="currentColor" stroke-width="1.2"/></marker></defs>
+                <path d="M180 132 C180 187 260 162 290 216"/><path d="M470 216 C475 158 543 183 565 132"/><path d="M650 132 C650 187 732 162 762 216"/><path d="M940 216 C945 160 1010 182 1030 132"/>
+              </svg>
+              <ol class="enrollment-flow">
+                <li class="enrollment-step"><div class="enrollment-tab"><span>01</span><h3>Explore</h3></div><div class="enrollment-card-body"><span class="enrollment-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M17 27c-3-2.3-4.7-5-4.7-8.5a11.7 11.7 0 0 1 23.4 0c0 3.5-1.7 6.2-4.7 8.5-1.4 1.1-2 2.6-2 4h-10c0-1.4-.6-2.9-2-4Z" fill="#D4AF37" fill-opacity=".28"/><path d="M17 27c-3-2.3-4.7-5-4.7-8.5a11.7 11.7 0 0 1 23.4 0c0 3.5-1.7 6.2-4.7 8.5-1.4 1.1-2 2.6-2 4h-10c0-1.4-.6-2.9-2-4ZM19 35h10m-8 4h6M24 1v4M4 19H1m46 0h-3M8.5 5l2.5 2.5M39.5 5 37 7.5"/></svg></span><p>Browse our courses and discover what you would like to learn.</p></div></li>
+                <li class="enrollment-step"><div class="enrollment-tab"><span>02</span><h3>Choose</h3></div><div class="enrollment-card-body"><span class="enrollment-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="5" fill="#D4AF37" fill-opacity=".4"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8"/></svg></span><p>Choose a learning path that suits your experience and goals.</p></div></li>
+                <li class="enrollment-step"><div class="enrollment-tab"><span>03</span><h3>Connect</h3></div><div class="enrollment-card-body"><span class="enrollment-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M11 7h19l7 7v27H11zM30 7v7h7M16 18h15M16 23h10M16 28h8"/><circle cx="32" cy="32" r="10" fill="#D4AF37" fill-opacity=".35"/><path d="m27 32 3.5 3.5L37 28"/></svg></span><p>Talk to our team about course details and your questions.</p></div></li>
+                <li class="enrollment-step"><div class="enrollment-tab"><span>04</span><h3>Experience</h3></div><div class="enrollment-card-body"><span class="enrollment-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M5 17 14 8h20l9 9-19 23L5 17Z" fill="#D4AF37" fill-opacity=".25"/><path d="M5 17 14 8h20l9 9-19 23L5 17Zm0 0h38M14 8l5 9 5 23 5-23 5-9M19 17l5-9 5 9"/></svg></span><p>Book a free demo to explore the learning experience.</p></div></li>
+                <li class="enrollment-step"><div class="enrollment-tab"><span>05</span><h3>Begin</h3></div><div class="enrollment-card-body"><span class="enrollment-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M6 41h37M9 40V29h7v11M20 40V22h7v18M31 40V12h7v28"/><path d="M9 24 20 17l8 1 11-10M34 8h5v5"/><path d="M31 12h7v28h-7z" fill="#D4AF37" fill-opacity=".35"/></svg></span><p>Confirm the details with our team and start learning.</p></div></li>
+              </ol>
+            </div>
+            <a class="credibility-roadmap-link" href="/contact">Talk to our team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </section>
+
+        <section class="stories-section" id="stories" aria-labelledby="stories-title"><div class="stories-section-grid" aria-hidden="true"></div>
+          <div class="stories-header"><p class="section-kicker">Pune Learner Stories</p><h2 id="stories-title"><strong>Real students.</strong><span>Stronger <em class="heading-gold">market</em> decisions.</span></h2><p class="section-subheading stories-subheading">Hear from learners about their experiences and the confidence they built along the way.</p></div>
           <div class="stories-viewport" aria-live="polite">
             <div class="stories-track" data-carousel-track>
               <article class="story-slide" data-story="1">
-                <div class="story-thumbnail feedback-video"><a class="student-feedback-frame student-feedback-card feedback-story-card feedback-story-card--yashi" href="https://youtube.com/shorts/TjuVVc2im7Q?si=ZienboG0uouFBPBf" target="_blank" rel="noreferrer" aria-label="Watch Yashi's feedback on YouTube"><div class="feedback-story-copy"><small>STUDENT SUCCESS STORY</small><strong>Yashi</strong><p>Hear it in her own words.</p></div><div class="feedback-story-portrait"><img decoding="async" src="/assets/testimonials/yashi-feedback-v2.webp" alt="Yashi smiling at the camera" loading="lazy" /></div><span class="feedback-story-play"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch feedback</span></a></div>
+                <div class="story-thumbnail feedback-video"><a class="student-feedback-frame student-feedback-card feedback-story-card feedback-story-card--yashi" href="https://youtube.com/shorts/TjuVVc2im7Q?si=ZienboG0uouFBPBf" target="_blank" rel="noreferrer" aria-label="Watch Yashi's feedback on YouTube"><div class="feedback-story-copy"><small>STUDENT SUCCESS STORY</small><strong>Yashi</strong><p>Hear it in her own words.</p></div><div class="feedback-story-portrait"><img decoding="async" src="/assets/testimonials/yashi-feedback-scene-v6.webp" alt="Yashi seated in a bright indoor learning lounge" loading="lazy" /></div><img class="feedback-story-brand" src="/assets/smisha-logo-black-transparent.png" alt="" aria-hidden="true" decoding="async" /><span class="feedback-story-play"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch feedback</span></a></div>
                 <div class="story-testimonial"><p class="story-label">STUDENT FEEDBACK</p><blockquote>Watch Yashi share her learning experience with Smisha Share Market.</blockquote><a href="https://youtube.com/shorts/TjuVVc2im7Q?si=ZienboG0uouFBPBf" class="story-link" target="_blank" rel="noreferrer">Watch on YouTube <span>➜</span></a><div class="story-person"><div><strong>Yashi</strong><span>Smisha Student</span></div><em>Yashi</em></div></div>
               </article>
               <article class="story-slide" data-story="2">
-                <div class="story-thumbnail feedback-video"><a class="student-feedback-frame student-feedback-card feedback-story-card feedback-story-card--anadi" href="https://youtube.com/shorts/R-BCmUC2Xn4?si=bsDnNTGyRAn4IEH5" target="_blank" rel="noreferrer" aria-label="Watch Anadi's feedback on YouTube"><div class="feedback-story-copy"><small>STUDENT SUCCESS STORY</small><strong>Anadi</strong><p>Hear it in his own words.</p></div><div class="feedback-story-portrait"><img decoding="async" src="/assets/testimonials/anadi-feedback-v2.webp" alt="Anadi smiling at the camera" loading="lazy" /></div><span class="feedback-story-play"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch feedback</span></a></div>
+                <div class="story-thumbnail feedback-video"><a class="student-feedback-frame student-feedback-card feedback-story-card feedback-story-card--anadi" href="https://youtube.com/shorts/R-BCmUC2Xn4?si=bsDnNTGyRAn4IEH5" target="_blank" rel="noreferrer" aria-label="Watch Anadi's feedback on YouTube"><div class="feedback-story-copy"><small>STUDENT SUCCESS STORY</small><strong>Anadi</strong><p>Hear it in his own words.</p></div><div class="feedback-story-portrait"><img decoding="async" src="/assets/testimonials/anadi-feedback-scene-v6.webp" alt="Anadi seated in a bright living room" loading="lazy" /></div><img class="feedback-story-brand" src="/assets/smisha-logo-black-transparent.png" alt="" aria-hidden="true" decoding="async" /><span class="feedback-story-play"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch feedback</span></a></div>
                 <div class="story-testimonial"><p class="story-label">STUDENT FEEDBACK</p><blockquote>Watch Anadi share his learning experience with Smisha Share Market.</blockquote><a href="https://youtube.com/shorts/R-BCmUC2Xn4?si=bsDnNTGyRAn4IEH5" class="story-link" target="_blank" rel="noreferrer">Watch on YouTube <span>➜</span></a><div class="story-person"><div><strong>Anadi</strong><span>Smisha Student</span></div><em>Anadi</em></div></div>
               </article>
               <article class="story-slide" data-story="3">
-                <div class="story-thumbnail feedback-video"><a class="student-feedback-frame student-feedback-card feedback-story-card feedback-story-card--amit" href="https://youtube.com/shorts/G7krrQzBoPA?si=W_u_MjEX72NU-xRn" target="_blank" rel="noreferrer" aria-label="Watch Amit's feedback on YouTube"><div class="feedback-story-copy"><small>STUDENT SUCCESS STORY</small><strong>Amit</strong><p>Hear it in his own words.</p></div><div class="feedback-story-portrait"><img decoding="async" src="/assets/testimonials/amit-feedback-v2.webp" alt="Amit smiling at the camera" loading="lazy" /></div><span class="feedback-story-play"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch feedback</span></a></div>
+                <div class="story-thumbnail feedback-video"><a class="student-feedback-frame student-feedback-card feedback-story-card feedback-story-card--amit" href="https://youtube.com/shorts/G7krrQzBoPA?si=W_u_MjEX72NU-xRn" target="_blank" rel="noreferrer" aria-label="Watch Amit's feedback on YouTube"><div class="feedback-story-copy"><small>STUDENT SUCCESS STORY</small><strong>Amit</strong><p>Hear it in his own words.</p></div><div class="feedback-story-portrait"><img decoding="async" src="/assets/testimonials/amit-feedback-scene-v6.webp" alt="Amit seated at a study table" loading="lazy" /></div><img class="feedback-story-brand" src="/assets/smisha-logo-black-transparent.png" alt="" aria-hidden="true" decoding="async" /><span class="feedback-story-play"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch feedback</span></a></div>
                 <div class="story-testimonial"><p class="story-label">STUDENT FEEDBACK</p><blockquote>Watch Amit share his learning experience with Smisha Share Market.</blockquote><a href="https://youtube.com/shorts/G7krrQzBoPA?si=W_u_MjEX72NU-xRn" class="story-link" target="_blank" rel="noreferrer">Watch on YouTube <span>→</span></a><div class="story-person"><div><strong>Amit</strong><span>Smisha Student</span></div><em>Amit</em></div></div>
               </article>
             </div>
           </div>
-          <div class="story-progress" aria-hidden="true"><span class="active"></span><span></span><span></span></div>
+          <div class="story-carousel-controls"><div class="story-progress" aria-hidden="true"><span class="active"></span><span></span><span></span></div><div class="story-arrows"><button type="button" data-story-prev aria-label="Previous learner story"><span aria-hidden="true">‹</span></button><button type="button" data-story-next aria-label="Next learner story"><span aria-hidden="true">›</span></button></div></div>
         </section>
 
-        <div class="india-testimonials-slot"></div>
+        <div class="india-testimonials-slot">${indiaFallback}</div>
 
-        <section class="process-section" id="process" aria-labelledby="process-title">
-          <div class="process-heading"><p>The Smisha Method</p><h2 id="process-title"><strong>Build your market aura</strong><span>the professional way.</span></h2></div>
-          <div class="process-steps">
-            <article class="process-step"><h3>Step <b>01</b></h3><div><h4>Choose Your Learning Path</h4><p>Tell us your goals and current experience so we can guide you toward the right program.</p></div></article>
-            <article class="process-step"><h3>Step <b>02</b></h3><div><h4>Learn the Market Framework</h4><p>Build strong foundations in technical analysis, risk management, and market psychology.</p></div></article>
-            <article class="process-step"><h3>Step <b>03</b></h3><div><h4>Practice With Live Guidance</h4><p>Apply the concepts on real charts with mentors who help you turn knowledge into skill.</p></div></article>
-            <article class="process-step"><h3>Step <b>04</b></h3><div><h4>Trade With Discipline</h4><p>Follow a repeatable plan, refine your execution, and grow with a clear long-term process.</p></div></article>
-          </div>
-          <p class="process-contact">Have anything to ask? <a href="#contact">Contact us any time.</a></p>
-        </section>
-
-        <section class="video-cta-section" id="book-demo" aria-labelledby="video-cta-title">
-          <video data-deferred-video="true" class="video-cta-background" autoplay loop muted playsinline aria-hidden="true">
-            <source data-src="/assets/smisha-event-cta.mp4" type="video/mp4" />
-          </video>
-          <div class="video-cta-overlay" aria-hidden="true"></div>
-          <svg class="cta-market-chart" viewBox="0 0 1440 440" preserveAspectRatio="none" aria-hidden="true">
-            <g class="cta-chart-grid"><path d="M0 98H1440M0 198H1440M0 298H1440M0 378H1440" /><path d="M100 0V440M260 0V440M420 0V440M1020 0V440M1180 0V440M1340 0V440" /></g>
-            <path class="cta-chart-trend" d="M55 250 L112 218 L168 237 L224 165 L280 190 L336 132 L392 153 L448 120 L510 143 L568 96 L628 115 L690 82 L750 105 L810 69 L870 86 L932 52 L990 74 L1050 49 L1110 82 L1172 44 L1235 67 L1296 28 L1370 50" />
-            <g class="cta-chart-candles">
-              <g class="market-candle market-candle--up candle-a"><line x1="112" y1="178" x2="112" y2="276" /><rect x="102" y="210" width="20" height="49" /></g>
-              <g class="market-candle market-candle--down candle-b"><line x1="168" y1="194" x2="168" y2="286" /><rect x="158" y="219" width="20" height="45" /></g>
-              <g class="market-candle market-candle--up candle-c"><line x1="224" y1="122" x2="224" y2="258" /><rect x="214" y="153" width="20" height="80" /></g>
-              <g class="market-candle market-candle--down candle-d"><line x1="280" y1="147" x2="280" y2="261" /><rect x="270" y="181" width="20" height="47" /></g>
-              <g class="market-candle market-candle--up candle-e"><line x1="336" y1="100" x2="336" y2="225" /><rect x="326" y="130" width="20" height="61" /></g>
-              <g class="market-candle market-candle--up candle-f"><line x1="1050" y1="38" x2="1050" y2="166" /><rect x="1040" y="67" width="20" height="73" /></g>
-              <g class="market-candle market-candle--down candle-g"><line x1="1110" y1="59" x2="1110" y2="191" /><rect x="1100" y="82" width="20" height="69" /></g>
-              <g class="market-candle market-candle--up candle-h"><line x1="1172" y1="21" x2="1172" y2="150" /><rect x="1162" y="44" width="20" height="77" /></g>
-              <g class="market-candle market-candle--up candle-i"><line x1="1235" y1="38" x2="1235" y2="173" /><rect x="1225" y="67" width="20" height="64" /></g>
-              <g class="market-candle market-candle--down candle-j"><line x1="1296" y1="12" x2="1296" y2="144" /><rect x="1286" y="29" width="20" height="71" /></g>
-            </g>
-            <g class="cta-chart-volume"><rect x="92" y="343" width="22" height="35" /><rect x="148" y="320" width="22" height="58" /><rect x="204" y="332" width="22" height="46" /><rect x="260" y="301" width="22" height="77" /><rect x="316" y="325" width="22" height="53" /><rect x="1028" y="332" width="22" height="46" /><rect x="1088" y="304" width="22" height="74" /><rect x="1150" y="319" width="22" height="59" /><rect x="1213" y="286" width="22" height="92" /><rect x="1275" y="313" width="22" height="65" /></g>
-          </svg>
-          <div class="video-cta-content">
-            <p>Train With Pune's Market Mentors</p>
-            <h2 id="video-cta-title"><strong>Ready to build</strong><span>your winning edge?</span></h2>
-            <p class="video-cta-copy">Book a free demo and see how Smisha can help you learn with focus, confidence, and a real plan.</p>
-            <a class="video-cta-button" href="#contact">Book Your Pune Demo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </div>
-        </section>
-
+        <div class="cta-faq-background">
         <section class="faq-section" id="faq" aria-labelledby="faq-title">
           <div class="faq-heading">
             <div>
               <p class="section-kicker">CLEAR ANSWERS. SMARTER STARTS.</p>
-              <h2 id="faq-title"><strong>Your questions,</strong><span>answered with clarity.</span></h2>
+              <h2 id="faq-title"><strong>Your questions,</strong><span class="faq-title-accent">answered <em class="heading-gold">with clarity.</em></span></h2>
               <p>Practical details for learners ready to take their first confident step into the market.</p>
             </div>
             <a class="faq-all-link" href="/contact">Ask our team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
           <div class="faq-layout">
-            <div class="faq-list">
-              <details class="faq-item"><summary>Are your stock market courses suitable for beginners?</summary><p>Yes. We begin with clear fundamentals and build step by step, so you can learn with confidence even if you are completely new to the market.</p></details>
-              <details class="faq-item"><summary>Do you provide live market sessions?</summary><p>Yes. Our learning experience includes practical chart discussions and live-market guidance to help you connect concepts with real trading situations.</p></details>
-              <details class="faq-item"><summary>Which markets and strategies can I learn?</summary><p>You can learn equity, derivatives, forex, and crypto concepts along with technical analysis, risk management, and trading psychology.</p></details>
-              <details class="faq-item"><summary>Are the classes available online and offline?</summary><p>Yes. Smisha Share Market offers flexible learning options so you can choose the format that best fits your schedule and learning style.</p></details>
-              <details class="faq-item" open><summary>Will I receive mentorship after joining?</summary><p>Yes. You receive continued guidance, doubt support, and practical feedback to help you improve your market understanding and build disciplined trading habits.</p></details>
+            <div class="faq-left-column"><div class="faq-list">
+              <details class="faq-item"><summary><span class="faq-question-text">Are your stock market courses suitable for beginners?</span></summary><p>Yes. We begin with clear fundamentals and build step by step, so you can learn with confidence even if you are completely new to the market.</p></details>
+              <details class="faq-item"><summary><span class="faq-question-text">Do you provide live market sessions?</span></summary><p>Yes. Our learning experience includes practical chart discussions and live-market guidance to help you connect concepts with real trading situations.</p></details>
+              <details class="faq-item"><summary><span class="faq-question-text">Which markets and strategies can I learn?</span></summary><p>You can learn equity, derivatives, forex, and crypto concepts along with technical analysis, risk management, and trading psychology.</p></details>
+              <details class="faq-item"><summary><span class="faq-question-text">Are the classes available online and offline?</span></summary><p>Yes. Smisha Share Market offers flexible learning options so you can choose the format that best fits your schedule and learning style.</p></details>
+              <div class="faq-paper-doodle">${arrowMarkup("turn","faq-paper-arrow")}<p class="faq-paper-note">Courses. Timings. Guidance.<br />Your questions, answered.</p>${arrowMarkup("rays","faq-paper-rays")}</div>
             </div>
-            <aside class="faq-help-card">
-              <span class="faq-help-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
-              <p class="faq-help-eyebrow">PERSONAL GUIDANCE</p>
-              <h3>Find the course path that fits you.</h3>
-              <p>Tell us where you are in your learning journey. We’ll help you choose a practical next step.</p>
-              <div class="faq-help-points"><span><i class="fa-solid fa-check" aria-hidden="true"></i> Beginner-friendly guidance</span><span><i class="fa-solid fa-check" aria-hidden="true"></i> Clear course direction</span></div>
-              <a href="#contact">Talk to an advisor <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </aside>
+<aside class="faq-ask-card"><p class="faq-ask-kicker">WE’RE HERE TO HELP</p><h3>Ask anything below ${arrowMarkup("right","faq-small-arrow")}</h3><p>Have a question about learning with Smisha? Send it to our team.</p><form class="faq-ask-form"><label for="home-faq-question">Your question</label><div><input id="home-faq-question" name="question" placeholder="Type your question..." required maxlength="1000" /><button type="submit" aria-label="Send your question">${arrowMarkup("right","faq-small-arrow")}</button></div></form></aside></div>
+            <aside class="faq-answer-panel" aria-live="polite" aria-atomic="true"><p class="faq-answer-kicker">ANSWERS FOR YOU</p><h3 class="faq-answer-title">Choose a question</h3><p class="faq-answer-copy">Select a question to see the answer here.</p></aside>
           </div>
         </section>
+        </div>
 
-        <section class="home-location-section" aria-labelledby="home-location-title">
-          <div class="home-map-frame"><div class="academy-map-slot" style="height:100%;width:100%"></div><div class="home-map-overlay"><p class="section-kicker">Visit Smisha In Pune</p><h2 id="home-location-title"><strong>Learn where market</strong><span>confidence is built.</span></h2><p>Visit the academy, meet the team, and explore practical stock market learning built for real progress.</p><a href="/contact">Plan your visit <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div>
+        <div class="home-location-slot"></div>
+
+        <div class="cta-faq-background">
+        <section class="final-demo-cta" id="book-demo" aria-labelledby="final-demo-title">
+          <div class="final-demo-art" aria-hidden="true">
+            <span class="final-demo-art-circle final-demo-art-circle-left"></span><span class="final-demo-art-circle final-demo-art-circle-right"></span>
+            <img class="final-demo-art-group final-demo-art-left" src="/assets/market-cta-learners.webp" alt="" width="612" height="625" loading="lazy" decoding="async" />
+            <img class="final-demo-art-group final-demo-art-right" src="/assets/market-cta-investors.webp" alt="" width="644" height="585" loading="lazy" decoding="async" />
+          </div>
+          <div class="final-demo-content-slot">
+          <div class="final-demo-card">
+            <h2 id="final-demo-title">Get tomorrow&apos;s<br /><span>competitive <em class="heading-gold">edge</em> today</span></h2>
+            <p class="final-demo-copy">Start with a free demo and discover a practical learning path built around your market goals.</p>
+            <button class="final-demo-button" type="button" data-open-conversation>Let&apos;s Start a Conversation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+          </div>
         </section>
+        </div>
 
-        <footer class="site-footer" id="contact">
-          <div class="footer-contact-strip">
-            <span class="footer-ring ring-a" aria-hidden="true"></span><span class="footer-ring ring-b" aria-hidden="true"></span><span class="footer-ring ring-c" aria-hidden="true"></span>
-            <p>Ready to start your trading journey?</p>
-            <a href="mailto:support@smishasharemarket.com"><span class="footer-mail-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span><span><small>Send us an email</small><span class="footer-email-address">support@<wbr />smishasharemarket.com</span></span></a>
-          </div>
-          <div class="footer-main">
-            <section class="footer-brand" aria-label="Smisha Share Market">
-              <a class="footer-logo" href="#top"><img decoding="async" loading="lazy" src="/assets/smisha-academy-logo-transparent.png" alt="Smisha Share Market Academy" /></a>
-              <p>Pune's practical share market academy for knowledge, discipline, and earned market confidence.</p>
-              <div class="footer-socials social-login-icons" aria-label="Social media links">
-                <a class="socialcontainer social-instagram" href="https://www.instagram.com/smisha_share_market?stkn=c2ltZjM4NHI0NWtl" target="_blank" rel="noreferrer" aria-label="Instagram"><span class="social-icon social-icon-primary"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><span class="social-icon social-icon-reveal"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span></a>
-                <a class="socialcontainer social-linkedin" href="https://www.linkedin.com/company/smishasharemarket/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><span class="social-icon social-icon-primary"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span><span class="social-icon social-icon-reveal"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span></a>
-                <a class="socialcontainer social-youtube" href="https://youtube.com/@smishasharemarket?si=qjirOFVlyB8LjEW_" target="_blank" rel="noreferrer" aria-label="YouTube"><span class="social-icon social-icon-primary"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span><span class="social-icon social-icon-reveal"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span></a>
-                <a class="socialcontainer social-whatsapp" href="https://wa.me/919595150577" target="_blank" rel="noreferrer" aria-label="WhatsApp"><span class="social-icon social-icon-primary"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span class="social-icon social-icon-reveal"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span></a>
-              </div>
-            </section>
-            <section class="footer-links"><h2>Academy</h2><a href="/about">About Us</a><a href="#services">Our Programs</a><a href="#stories">Student Stories</a><a href="#process">How It Works</a><a href="#book-demo">Book a Demo</a></section>
-            <section class="footer-links"><h2>Learning Paths</h2><a href="#services">Equity Trading</a><a href="#services">Technical Analysis</a><a href="#services">Risk Management</a><a href="#services">Trading Psychology</a><a href="#faq">FAQs</a></section>
-            <section class="footer-newsletter"><h2>Newsletter</h2><p>Get market-learning tips and academy updates.</p><div class="newsletter-input"><input type="email" aria-label="Email address" placeholder="Enter your email" /><button type="button" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button></div><small><i class="fa-regular fa-bell" aria-hidden="true"></i> No spam—just useful trading insights.</small></section>
-          </div>
-          <div class="footer-bottom"><p>© 2026 Smisha Share Market Classes. All rights reserved.</p><div><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/privacy-policy">Privacy Policy</a><a href="/legal">Legal</a></div></div>
-        </footer>
+
       </section>
 </main>
 `;

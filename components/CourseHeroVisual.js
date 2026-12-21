@@ -10,7 +10,8 @@ export default function CourseHeroVisual({ slug, outline }) {
     <div className="course-hero-board">
       <span>SMISHA ACADEMY</span>
       {outline ? <CourseBoardTitle slug={slug} title={item.title} outline={outline} /> : <strong>{titleLines.map(line=><span key={line}>{line}</span>)}</strong>}
-      <i />
+      <svg className="course-board-underline" viewBox="0 0 240 28" aria-hidden="true"><path d="M3 25Q117 -12 237 23" /></svg>
+      <span className="course-board-corners" aria-hidden="true"><i /><i /><i /><i /></span>
     </div>
   </aside>;
 }

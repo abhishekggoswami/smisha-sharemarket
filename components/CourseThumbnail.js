@@ -2,13 +2,13 @@ import { courses } from '../lib/course-catalog';
 const artwork = Object.fromEntries(courses.map(c=>[c.slug,c]));
 
 const instructors = {
-  sushil: '/assets/instructors/sushil-course-cutout.webp',
+  sushil: '/assets/instructors/sushil-course-cutout-optimized.webp',
   'sushil-navy': '/assets/instructors/sushil-navy-hero-cutout.webp',
-  'sushil-olive': '/assets/instructors/sushil-olive-hero-cutout.webp',
+  'sushil-olive': '/assets/instructors/sushil-olive-hero-cutout-optimized.webp',
   'sushil-black': '/assets/instructors/sushil-black-hero-cutout.webp',
   'sushil-value': '/assets/instructors/sushil-value-course-cutout.webp',
-  navy: '/assets/instructors/instructor-navy-course-cutout.webp',
-  charcoal: '/assets/instructors/instructor-charcoal-course-cutout.webp',
+  navy: '/assets/instructors/instructor-navy-course-cutout-optimized.webp',
+  charcoal: '/assets/instructors/instructor-charcoal-course-cutout-optimized.webp',
 };
 
 const marketBackgrounds = Object.fromEntries(courses.map(c=>[c.slug,'/assets/course-backgrounds/'+c.marketVideo]));

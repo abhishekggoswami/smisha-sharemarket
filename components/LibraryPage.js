@@ -1,13 +1,14 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import SiteHeader from "./SiteHeader";
-import TextPressure from "./TextPressure";
+import HeroAccent from './HeroAccent';
 import {SiteCTA,SiteFAQ,SiteFooter} from "./SharedSiteSections";
 import LibraryIcon from "./LibraryIcon";
 import {libraryResources,libraryTypes,physicalBooks,retailLinks} from "../lib/library-catalog";
 import {readShelf,saveShelf} from "./library-shelf";
 import "./Library.css";
 import "./LibraryEditorial.css";
+import "./LibraryReview.css";
 
 function Cover({resource,large=false}){
  return <div className={"knowledge-cover "+(large?"knowledge-cover-large":"")} style={{"--cover-accent":resource.accent}}>
@@ -25,13 +26,33 @@ export default function LibraryPage({recommendations=[]}){
  const reset=()=>{setQuery("");setType("All resources");setTopic("All topics");setSavedOnly(false);setSort("curated");};
  const submit=async e=>{e.preventDefault();if(status==="sending")return;setStatus("sending");setFormMessage("");const f=e.currentTarget,fd=new FormData(f);try{const r=await fetch("/api/library/recommendations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:fd.get("title"),author:fd.get("author"),reason:fd.get("reason"),name:fd.get("name"),email:fd.get("email"),website:fd.get("website"),consent:fd.get("consent")==="on"})});const data=await r.json();if(!r.ok)throw Error(data.error||"Please try again.");setStatus("success");setReference(data.reference);setFormMessage("Recommendation received. It will appear in community picks after review.");f.reset();}catch(error){setStatus("error");setFormMessage(error.message||"Connection interrupted. Please try again.");}};
  const featured=libraryResources.find(r=>r.slug==="reminiscences-of-a-stock-operator");
- return <main className="course-shell library-shell knowledge-library">
- <SiteHeader active="Library" demoHref="/contact"/>
- <section className="course-hero library-hero shared-atmosphere-hero knowledge-hero" aria-labelledby="library-title">
- <video className="shared-hero-atmosphere" src="/assets/courses/courses-hero-atmosphere.mp4" autoPlay muted loop playsInline preload="metadata" aria-hidden="true"/>
- <div className="shared-hero-atmosphere-shade" aria-hidden="true"/><div className="course-hero-ring ring-one"/><div className="course-hero-ring ring-two"/><div className="course-hero-grid"/>
- <div className="course-hero-content"><p className="course-kicker"><LibraryIcon className="fa-solid fa-book-open" aria-hidden="true"/> THE DIGITAL KNOWLEDGE LIBRARY</p><h1 id="library-title"><TextPressure text="Go beyond"/><br/><strong><TextPressure text="the classroom." minWeight={700}/></strong></h1><p className="course-hero-copy">Original books. Enduring ideas. Open a classic, turn its pages and discover the thinking behind money, markets and a meaningful life.</p><div className="knowledge-hero-actions"><a className="course-primary-button" href="#knowledge-collection">Find your next read <LibraryIcon className="fa-solid fa-arrow-down" aria-hidden="true"/></a><a href="#recommend-book" className="knowledge-text-link">Recommend a book <LibraryIcon className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"/></a></div></div>
- <aside className="knowledge-hero-shelf" aria-label="Original books, ready to read"><span className="knowledge-overline"><LibraryIcon name="sparkle"/> YOUR NEXT CHAPTER</span><div className="knowledge-real-stack">{["successful-stock-speculation","reminiscences-of-a-stock-operator","theory-of-stock-exchange-speculation"].map(slug=>{const r=libraryResources.find(x=>x.slug===slug);return <a key={slug} href={"/library/"+slug} aria-label={"Open "+r.title}><img src={"/assets/library/"+r.cover} alt={r.title+" editorial cover"} width="768" height="1152"/><span>Open book <LibraryIcon name="arrow"/></span></a>;})}</div><div className="knowledge-hero-shelf-footer"><span><b>09</b> complete original books</span><span><b>08</b> study PDFs</span></div></aside>
+ return <main className="course-shell library-shell knowledge-library library-review-shell">
+ <SiteHeader active="Library" demoHref="/contact" referenceHome/>
+ <section className="library-reference-hero" aria-labelledby="library-title">
+        <HeroAccent />
+ <div className="library-reference-copy">
+   <p className="library-reference-kicker">THE DIGITAL KNOWLEDGE LIBRARY</p>
+   <h1 id="library-title">Go beyond<em>the classroom.</em></h1>
+   <p>Original books. Enduring ideas. Open a classic, turn its pages and discover the thinking behind money, markets and a meaningful life.</p>
+   <div className="library-reference-actions"><a className="course-primary-button" href="#knowledge-collection"><LibraryIcon name="book"/> Find your next read <LibraryIcon className="fa-solid fa-arrow-down" aria-hidden="true"/></a><a href="#recommend-book" className="library-reference-link">Recommend a book <LibraryIcon name="arrow"/></a></div>
+ </div>
+ <div className="library-reference-art">
+ <svg className="library-reference-ribbon" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="library-ribbon-gold" x1="0" y1="1" x2="1" y2="0">
+                <stop stopColor="#b68a35"/><stop offset=".32" stopColor="#f4db9c"/><stop offset=".56" stopColor="#fff4d5"/><stop offset=".8" stopColor="#c59a42"/><stop offset="1" stopColor="#f5dfab"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0H585C340 0 300 500 0 500Z" fill="url(#library-ribbon-gold)"/>
+            <path d="M0 0H530C295 0 265 500 0 500Z" fill="#faf8f3"/>
+            <path d="M530 0C295 0 265 500 0 500" fill="none" stroke="#fff2d2" strokeWidth="2"/>
+          </svg>
+ <span className="library-reference-overline">YOUR NEXT CHAPTER</span>
+ <div className="library-reference-books" aria-label="Featured books, ready to read">
+ {["successful-stock-speculation","reminiscences-of-a-stock-operator","theory-of-stock-exchange-speculation"].map(slug=>{const r=libraryResources.find(x=>x.slug===slug);return <a key={slug} href={"/library/"+slug} aria-label={"Open "+r.title}><img src={"/assets/library/"+r.cover} alt={r.title+" editorial cover"} width="768" height="1152"/><span>Open book <LibraryIcon name="arrow"/></span></a>;})}
+ </div>
+ <div className="library-reference-caption">Financial classics <span/> Practical study guides</div>
+ </div>
  </section>
  <div className="knowledge-benefits"><span><LibraryIcon className="fa-solid fa-book-open" aria-hidden="true"/> Read inside the website</span><span><LibraryIcon className="fa-regular fa-bookmark" aria-hidden="true"/> Build your personal shelf</span><span><LibraryIcon className="fa-solid fa-download" aria-hidden="true"/> Take selected guides offline</span><span><LibraryIcon className="fa-solid fa-people-group" aria-hidden="true"/> Share a worthwhile read</span></div>
  <section className="knowledge-section knowledge-collection" id="knowledge-collection" aria-labelledby="collection-heading">

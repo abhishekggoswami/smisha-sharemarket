@@ -1,0 +1,49 @@
+/* Mobile composition; desktop and mobile share real homepage copy and logo assets. */
+
+.landing-page #bull-review-title > .smisha-desktop-text > span { display:block; }
+.landing-page [data-smisha-motion-paused] :is(.br-shine,.home-offer-brands-track,.final-demo-art-circle,.page-hero-sunlight span) { animation-play-state: paused !important; }
+@media(max-width:767px) {
+
+ .landing-page .bull-review-hero { display:flex; flex-direction:column; align-items:stretch; min-height:0; background:#faf6ed; }
+ .landing-page .bull-review-copy { order:0; width:100%; max-width:640px; padding:clamp(30px,8.5vw,62px) clamp(23px,8.6vw,58px) 0; margin:0 auto; z-index:5; box-sizing:border-box; }
+ .landing-page .bull-review-copy .bull-review-kicker { font-size:clamp(10px,2.85vw,15px); letter-spacing:.14em; margin:0 0 clamp(19px,5vw,30px); gap:10px; color:#0c4d38; }
+ .landing-page .bull-review-copy .bull-review-kicker::after { width:clamp(28px,10vw,75px); flex:none; height:1px; background:#bc8923; }
+ .landing-page .page-shell .bull-review-copy h1#bull-review-title { font-family:Georgia,'Times New Roman',serif !important; font-size:clamp(33px,9.1vw,62px) !important; font-weight:700 !important; line-height:1 !important; letter-spacing:-.055em !important; color:#083a2a !important; max-width:none; }
+ .landing-page #bull-review-title > .smisha-desktop-text > span { display:inline; font-weight:700 !important; }
+ .landing-page #bull-review-title em { color:#a8760a !important; font-style:italic !important; white-space:normal; }
+ .landing-page .bull-review-copy .bull-review-description { max-width:39ch; margin:clamp(19px,5vw,29px) 0 clamp(18px,5.4vw,28px); font-size:clamp(15px,4.15vw,21px); line-height:1.36; color:#161d1a; font-weight:500; }
+ .landing-page .bull-review-copy .smisha-desktop-cta { display:inline-flex !important; width:auto; max-width:100%; min-height:44px; padding:10px clamp(15px,5vw,30px); gap:clamp(8px,2.9vw,17px); border:1px solid #c59633; border-radius:100px; background:linear-gradient(107deg,#146543,#03392c); color:white; font-size:clamp(13px,3.8vw,19px); box-shadow:0 7px 16px #7456252d; white-space:normal; box-sizing:border-box; }
+
+}
+
+@media(max-width:767px) {
+ .landing-page .page-shell .bull-review-hero .bull-review-stage {
+   order:1; position:relative; inset:auto; width:100%; height:clamp(275px,84vw,520px);
+   margin-top:clamp(-78px,-13vw,-42px); border:0; border-radius:0;
+   background:transparent !important; overflow:hidden;
+ }
+ .landing-page .page-shell .bull-review-hero .bull-review-stage::before,
+ .landing-page .page-shell .bull-review-hero .bull-review-stage::after {
+   display:block !important; position:absolute; inset:0; border:0;
+   mask:none !important; clip-path:none !important; background-repeat:no-repeat !important;
+   background-position:center !important; background-size:100% 100% !important;
+ }
+ .landing-page .page-shell .bull-review-hero .bull-review-stage::before {
+   background-image:url('/assets/home-hero/mobile-market-reference-back.svg') !important; z-index:0;
+ }
+ .landing-page .page-shell .bull-review-hero .bull-review-stage::after {
+   background-image:url('/assets/home-hero/mobile-market-reference-front.svg') !important; z-index:4;
+ }
+ .landing-page .page-shell .bull-review-hero .bull-review-market {
+   width:100%; height:90%; inset:6% 0 0; clip-path:polygon(0 82%,26% 55%,60% 35%,100% 5%,100% 100%,0 100%);
+   mask-image:none; opacity:.65;
+ }
+ .landing-page .bull-review-market > :not(defs):not(.br-shine) { opacity:0; }
+ .landing-page .page-shell .bull-review-hero .bull-review-art { width:79%; height:81%; right:3%; bottom:5%; }
+ .landing-page .bull-review-art :is(picture,img) { width:100%; height:100%; }
+ .landing-page .page-shell .bull-review-hero .bull-review-art img {
+   object-fit:contain; object-position:right bottom; mask-image:none;
+ }
+ .landing-page .page-shell .bull-review-hero .bull-review-ground-haze { opacity:.19; }
+ .landing-page .page-shell .bull-review-hero .bull-review-ribbon { opacity:0; }
+}

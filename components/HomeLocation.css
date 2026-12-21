@@ -1,0 +1,41 @@
+.home-location-redesign{background:#fff;padding:clamp(32px,4vw,70px);font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#202a28}
+.home-location-stage{position:relative;min-height:780px;height:min(84vh,920px);overflow:hidden;border-radius:24px;background:#dcebe2;box-shadow:0 14px 40px rgba(9,58,46,.12)}
+.home-location-map{position:absolute;inset:0;width:100%;height:100%;border:0}
+.home-location-panel{position:absolute;z-index:2;top:14px;bottom:14px;left:14px;width:min(390px,38%);border-radius:18px;background:#fff;box-shadow:0 10px 32px rgba(7,39,34,.2);overflow:hidden}
+.home-location-scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b8c9c2 transparent}
+.home-location-photo{display:block;height:190px;overflow:hidden;background:#e7ede8}
+.home-location-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.home-location-info{padding:20px 23px 12px}
+.home-location-info h3{font:700 25px/1.2 Georgia,serif!important;letter-spacing:-.025em;color:#102f29;margin:0 0 7px}
+.home-location-hindi,.home-location-category{font-size:13px;line-height:1.45;color:#66736f;margin:3px 0}
+.home-location-rating{display:inline-flex;align-items:center;gap:6px;margin:7px 0 2px;text-decoration:none;color:#344a43;font-size:15px}
+.home-location-rating span,.home-location-stars{color:#e4aa18;letter-spacing:2px}
+.home-location-rating small{color:#66736f;font-size:12px}
+.home-location-tabs{display:flex;padding:0 18px;border-bottom:1px solid #e3e9e6}
+.home-location-tabs button{position:relative;flex:1;border:0;background:transparent;padding:15px 4px;color:#5c6c66;cursor:pointer;font:600 14px 'Plus Jakarta Sans',sans-serif}
+.home-location-tabs button[aria-selected=true]{color:#126251}
+.home-location-tabs button[aria-selected=true]:after{content:'';position:absolute;height:3px;bottom:0;left:17%;right:17%;border-radius:3px;background:#126251}
+.home-location-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:18px 12px;border-bottom:1px solid #e6ebe8}
+.home-location-action{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;text-align:center;color:#135b50;text-decoration:none;font-size:11px;line-height:1.3}
+.home-location-action>span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e2f2ed;font-size:15px}
+.home-location-action:first-child>span{background:#166859;color:#fff}
+.home-location-action.is-static{cursor:default}
+.home-location-details{padding:10px 22px 20px}
+.home-location-details a{display:flex;align-items:flex-start;gap:15px;padding:10px 0;text-decoration:none;color:#30433d;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.home-location-details i{width:18px;flex:0 0 18px;margin-top:3px;text-align:center;color:#14705e;font-size:16px}
+.home-location-reviews,.home-location-about{padding:24px 23px 30px;font-size:13px;line-height:1.6}
+.home-location-review-summary{display:flex;align-items:center;gap:24px;border-bottom:1px solid #e4e9e6;padding-bottom:20px}
+.home-location-review-summary strong{display:block;font:700 38px/1 Georgia,serif;color:#102f29}
+.home-location-review-summary small{color:#6a7772}
+.home-location-review-bars{flex:1}.home-location-review-bars>div{display:flex;align-items:center;gap:8px;font-size:11px}.home-location-review-bars i{flex:1;height:7px;border-radius:9px;background:#e8ecea;overflow:hidden}.home-location-review-bars b{display:block;height:100%;border-radius:9px;background:#e4aa18}
+.home-location-review-link{display:inline-block;margin:7px 0 18px;color:#126251;font-weight:700;text-underline-offset:4px}
+.home-location-topics{display:flex;flex-wrap:wrap;gap:8px}.home-location-topics a{border:1px solid #dce6e1;border-radius:40px;padding:6px 10px;color:#37564a;text-decoration:none;font-size:11px}.home-location-topics small{color:#89968f}
+.home-location-about>div{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid #e6ebe8}.home-location-about h3{font:700 15px 'Plus Jakarta Sans',sans-serif!important;margin:0 0 10px;color:#163f33}.home-location-about ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;list-style:none;padding:0;margin:0}.home-location-about li{font-size:12px;line-height:1.45}
+.home-location-open-map{position:absolute;right:18px;bottom:18px;z-index:1;background:#fff;color:#145b50;text-decoration:none;border-radius:30px;padding:12px 17px;font-size:13px;font-weight:700;box-shadow:0 4px 14px #0002}
+.home-location-redesign :is(a,button):focus-visible{outline:3px solid #d4af37;outline-offset:3px}
+@media(max-width:800px){.home-location-redesign{padding:24px 16px}.home-location-stage{height:auto;min-height:0;display:flex;flex-direction:column;border-radius:18px}.home-location-map{position:relative;order:2;height:380px;min-height:380px}.home-location-panel{position:relative;inset:auto;width:auto;order:1;margin:10px;border-radius:14px;box-shadow:0 4px 20px #0002}.home-location-scroll{height:auto;max-height:690px}.home-location-photo{height:190px}.home-location-open-map{bottom:16px;right:16px}}
+@media(max-width:380px){.home-location-actions{padding-inline:5px}.home-location-action{font-size:10px}.home-location-info{padding-inline:18px}.home-location-about ul{grid-template-columns:1fr}}
+
+.home-location-review-summary>p{margin:0;color:#60716b;font-size:12px}
+.home-location-review-preview{display:block;margin:18px 0 8px;padding:0 0 16px;border-bottom:1px solid #e6ebe8;text-decoration:none;color:#30433d}
+.home-location-review-preview strong,.home-location-review-preview span{display:block}.home-location-review-preview span{color:#e4aa18;letter-spacing:2px;margin-top:5px}.home-location-review-preview p{margin:5px 0 0}

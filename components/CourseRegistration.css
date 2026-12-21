@@ -1,0 +1,37 @@
+.course-detail-shell .course-registration{position:relative;overflow:hidden;background:#f5f3ec;color:#123e32;padding:clamp(72px,8vw,130px) 6% clamp(120px,12vw,200px)}
+.course-registration-inner{position:relative;z-index:1;max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(60px,10vw,170px)}
+.course-registration-intro{text-align:center;max-width:520px;margin:auto}
+.course-registration-kicker{font-size:13px;letter-spacing:.13em;font-weight:700;color:#aa891d;margin:0 0 22px}
+.course-detail-shell .course-registration-intro h2{font-family:var(--font-heading,Georgia,serif);font-size:clamp(48px,5.4vw,82px);line-height:1.06;letter-spacing:-.035em;font-weight:400;color:#123e32;margin:0 0 24px}
+.course-registration-intro h2 em{font-weight:400;color:#c8a526}
+.course-registration-intro>p:last-child{font-size:clamp(16px,1.2vw,19px);line-height:1.65;max-width:430px;margin:0 auto;color:#52645e}
+.course-registration-form{display:grid;gap:15px}
+.course-registration-form label:not(.course-registration-consent)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.course-detail-shell .course-registration-form input:not([type=checkbox]),.course-detail-shell .course-registration-form textarea{display:block;width:100%;box-sizing:border-box;padding:16px 18px;border:1px solid #7c968a;border-radius:0;background:transparent;color:#123e32;font:inherit;box-shadow:none}
+.course-registration-form input::placeholder,.course-registration-form textarea::placeholder{color:#60786d;opacity:1}
+.course-registration-form textarea{resize:vertical;min-height:106px}
+.course-registration-form input:focus-visible,.course-registration-form textarea:focus-visible,.course-registration-form button:focus-visible{outline:2px solid #c59d1c;outline-offset:3px}
+.course-registration-consent{display:flex;align-items:flex-start;gap:10px;color:#435f54;font-size:13px;line-height:1.4}
+.course-detail-shell .course-registration-consent input{appearance:auto;width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#125846}
+.course-detail-shell .course-registration-form button{width:100%;border:0;border-radius:0;background:#e8b829;color:#113c30;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:17px 20px;cursor:pointer;transition:background .2s}
+.course-registration-form button:hover{background:#f2c747}
+.course-registration-form button:disabled{opacity:.65;cursor:wait}
+.course-registration-form button span{margin-left:8px}
+.course-registration-status,.course-registration-error{margin:0;font-size:14px;line-height:1.5}
+.course-registration-error{color:#9a3026}
+.course-registration-wordmark{position:absolute;left:50%;bottom:-.21em;transform:translateX(-50%);width:100%;white-space:nowrap;text-align:center;font-family:var(--font-heading,Georgia,serif);font-size:clamp(28px,8.8vw,150px);font-weight:400;line-height:1;color:#174c3c;opacity:.12;pointer-events:none}
+@media(max-width:767px){.course-detail-shell .course-registration{padding:70px 6% 105px}.course-registration-inner{grid-template-columns:1fr;gap:36px}.course-registration-intro h2 br{display:none}.course-registration-wordmark{font-size:8.8vw;bottom:.1em}.course-registration-form{gap:12px}}
+
+
+/* Keep the watermark anchored to this section and use the site's heading face. */
+.course-detail-shell .course-registration { position: relative !important; overflow: hidden; box-sizing: border-box; background: #f5f3ec; padding: clamp(80px, 7vw, 120px) max(6vw, 24px) clamp(130px, 11vw, 175px); }
+.course-detail-shell .course-registration-intro h2 { font-family: Georgia, "Noto Serif", "Times New Roman", serif !important; font-weight: 700 !important; }
+.course-detail-shell .course-registration-intro h2 em { font-family: inherit !important; font-weight: inherit !important; }
+.course-detail-shell .course-registration-wordmark { position: absolute; left: 50%; bottom: -.16em; width: 100%; transform: translateX(-50%); color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1px #175540; opacity: .22; font-family: Georgia, "Noto Serif", "Times New Roman", serif; font-weight: 400; }
+@media(max-width:767px) { .course-detail-shell .course-registration { padding: 70px 6% 100px; } .course-detail-shell .course-registration-wordmark { bottom: .12em; -webkit-text-stroke-width: .65px; } }
+
+/* Pune skyline replaces the decorative wordmark beneath the form. */
+.course-detail-shell .course-registration { padding-bottom:clamp(175px,16vw,250px); }
+.course-registration-skyline { position:absolute; inset:auto 0 0; height:clamp(150px,18vw,270px); overflow:hidden; pointer-events:none; }
+.course-registration-skyline img { position:absolute; left:50%; bottom:0; display:block; width:max(100%,850px); max-width:none; height:auto; transform:translateX(-50%); opacity:.32; }
+@media(max-width:767px) { .course-detail-shell .course-registration { padding-bottom:155px; } .course-registration-skyline { height:145px; } }
