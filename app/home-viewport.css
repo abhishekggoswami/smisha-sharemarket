@@ -1,13 +1,13 @@
-/* Fit the desktop navigation, hero and offer strip into one viewport. */
+/* Keep the desktop landing section at 80% of the viewport. */
 @media (min-width:1101px) {
   .landing-page .page-shell .bull-review-hero {
-    min-height:max(480px, calc(100vh - var(--home-viewport-header, clamp(92px, 7vw, 116px)) - var(--home-fit-strip, 0px)));
-    height:max(480px, calc(100vh - var(--home-viewport-header, clamp(92px, 7vw, 116px)) - var(--home-fit-strip, 0px)));
+    min-height: max(480px, 80vh);
+    height: max(480px, 80vh);
   }
-  @supports (height:100svh) {
+  @supports (height: 80svh) {
     .landing-page .page-shell .bull-review-hero {
-      min-height:max(480px, calc(100svh - var(--home-viewport-header, clamp(92px, 7vw, 116px)) - var(--home-fit-strip, 0px)));
-      height:max(480px, calc(100svh - var(--home-viewport-header, clamp(92px, 7vw, 116px)) - var(--home-fit-strip, 0px)));
+      min-height: max(480px, 80svh);
+      height: max(480px, 80svh);
     }
   }
 }
@@ -18,7 +18,6 @@
   .landing-page .page-shell .bull-review-copy .bull-review-description { margin:clamp(12px, 2vh, 20px) 0 clamp(14px, 2vh, 22px); line-height:1.4; }
 }
 
-@media (min-width:1101px) { .landing-page.is-browser-fullscreen { --home-fit-strip: var(--home-viewport-strip, 130px); } }
 .landing-page .page-shell .bull-review-copy h1#bull-review-title { font-weight:700 !important; }
 
 /* Preserve the source video's proportions in the existing hero composition. */
