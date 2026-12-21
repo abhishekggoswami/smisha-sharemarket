@@ -1,70 +1,125 @@
 'use client';
 
 import { useEffect } from 'react';
+import { gsap } from 'gsap';
+import { SplitText as GSAPSplitText } from 'gsap/SplitText';
 
-// One observer covers section headings across both React pages and home-page islands.
+gsap.registerPlugin(GSAPSplitText);
+
+// Existing homepage islands own their own SplitText animations.
+const OWNED_HEADINGS = new Set([
+  'why-choose-title', 'services-title', 'academy-gallery-title',
+  'credibility-title', 'stories-title', 'faq-title',
+  'india-testimonials-title', 'india-fallback-title', 'market-growth-title',
+]);
+const SELECTOR = 'main section h1, main section h2, main section[aria-labelledby] h3[id]';
+
 export default function SectionHeadingMotion() {
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let observer;
     let mutations;
-    let frame = 0;
-    let index = 0;
-    const tracked = new Set();
-    const selector = 'main section h2, .landing-page section h2';
-    const clean = () => {
-      observer?.disconnect();
-      mutations?.disconnect();
-      cancelAnimationFrame(frame);
-      document.querySelectorAll('.section-heading-pending, .section-heading-reveal').forEach(el => {
-        el.classList.remove('section-heading-pending', 'section-heading-reveal');
-        el.removeAttribute('data-heading-motion');
-      });
-      tracked.clear();
-      document.documentElement.classList.remove('home-copy-enter');
+    let scanFrame = 0;
+    let started = false;
+    let seen = new WeakSet();
+    const active = new Map();
+
+    const restore = (element) => {
+      const item = active.get(element);
+      if (!item) return;
+      active.delete(element);
+      item.tween?.kill();
+      item.split.revert();
     };
-    const begin = () => {
-      clean();
-      if (preference.matches || !('IntersectionObserver' in window)) return;
-      const runHomeIntro = () => {
-        document.documentElement.classList.add('home-copy-enter');
-      };
-      if (window.__SMISHA_LOADER_COMPLETE__ || !document.querySelector('.smisha-loader')) runHomeIntro();
-      observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
-        target.classList.remove('section-heading-pending');
-        target.classList.add('section-heading-reveal');
-        observer.unobserve(target);
-      }), { threshold: 0.12, rootMargin: '0px 0px -3% 0px' });
-      const scan = () => {
-        document.querySelectorAll(selector).forEach(el => {
-          if (tracked.has(el)) return;
-          tracked.add(el);
-          if (el.closest('[role="dialog"], [aria-hidden="true"], .home-reveal-pending, .home-reveal-visible, .curriculum-dialog, .course-detail-hero, .bull-review-hero')) return;
-          const rect = el.getBoundingClientRect();
-          // Never hide content that is initially visible, above the viewport, or not laid out.
-          if (!rect.width || !rect.height || rect.top < window.innerHeight + 25) return;
-          if (getComputedStyle(el).animationName !== 'none') return;
-          el.dataset.headingMotion = ['rise', 'left', 'right', 'soft'][index++ % 4];
-          el.classList.add('section-heading-pending');
-          observer.observe(el);
+
+    const animate = (element) => {
+      if (!element.isConnected || preference.matches || element.querySelector('.split-text')) return;
+      let split;
+      try {
+        split = new GSAPSplitText(element, {
+          type: 'words, chars',
+          wordsClass: 'section-heading-word',
+          charsClass: 'section-heading-char',
+          reduceWhiteSpace: false,
         });
-      };
+        if (!split.chars.length) { split.revert(); return; }
+        const item = { split, tween: null };
+        active.set(element, item);
+        item.tween = gsap.fromTo(split.chars, { opacity: 0, y: 40 }, {
+          opacity: 1, y: 0, duration: 1.25, ease: 'power3.out',
+          stagger: { each: 0.05, from: 'start' },
+          onComplete: () => restore(element),
+        });
+      } catch {
+        if (active.has(element)) restore(element);
+        else split?.revert();
+      }
+    };
+
+    const scan = () => {
+      document.querySelectorAll(SELECTOR).forEach((element) => {
+        if (seen.has(element)) return;
+        seen.add(element);
+        if ((element.closest('.landing-page') && OWNED_HEADINGS.has(element.id)) || element.id === 'active-calculator-title' || element.closest('[aria-hidden="true"], [role="dialog"], .curriculum-dialog') || element.querySelector('.split-text')) return;
+        // Ignore h3 card titles; only a section's named h3 is a main heading.
+        if (element.tagName === 'H3' && element.closest('section')?.getAttribute('aria-labelledby') !== element.id) return;
+        observer.observe(element);
+      });
+    };
+
+    const start = () => {
+      document.documentElement.classList.toggle('home-copy-enter', !preference.matches);
+      if (started || preference.matches || !('IntersectionObserver' in window)) return;
+      started = true;
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          observer.unobserve(target);
+          animate(target);
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
       scan();
-      mutations = new MutationObserver(records => {
-        if (!records.some(record => Array.from(record.addedNodes).some(node => node.nodeType === 1 && (node.matches(selector) || node.querySelector(selector))))) return;
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => { scan(); if (window.__SMISHA_LOADER_COMPLETE__) runHomeIntro(); });
+      mutations = new MutationObserver((records) => {
+        if (!records.some((record) => Array.from(record.addedNodes).some((node) => node.nodeType === 1 && (node.matches(SELECTOR) || node.querySelector(SELECTOR))))) return;
+        cancelAnimationFrame(scanFrame);
+        scanFrame = requestAnimationFrame(scan);
       });
       mutations.observe(document.body, { childList: true, subtree: true });
     };
-    const loaderComplete = () => {
-      if (!preference.matches) document.documentElement.classList.add('home-copy-enter');
+
+    const onPreference = () => {
+      if (preference.matches) {
+        observer?.disconnect();
+        mutations?.disconnect();
+        cancelAnimationFrame(scanFrame);
+        started = false;
+        seen = new WeakSet();
+        active.forEach((_, element) => restore(element));
+        document.documentElement.classList.remove('home-copy-enter');
+      } else if (!started) start();
     };
-    window.addEventListener('smisha-loader-complete', loaderComplete);
-    preference.addEventListener('change', begin);
-    begin();
-    return () => { window.removeEventListener('smisha-loader-complete', loaderComplete); preference.removeEventListener('change', begin); clean(); };
+    const onInteraction = (event) => {
+      if (!event.target.closest?.('button, a, input, select, textarea')) return;
+      const section = event.target.closest('section');
+      if (section) active.forEach((_, element) => { if (section.contains(element)) restore(element); });
+    };
+
+    if (window.__SMISHA_LOADER_COMPLETE__ || !document.querySelector('.smisha-loader')) start();
+    window.addEventListener('smisha-loader-complete', start);
+    preference.addEventListener('change', onPreference);
+    document.addEventListener('pointerdown', onInteraction, true);
+    document.addEventListener('keydown', onInteraction, true);
+    return () => {
+      observer?.disconnect();
+      mutations?.disconnect();
+      cancelAnimationFrame(scanFrame);
+      active.forEach((_, element) => restore(element));
+      window.removeEventListener('smisha-loader-complete', start);
+      preference.removeEventListener('change', onPreference);
+      document.removeEventListener('pointerdown', onInteraction, true);
+      document.removeEventListener('keydown', onInteraction, true);
+      document.documentElement.classList.remove('home-copy-enter');
+    };
   }, []);
   return null;
 }

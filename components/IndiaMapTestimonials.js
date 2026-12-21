@@ -89,7 +89,7 @@ export default function IndiaMapTestimonials() {
   return <section className={`india-testimonials-section${inView ? ' is-visible' : ''}`} ref={sectionRef} aria-labelledby="india-testimonials-title">
     <div className="india-market-texture" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
     <div className="india-testimonials-inner">
-      <header className="india-testimonials-heading"><p className="section-kicker">STUDENTS ACROSS INDIA</p><h2 id="india-testimonials-title"><SplitText text="Trusted Across India" highlightWords="1" delay={22} duration={0.62} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></h2><p>Sample reviews shown for design preview; replace with verified learner feedback before publishing.</p></header>
+      <header className="india-testimonials-heading"><p className="section-kicker">STUDENTS ACROSS INDIA</p><h2 id="india-testimonials-title"><SplitText text="Trusted Across India" highlightWords="1" delay={50} duration={1.25} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></h2><p>Sample reviews shown for design preview; replace with verified learner feedback before publishing.</p></header>
       <div className="india-review-map-layout">
         <div className="india-map-panel" aria-label="India map showing student review locations"><div className="india-map-glow" aria-hidden="true" />
           <svg className="india-state-map india-state-map--refined" viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="group" aria-label="India map with interactive student review locations">
