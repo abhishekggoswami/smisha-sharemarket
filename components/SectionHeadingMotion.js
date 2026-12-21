@@ -45,9 +45,10 @@ export default function SectionHeadingMotion() {
         if (!split.chars.length) { split.revert(); return; }
         const item = { split, tween: null };
         active.set(element, item);
+        const sharedFaq = element.id === 'faq-title' && Boolean(element.closest('.course-faq-wrapper'));
         item.tween = gsap.fromTo(split.chars, { opacity: 0, y: 40 }, {
-          opacity: 1, y: 0, duration: 1.25, ease: 'power3.out',
-          stagger: { each: 0.05, from: 'start' },
+          opacity: 1, y: 0, duration: sharedFaq ? 1.1 : 1.25, ease: 'power3.out',
+          stagger: { each: sharedFaq ? 0.04 : 0.05, from: 'start' },
           onComplete: () => restore(element),
         });
       } catch {
@@ -60,7 +61,8 @@ export default function SectionHeadingMotion() {
       document.querySelectorAll(SELECTOR).forEach((element) => {
         if (seen.has(element)) return;
         seen.add(element);
-        if ((element.closest('.landing-page') && OWNED_HEADINGS.has(element.id)) || element.id === 'active-calculator-title' || element.closest('[aria-hidden="true"], [role="dialog"], .curriculum-dialog') || element.querySelector('.split-text')) return;
+        const isHomepageHeading = element.closest('.landing-page') && !element.closest('.course-faq-wrapper');
+        if ((isHomepageHeading && OWNED_HEADINGS.has(element.id)) || element.id === 'active-calculator-title' || element.closest('[aria-hidden="true"], [role="dialog"], .curriculum-dialog') || element.querySelector('.split-text')) return;
         // Ignore h3 card titles; only a section's named h3 is a main heading.
         if (element.tagName === 'H3' && element.closest('section')?.getAttribute('aria-labelledby') !== element.id) return;
         observer.observe(element);

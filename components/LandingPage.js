@@ -110,8 +110,8 @@ export default function LandingPage() {
       <span className="stories-title-accent"><SplitText text="Stronger market decisions." highlightWords="1" className="stories-title-text" delay={50} duration={1.25} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></span>
     </>);
     mountIsland('#faq-title', <>
-      <strong><SplitText text="Your questions," className="faq-title-text" delay={50} duration={1.25} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></strong>
-      <span className="faq-title-accent"><SplitText text="answered with clarity." highlightWords="1,2" className="faq-title-text" delay={50} duration={1.25} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></span>
+      <strong><SplitText text="Your questions," className="faq-title-text" delay={40} duration={1.1} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></strong>
+      <span className="faq-title-accent"><SplitText text="answered with clarity." highlightWords="1,2" className="faq-title-text" delay={40} duration={1.1} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></span>
     </>);
     mountIsland('#credibility-title', <>
       <span><SplitText text="Enroll with confidence," className="credibility-title-text" delay={50} duration={1.25} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></span>
