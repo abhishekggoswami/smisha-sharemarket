@@ -15,15 +15,15 @@ gsap.registerPlugin(GSAPSplitText, useGSAP);
 export default function SplitText({
   text,
   className = '',
-  delay = 24,
-  duration = 0.68,
+  delay = 50,
+  duration = 1.25,
   effect = 'rise',
   splitType = 'chars',
   staggerFrom = 'start',
   mask = true,
   trigger = 'load',
   threshold = 0.1,
-  rootMargin = '0px',
+  rootMargin = '-100px',
   onLetterAnimationComplete,
   highlightWords = '',
   tag: Tag = 'span',
@@ -54,7 +54,6 @@ export default function SplitText({
 
     let observer;
     let animation;
-    let hasEnteredView = false;
     const play = () => {
       animation?.kill();
       animation = gsap.fromTo(pieces, reveal, {
@@ -72,11 +71,8 @@ export default function SplitText({
       observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            hasEnteredView = true;
+            observer.unobserve(element);
             play();
-          } else if (hasEnteredView) {
-            animation?.kill();
-            gsap.set(pieces, reveal);
           }
         });
       }, { threshold, rootMargin });
