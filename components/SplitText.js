@@ -15,8 +15,8 @@ gsap.registerPlugin(GSAPSplitText, useGSAP);
 export default function SplitText({
   text,
   className = '',
-  delay = 50,
-  duration = 1.25,
+  delay = 35,
+  duration = 1.0,
   effect = 'rise',
   splitType = 'chars',
   staggerFrom = 'start',

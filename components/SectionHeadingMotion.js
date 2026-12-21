@@ -45,10 +45,9 @@ export default function SectionHeadingMotion() {
         if (!split.chars.length) { split.revert(); return; }
         const item = { split, tween: null };
         active.set(element, item);
-        const sharedFaq = element.id === 'faq-title' && Boolean(element.closest('.course-faq-wrapper'));
         item.tween = gsap.fromTo(split.chars, { opacity: 0, y: 40 }, {
-          opacity: 1, y: 0, duration: sharedFaq ? 1.1 : 1.25, ease: 'power3.out',
-          stagger: { each: sharedFaq ? 0.04 : 0.05, from: 'start' },
+          opacity: 1, y: 0, duration: 1.0, ease: 'power3.out',
+          stagger: { each: 0.035, from: 'start' },
           onComplete: () => restore(element),
         });
       } catch {

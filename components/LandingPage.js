@@ -84,7 +84,7 @@ export default function LandingPage() {
       </ScrollStack>);
       cleanups.push(() => reasonsRoot.unmount());
     }
-    mountIsland('#why-choose-title', <SplitText text="Why choose Smisha?" highlightWords="2" className="why-choose-title-text" delay={50} duration={1.25} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} />);
+    mountIsland('#why-choose-title', <SplitText text="Why choose Smisha?" highlightWords="2" className="why-choose-title-text" delay={35} duration={1.0} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} />);
     mountIsland('.home-courses-slot', <HomeCourseCarousel />);
     mountIsland('.academy-gallery-slot', <AcademyAccordionGallery />);
     mountIsland('.india-testimonials-slot', <IslandBoundary fallback={indiaBackup}><Suspense fallback={indiaBackup}><IndiaMapTestimonials /></Suspense></IslandBoundary>);
@@ -106,16 +106,16 @@ export default function LandingPage() {
       });
     }
     mountIsland('#stories-title', <>
-      <strong><SplitText text="Real students." className="stories-title-text" delay={50} duration={1.25} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></strong>
-      <span className="stories-title-accent"><SplitText text="Stronger market decisions." highlightWords="1" className="stories-title-text" delay={50} duration={1.25} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></span>
+      <strong><SplitText text="Real students." className="stories-title-text" delay={35} duration={1.0} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></strong>
+      <span className="stories-title-accent"><SplitText text="Stronger market decisions." highlightWords="1" className="stories-title-text" delay={35} duration={1.0} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></span>
     </>);
     mountIsland('#faq-title', <>
-      <strong><SplitText text="Your questions," className="faq-title-text" delay={40} duration={1.1} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></strong>
-      <span className="faq-title-accent"><SplitText text="answered with clarity." highlightWords="1,2" className="faq-title-text" delay={40} duration={1.1} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></span>
+      <strong><SplitText text="Your questions," className="faq-title-text" delay={35} duration={1.0} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></strong>
+      <span className="faq-title-accent"><SplitText text="answered with clarity." highlightWords="1,2" className="faq-title-text" delay={35} duration={1.0} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></span>
     </>);
     mountIsland('#credibility-title', <>
-      <span><SplitText text="Enroll with confidence," className="credibility-title-text" delay={50} duration={1.25} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></span>
-      <strong><SplitText text="in five simple steps." highlightWords="1" className="credibility-title-text" delay={50} duration={1.25} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></strong>
+      <span><SplitText text="Enroll with confidence," className="credibility-title-text" delay={35} duration={1.0} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></span>
+      <strong><SplitText text="in five simple steps." highlightWords="1" className="credibility-title-text" delay={35} duration={1.0} effect="rise" splitType="words, chars" mask={false} trigger="view" threshold={0.1} /></strong>
     </>);
 
     // The satellite iframe loads with the initial page. Reveal its floating
@@ -217,8 +217,8 @@ export default function LandingPage() {
       if (!academyGalleryTitleRoot) academyGalleryTitleRoot = createRoot(academyGalleryTitle);
       const cycle = galleryTitleCycle;
       academyGalleryTitleRoot.render(<>
-        <SplitText key={`gallery-first-${cycle}`} text="See the work behind" className="academy-gallery-title-line" delay={50} duration={1.25} effect="rise" splitType="words, chars" staggerFrom="start" mask={false} />
-        <SplitText key={`gallery-second-${cycle}`} text="stronger market decisions." highlightWords="1" className="academy-gallery-title-line academy-gallery-title-accent" delay={50} duration={1.25} effect="rise" splitType="words, chars" staggerFrom="start" mask={false} />
+        <SplitText key={`gallery-first-${cycle}`} text="See the work behind" className="academy-gallery-title-line" delay={35} duration={1.0} effect="rise" splitType="words, chars" staggerFrom="start" mask={false} />
+        <SplitText key={`gallery-second-${cycle}`} text="stronger market decisions." highlightWords="1" className="academy-gallery-title-line academy-gallery-title-accent" delay={35} duration={1.0} effect="rise" splitType="words, chars" staggerFrom="start" mask={false} />
       </>);
     };
     const observeAcademyGallery = () => {
@@ -259,8 +259,8 @@ export default function LandingPage() {
       if (!growthTitle || growthTitleRoot) return;
       growthTitleRoot = createRoot(growthTitle);
       growthTitleRoot.render(<>
-        <SplitText text="Learn with confidence." className="market-growth-heading-line" delay={50} duration={1.25} effect="rise" splitType="words, chars" staggerFrom="start" mask={false} trigger="view" threshold={0.1} rootMargin="-100px" />
-        <SplitText text="Grow with discipline." highlightWords="1,2" className="market-growth-heading-line market-growth-heading-accent" delay={50} duration={1.25} effect="rise" splitType="words, chars" staggerFrom="start" mask={false} trigger="view" threshold={0.1} rootMargin="-100px" />
+        <SplitText text="Learn with confidence." className="market-growth-heading-line" delay={35} duration={1.0} effect="rise" splitType="words, chars" staggerFrom="start" mask={false} trigger="view" threshold={0.1} rootMargin="-100px" />
+        <SplitText text="Grow with discipline." highlightWords="1,2" className="market-growth-heading-line market-growth-heading-accent" delay={35} duration={1.0} effect="rise" splitType="words, chars" staggerFrom="start" mask={false} trigger="view" threshold={0.1} rootMargin="-100px" />
       </>);
     };
     const growthMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
