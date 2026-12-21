@@ -17,6 +17,7 @@ import MediaLifecycle from '../components/MediaLifecycle';
 import ClientNavigation from '../components/ClientNavigation';
 import LeadCapture from '../components/LeadCapture';
 import SmishaLoader from '../components/SmishaLoader';
+import MetaPixelNavigation from '../components/MetaPixelNavigation';
 
 export const metadata = {
   title: 'Smisha Share Market Classes',
@@ -32,6 +33,18 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          !function(f,b,e,v,n,t,s)
+          {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+          n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t,s)}(window, document,'script',
+          'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', '2389753051771497');
+          fbq('track', 'PageView');
+        ` }} />
         <style>{`html{scrollbar-gutter:stable}:where(.smisha-loader){position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#0a2e2e;animation:smisha-critical-exit .3s ease 6s forwards}:where(.smisha-loader)>*{visibility:hidden}@keyframes smisha-critical-exit{to{opacity:0;visibility:hidden}}`}</style>
         <script src="/offer-clock.js" async />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +55,7 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
       </head>
-      <body><SmishaLoader /><ClientNavigation /><MediaLifecycle /><SectionHeadingMotion />{children}<LeadCapture /></body>
+      <body><noscript><img height="1" width="1" style={{ display: 'none' }} src="https://www.facebook.com/tr?id=2389753051771497&amp;ev=PageView&amp;noscript=1" alt="" /></noscript><MetaPixelNavigation /><SmishaLoader /><ClientNavigation /><MediaLifecycle /><SectionHeadingMotion />{children}<LeadCapture /></body>
     </html>
   );
 }
